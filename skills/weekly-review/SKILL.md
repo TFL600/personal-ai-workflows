@@ -22,6 +22,8 @@ This is a template of my own review, kept close to the real thing. Every dated l
 
 Sorting inbox items into notes: [classification-lessons.md](classification-lessons.md).
 
+**New here?** Start with the four cards in [starter-cards.md](starter-cards.md). The rest of this file is what a year of weekly corrections adds up to.
+
 ## Trigger and pre-compute
 
 Two ways in:
@@ -45,7 +47,7 @@ Don't redo a pass that is still waiting on a reply. Keep a marker in `.claude/st
 
 Items captured in the inbox after the pre-compute are handled in the same round: in the execution pass, list the inbox again and file anything newer than `computedAt` on a best guess, then say where each went. Confirmed 2026-11-22.
 
-**The event queue runs first, in both passes.** If you use [forward-to-calendar](../forward-to-calendar/SKILL.md), run it before fetching anything, so the cards are built on a calendar that already holds the forwarded plans. It shares one cursor and one set of labels with its own scheduled run, so nothing is processed twice. Added 2026-12-07.
+**The event queue runs first.** If you use [forward-to-calendar](../forward-to-calendar/SKILL.md), let its own scheduled run finish before the pre-compute, which never changes the calendar itself, and run it live when the user engages, before fetching anything, so the cards are built on a calendar that already holds the forwarded plans. It shares one cursor and one set of labels with its own scheduled run, so nothing is processed twice. Added 2026-12-07.
 
 **Update first, then launch.** The user moves things by hand between the pre-compute and the review, and wants the cards to show the calendar as it is. In order:
 

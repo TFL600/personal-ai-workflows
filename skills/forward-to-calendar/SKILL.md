@@ -11,7 +11,7 @@ This is a template of my own queue, close to the real thing. Every dated line is
 
 ## What you need
 
-- **Beeper, or another messaging app with an MCP server.** I use [Beeper](https://www.beeper.com), a desktop app that bridges WhatsApp, Instagram and other networks into one inbox and exposes them through a local HTTP API and an MCP server. Any setup that can list and send messages in one chat works. Below, `Chat:list_messages` and friends stand for its tools.
+- **Beeper, or another messaging app with an MCP server.** I use [Beeper](https://www.beeper.com), a desktop app that bridges WhatsApp, Instagram and other networks into one inbox and exposes them through a local HTTP API and an MCP server. Any setup that can list and send messages in one chat works. For Beeper, [scripts/beeper.py](scripts/beeper.py) is that wrapper: `up`, `tools` and `call <tool> '<json>'`. Below, `Chat:list_messages` and friends stand for its tools.
 - **A dedicated self-chat** for the queue, e.g. a WhatsApp group with only you in it called `🤖 Calendar`. A dedicated chat proved more reliable than a general notes-to-self chat. Confirmed 2026-08-20.
 - **A second self-chat for decisions**, e.g. `🤖 Decide`. The queue chat is input only. Anything that needs an answer goes to the decision chat, prefixed `🤖📅`, so other workflows can ask their questions there too without the answers getting mixed up. Added 2026-12-17: a report after every run was one more thing to read, and the events are visible in the calendar anyway.
 - **A plus-address** for email, e.g. `you+cal@example.com`, read through a Gmail MCP. Plus-addressing needs no setup. Add a mail filter that archives these on arrival, so the forward never lands back in the inbox (search still reaches archived mail, so never add `in:inbox` to the query).
@@ -58,7 +58,7 @@ An empty queue is silent: send nothing. In the session output it is one line, ve
 **5. Create or change the event**, following the calendar rules in full. **Check edit versus create first**: a forward is often a change to a plan already on the calendar ("moved to", "now at", "instead", or simply a new time).
 
 - Clear new plan, no match: create it.
-- Clear change, confident match: apply it (create the new version, then delete the old).
+- Clear change, confident match: apply it (create the new version, then delete the old). This is the one delete that needs no okay first, an exception to the calendar skill's rule, because the event lives on in its new version.
 - Ambiguous: create nothing, and ask in the decision chat. An unattended run cannot ask interactively, so route the doubt through the reply channel rather than risk a duplicate.
 
 **6. Update the cursor** to the newest processed message, only after the events are confirmed. A mid-run failure then re-processes rather than drops.
@@ -70,7 +70,7 @@ An empty queue is silent: send nothing. In the session output it is one line, ve
 - Don't list assumptions already visible in the event. Only mention one when genuinely unsure. Confirmed 2026-08-21.
 - **Working infrastructure is never reported.** Never say a source was reachable, checked and empty, or back after an outage. **Report state changes that need the user, not the absence of a problem.** Confirmed 2026-09-23.
 
-Keep the IDs of the `🤖📅` messages in a small file (the last 20). When one was sent, set a chat reminder on the decision chat one minute out: a message the user sent themselves raises no notification, so without it the question sits unseen. Check the tool's schema before the first call: in Beeper the reminder time is nested (`{"chatID": ..., "reminder": {"remindAtMs": ...}}`) and the flat form fails with a bare `400` that names no field. Confirmed 2026-09-08.
+Keep the IDs of the `🤖📅` messages in a small file (the last 20), `.claude/state/calendar-questions.json`. When one was sent, set a chat reminder on the decision chat one minute out: a message the user sent themselves raises no notification, so without it the question sits unseen. Check the tool's schema before the first call: in Beeper the reminder time is nested (`{"chatID": ..., "reminder": {"remindAtMs": ...}}`) and the flat form fails with a bare `400` that names no field. Confirmed 2026-09-08.
 
 **8. Process feedback.** The user answers or corrects by replying to a `🤖📅` message in the decision chat. Feedback is identified structurally: a message whose linked message ID is in the question file. Nothing else counts. A reply on a forward that already has its ✅ is an annotation that reopens that one item: re-read the forward with it, fix the event, and react ✅ on the reply.
 

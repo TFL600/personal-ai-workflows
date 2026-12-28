@@ -2,6 +2,14 @@
 
 Templates of the AI workflows I use to run my week: [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills), plus the hooks that let them learn.
 
+## Start here
+
+Give this link to your Claude and tell it what you liked:
+
+> Read https://github.com/TFL600/personal-ai-workflows and its SETUP.md. I liked [the calendar part]. Help me set up something like it, one step at a time.
+
+[SETUP.md](SETUP.md) walks your Claude through it: what you need, how to get your calendar rules from your own past calendar, one workflow to begin with, and the [scheduled tasks](scheduled-tasks/README.md) that make it run by itself. Start with one. A simple workflow you use beats a complex one that breaks.
+
 ## Why
 
 I run my life from one personal Obsidian vault, kept in git. From it, AI agents help me with email, my calendar, messages, career applications, and the side projects I want to learn more about. I use these tools to organise my life and to keep me stimulated in a way that works for me, and I want to share that. I build them iteratively: as I use them, they improve. Key for me is that I can give feedback in the way that involves the least friction from my side. For me personally, that is voice messages, because that is the fastest way to get information out of my brain.
@@ -16,7 +24,9 @@ These are templates written from skills I use, with the personal details taken o
 | --- | --- |
 | [Weekly review](skills/weekly-review/SKILL.md) | Recaps the past week, resolves clashes, plans dinners, rest and sport for the week ahead, flags birthdays and on-call evenings, sorts the captured inbox, shows who still owes you a reply and which scheduled runs failed, and checks the to-do list. All of it is one window of flashcards answered with number keys in a few minutes. A scheduled run prepares it the day before, and a quick update picks up what changed since. |
 | [Forward-to-calendar](skills/forward-to-calendar/SKILL.md) | Forward any WhatsApp message or email with a plan in it, and it becomes a calendar event in your style, with a ✅ on the forward as the only confirmation. If something is unclear, one question arrives in a separate decisions chat, and your answer can become a rule. A small script checks for new messages every hour and starts Claude only when there is one. |
+| [Decide chat](skills/decide-chat/SKILL.md) | Quick thoughts go into an inbox. Claude picks out the ones it can do, proposes a plan in a chat, and builds only what I agree to. I answer when I feel like it, often by voice note. |
 | [News digest](skills/news-digest/SKILL.md) | A private page every Friday with the week's biggest stories: short world and home news you guess at before reading, an Our World in Data style chart, and a geography quiz. Your thumbs, notes and quiz answers on the page are folded into a taste profile before the next issue. |
+| [Learning page](skills/learning-page/SKILL.md) | A page that teaches you something bit by bit and changes with your feedback: say what is wrong or missing today, and it is in the page tomorrow. |
 | [London page](pages/london/README.md) | A page that teaches me London before I move there: two places a day on a map, then a quiz that brings back what I forgot. You can run it on your own laptop in a minute. My private copy has a feedback box that Claude reads every morning, so it changes as I use it. |
 | [Daily reminder](scripts/daily-reminder/README.md) | A nudge on WhatsApp once a day, with a score that goes up when you react with 👍. Mine is for flossing. A plain script, so no agent and no tokens. |
 | [Daily tutor](skills/daily-tutor/SKILL.md) | *I no longer run this one myself: small learning pages with a quiz and a streak replaced it.* A daily lesson in a chat on a topic you want to learn: a link to read yourself and three questions a summary cannot answer. You reply when you like, often by voice note, and get feedback the next morning with the next lesson. No reply, no new lesson. My topic is AI verification. |
@@ -57,7 +67,9 @@ The most useful lesson from running this for a few months: **if a job needs no j
 - An explicit yes before any message goes to another person. Unattended runs only message chats with nobody but you in them.
 - A vault layout like mine: an `Inbox/` folder with one file per captured item, an `Actions.md` to-do list, and `log/`, `news/` and `tutor/` folders. Rename to taste.
 
-## Install
+## Install by hand
+
+The easy way is [SETUP.md](SETUP.md). To copy everything yourself:
 
 ```bash
 git clone https://github.com/TFL600/personal-ai-workflows.git

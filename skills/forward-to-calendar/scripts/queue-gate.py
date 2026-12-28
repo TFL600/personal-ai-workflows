@@ -34,6 +34,7 @@ every run logs FAIL, so have something look at the log (.claude/state/queue-gate
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -69,12 +70,15 @@ def when(s):
 
 
 def fetch(cmd):
-    out = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=120).stdout
-    return json.loads(out)["items"]
+    r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=120)
+    if DRY and r.returncode:
+        print("fetch failed:", r.stderr.strip()[-300:])
+    return json.loads(r.stdout)["items"]
 
 
 def text(m):
-    return (m.get("text") or "").strip()
+    # some bridges wrap a message in HTML, which would hide the leading robot emoji
+    return re.sub(r"^(\s*<[^>]+>)+", "", m.get("text") or "").strip()
 
 
 def main():
