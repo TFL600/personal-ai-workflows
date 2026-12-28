@@ -23,7 +23,7 @@ Read last week and next week from the calendar, and the files in `Inbox/`. Build
 | Last week | The events worth remembering, no routine blocks | A follow-up becomes an event or a to-do. "I owe Sam a pizza, next week": find an evening that suits, create the event, say which one |
 | A goal | Ask once: which goal, how often a week, how long, what never works (mornings, the day after a match). Offer one or two slots more than needed, all really free, with travel time | Create an event for each slot picked. Fewer picked than planned is fine, no comment |
 | A free evening | Count weekday evenings without plans after 18:00. Show the card only when one or none is left. None left: say so, and suggest what could move | Yes: one event for the whole evening, named after something they like doing. Never move anything of someone else's unasked |
-| Inbox | One row per captured thought, each with your best guess selected | Move it, check that it arrived, and only then delete the inbox file. "Claude does it" goes to the [Decide chat](../decide-chat/SKILL.md) list |
+| Inbox | One row per captured thought, each with your best guess selected | Move it ("Calendar" without a date: propose a free slot, or ask), check that it arrived, and only then delete the inbox file. "Claude does it" goes to the [Decide chat](../decide-chat/SKILL.md) list |
 
 ## Afterwards
 

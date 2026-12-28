@@ -24,16 +24,16 @@ A forwarded plan is normally handled the next morning. To have it in the calenda
 ```bash
 S=~/my-assistant/.claude/skills/forward-to-calendar/scripts
 export QUEUE_VAULT=~/my-assistant
-export QUEUE_FETCH="python3 $S/beeper.py call list_messages '{\"chatID\": \"<calendar chat ID>\"}'"
-export DECIDE_FETCH="python3 $S/beeper.py call list_messages '{\"chatID\": \"<decide chat ID>\"}'"
-python3 $S/queue-gate.py --dry-run
+export QUEUE_FETCH="python3 \"$S/beeper.py\" call list_messages '{\"chatID\": \"<calendar chat ID>\"}'"
+export DECIDE_FETCH="python3 \"$S/beeper.py\" call list_messages '{\"chatID\": \"<decide chat ID>\"}'"
+python3 "$S/queue-gate.py" --dry-run
 ```
 
-Put those lines, without `--dry-run`, in a script of your own. For the timer I use [Hammerspoon](https://www.hammerspoon.org), because background agents of macOS cannot read a folder in iCloud. In `~/.hammerspoon/init.lua`:
+Put those lines, without `--dry-run`, in `queue-check.sh` in your folder. For the timer I use [Hammerspoon](https://www.hammerspoon.org), because background agents of macOS cannot read a folder in iCloud. In `~/.hammerspoon/init.lua`:
 
 ```lua
 queueTimer = hs.timer.doEvery(3600, function()
-  queueTask = hs.task.new(os.getenv("HOME") .. "/my-assistant/queue-check.sh", nil)
+  queueTask = hs.task.new("/bin/bash", nil, { os.getenv("HOME") .. "/my-assistant/queue-check.sh" })
   queueTask:start()
 end)
 ```
