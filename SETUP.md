@@ -95,6 +95,7 @@ Only after it worked by hand at least twice. [scheduled-tasks](scheduled-tasks/R
 
 ## Step 5: let it improve
 
+- Make feedback effortless, and somewhere you read it: a reply in the chat, a voice note, a box on the page. Every scheduled run looks there first.
 - After a week, ask what annoyed them and what they never used. Fix the first, remove the second.
 - Put each correction in the skill where it applies next time, as a general rule with one example.
 - Add a second workflow only when the first runs without attention.
