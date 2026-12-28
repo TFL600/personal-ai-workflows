@@ -88,7 +88,8 @@ Keys in the window:
     left  go back to the previous question
 
 Output: one JSON object, {id: answer, ...}. Skipped = "" ([] for "multi").
-A free answer is the text you gave; a "multi" selection is an array.
+A free answer is the text you gave; a "multi" selection is an array. Text typed on a
+"multi" card comes back as its last entry, "_text: <note>", next to the picks.
 
 Exit codes: 0 = submitted, 1 = cancelled / timed out / bad input.
 
@@ -130,6 +131,9 @@ PAGE = r"""<!DOCTYPE html>
   .card { width:100%; max-width:620px; background:#fff; border-radius:16px;
           box-shadow:0 10px 40px rgba(0,0,0,.12); padding:32px 34px 28px; }
   @media (prefers-color-scheme: dark){ .card{ background:#2c2c2e; box-shadow:0 10px 40px rgba(0,0,0,.5);} }
+  /* Matrix cards get the room: at 620px the
+     option buttons ellipsised ("Left...", "Toas..."). Widened 2026-11-30. */
+  .card.wide { max-width:min(1100px, 94vw); }
   .prog { font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.55; margin-bottom:8px; }
   .progbar { height:4px; border-radius:2px; background:rgba(127,127,127,.18); margin-bottom:18px; overflow:hidden; }
   .progbar .fill { height:100%; background:#3b82f6; transition:width .15s; }
@@ -201,6 +205,11 @@ PAGE = r"""<!DOCTYPE html>
          display:grid; place-items:center; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
   .opt.sel .num { background:#3b82f6; color:#fff; }
   .confirm { margin-top:9px; }
+  .arr { opacity:.45; margin:0 .45em; font-weight:400; }
+  .opt > span:last-child { flex:1; display:flex; justify-content:space-between; gap:14px; align-items:baseline; }
+  .opt .or { opacity:.65; font-size:14px; text-align:right; }
+  /* Once a note is typed there is one way to submit, and it sends picks + note. */
+  .card.typed .confirm { display:none; }
   .hint { margin-top:20px; font-size:12.5px; opacity:.6; line-height:1.7; }
   .hint kbd { font-family:inherit; background:rgba(127,127,127,.18); border-radius:5px;
               padding:1px 6px; font-weight:600; }
@@ -329,7 +338,7 @@ function resolveLines(x){
 function fmtAnswer(v, map){
   const m = x => (typeof x === 'string' && Object.prototype.hasOwnProperty.call(map, x)) ? map[x] : x;
   if (v === undefined || v === null) return '';
-  if (Array.isArray(v)) return v.map(m).join(', ');
+  if (Array.isArray(v)) return v.filter(x => !String(x).startsWith('_text: ')).map(m).join(', ');
   if (typeof v === 'object') return Object.keys(v).filter(k => k !== '_text').map(k => rowKey(k) + ': ' + m(v[k])).join(', ');
   return String(m(v));
 }
@@ -372,8 +381,18 @@ const prefillMem = {};
 // — no click-to-expand, tried and dropped 2026-08-28 as unneeded complexity for
 // what's simpler as an always-visible sub-list.
 // Escaped first for safety, markup applied after.
+// "->" is drawn as a quiet arrow (27 Dec 2026, "make arrows nicer"). Display only:
+// answers keep the option string exactly as the spec wrote it.
+function pretty(s){ return esc(s).replace(/\s*-&gt;\s*/g, '<span class="arr">\u2192</span>'); }
+// An option "left|right" gets the same split as a list line: what it is, then the detail.
+function optHtml(o){
+  const p = String(o).split('|');
+  if (p.length < 2) return `<span>${pretty(o)}</span>`;
+  const r = p.pop();
+  return `<span>${pretty(p.join('|'))}</span><span class="or">${pretty(r)}</span>`;
+}
 function styled(s){
-  let out = esc(s);
+  let out = pretty(s);
   out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/~~(.+?)~~/g, '<span class="done-item">$1</span>');
   out = out.replace(/!!(.+?)!!/g, '<span class="flag">$1</span>');
@@ -494,12 +513,13 @@ function render(){
   const qtext = resolveText(q.q, q);
   const hasPre = isFree && q.prefill !== undefined;
   selected = new Set();
+  card.classList.remove('wide');
   card.innerHTML = `
     <div class="prog">Question ${i+1} of ${Q.length}</div>
     <div class="progbar"><div class="fill" style="width:${Math.round((i)/Q.length*100)}%"></div></div>
     <div class="q${qtext.length > 140 ? ' long' : ''}">${qHtml(qtext)}</div>
     ${isFree ? '' : `<div class="opts">${opts.map((o,n)=>`
-      <button class="opt" data-n="${n}"><span class="num">${n+1}</span><span>${esc(o)}</span></button>`).join('')}
+      <button class="opt" data-n="${n}"><span class="num">${n+1}</span><span>${optHtml(o)}</span></button>`).join('')}
     </div>` }
     ${isMulti ? '<button class="btn go confirm" id="confirmMulti">Confirm selection (Enter)</button>' : ''}
     <div class="free" id="free">
@@ -528,6 +548,7 @@ function render(){
       b.onclick = () => pickOption(opts[+b.dataset.n]));
   }
   card.querySelector('#send').onclick = sendFree;
+  markTyped();
   if (isFree){
     showFree();
     const qk = quickOf(q);
@@ -585,6 +606,7 @@ function renderMatrix(q){
   const left = open.filter(r => mpick[r.label] === undefined).length;
   const guessed = open.filter(r => mpick[r.label] !== undefined && !mtouched[r.label]).length;
   const qtext = resolveText(q.q, q);
+  card.classList.add('wide');
   card.innerHTML = `
     <div class="prog">Question ${i+1} of ${Q.length}</div>
     <div class="progbar"><div class="fill" style="width:${Math.round((i)/Q.length*100)}%"></div></div>
@@ -612,7 +634,17 @@ function renderMatrix(q){
   ta.oninput = () => { mtext = ta.value; };
   // Leave the box open (but unfocused, so number keys still pick) once a note exists.
   if (mtext) showFree();
+  markTyped();
 }
+
+// Toggles the "typed" look: with text in the box the Confirm button goes and only
+// "Enter to submit" is left, which always sends the picks together with the note.
+// Added 27 Dec 2026.
+function markTyped(){
+  const ta = document.getElementById('ta');
+  card.classList.toggle('typed', !!(ta && ta.value.trim()));
+}
+card.addEventListener('input', markTyped);
 
 function answer(val){ answers[Q[i].id] = val; i++; mrow = 0; mpick = {}; mtouched = {}; mseeded = -1; mtext = ''; render(); }
 // Steps back over auto-skipped (skipUnless) questions too; landing on one used to
@@ -632,7 +664,7 @@ function openFree(){ showFree(); const ta=document.getElementById('ta'); if(ta) 
 function prefill(label){
   openFree();
   const ta = document.getElementById('ta');
-  if (ta){ ta.value = label.trim() + ' '; ta.selectionStart = ta.selectionEnd = ta.value.length; }
+  if (ta){ ta.value = label.trim() + ' '; ta.selectionStart = ta.selectionEnd = ta.value.length; markTyped(); }
 }
 function pickOption(opt){
   if (opt.trim().endsWith(':')){ prefill(opt); } else { answer(opt); }
@@ -663,15 +695,26 @@ function sendFree(){
     answer(out);
     return;
   }
+  // Multi: the picks plus the note as a last "_text: ..." entry (27 Dec 2026; it used
+  // to send the text alone and drop every toggle).
+  if (q && q.multi){
+    answer(multiPicks().concat(txt ? ['_text: ' + txt] : []));
+    return;
+  }
   answer(txt);
+}
+function multiPicks(){
+  const opts = optsOf(Q[i]);
+  return Array.from(selected).sort((a,b)=>a-b).map(n=>opts[n]);
 }
 function toggleMulti(n){
   if (selected.has(n)) selected.delete(n); else selected.add(n);
   card.querySelectorAll('.opt').forEach((b,idx)=> b.classList.toggle('sel', selected.has(idx)));
 }
 function confirmMulti(){
-  const opts = optsOf(Q[i]);
-  answer(Array.from(selected).sort((a,b)=>a-b).map(n=>opts[n]));
+  const ta = document.getElementById('ta');
+  const txt = ta ? ta.value.trim() : '';
+  answer(multiPicks().concat(txt ? ['_text: ' + txt] : []));
 }
 
 document.addEventListener('keydown', e => {

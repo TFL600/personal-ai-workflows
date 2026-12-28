@@ -7,7 +7,7 @@ description: Ask the user a row of decisions as fast flashcards in a small brows
 
 Instead of asking one thing at a time in chat, or guessing, line up the choices as flashcards in a small browser window. The user answers with the number keys in seconds, the answers come back as JSON, and I continue with them. I do the bulk. The user makes only the judgements that need them.
 
-The concrete example throughout is the [weekly review](../weekly-review/SKILL.md), which is built entirely on this skill: one window of 20 to 30 cards covering the past week, clashes, the week ahead, a meal plan, the inbox and the to-do list, answered end to end in a few minutes. Most of the rules below were learned on it.
+The concrete example throughout is the [weekly review](../weekly-review/SKILL.md), which is built entirely on this skill: one window of cards covering the past week, clashes, the week ahead, a meal plan, the inbox and the to-do list, answered end to end in a few minutes. Most of the rules below were learned on it.
 
 ## When
 
@@ -25,7 +25,7 @@ Pass the spec as JSON on stdin and an `--out` file to read the answers from:
    {"id":"clash_tue","q":"Clash Tue:\nDentist|10:00-10:30\nTeam call|10:00-11:00\nFix: move the dentist to 11:15"},
    {"id":"recap","q":"Past week recap (Mon 16 - Sun 22 Nov)\n🌸 Work\n• Paper draft|Mon\n• Group meeting|Wed\n🍌 Social\n• Dinner with friends|Fri\n\nAny follow-ups?","freeform":true},
    {"id":"dinners","q":"🍽️ Dinners this week","matrix":true,
-    "options":["Canteen","Cook","Leftovers","Toasties","Out","Social"],
+    "options":["Canteen","Cook","Leftovers","Toasties","Social"],
     "rows":[{"label":"Mon 23|training till 20:00","preset":"Toasties"},
             {"label":"Tue 24|free evening","preset":"Cook"},
             {"label":"Wed 25|free evening","preset":"Leftovers"}]}
@@ -46,17 +46,18 @@ The script opens the window, **blocks until the user submits**, then prints the 
 - `"~~text~~"` renders smaller and struck through, `"!!text!!"` renders as a red highlight. Strikethrough is for context that needs no decision. Red is for something that should probably change (a weekend event before midday, with a later slot proposed on the same line). Confirmed 2026-09-05. Red text alone was too weak on a long card, so `!!` now renders as a filled block (pale red background, dark red bold text, a red bar on the left). Confirmed 2026-10-10. The lesson: an emphasis style has to survive being one line among twenty, so test it inside a full card, not on its own.
 	- Never let a `!!…!!` span the `|` split. Flag one side only, e.g. `"• Training, then food|Mon !!(on call)!!"`. Confirmed 2026-11-22.
 - Inside `q`, `"left|right"` right-aligns the part after the last `|` (`"Book the dentist|Thu (27 Aug)"` puts the day on the right) and `"**text**"` renders bold (highlighting one event inside a full day's schedule). Confirmed 2026-08-23.
+- `"left|right"` works in option strings too (name left, detail right), and `->` is drawn as a quiet arrow everywhere: `"Barbecue|until 21:00 -> 22:30"` shows the current and the proposed end without a line of explanation. Display only: answers and conditions use the option string as written. Added 2026-12-27.
 - `"[label](href)"` renders a styled link that opens in a new tab. For a vault file, pass a real `obsidian://open?vault=<vault name>&file=<url-encoded relative path, no extension>` URI so the click opens the note. Confirmed 2026-08-28.
 - A line starting with a tab renders as a smaller, indented sub-line. Up to three levels (since 2026-09-27), each indenting 22px. Before that only one level rendered, so a genuine sub-item flattened onto its parent and the user read a correct filing as wrong. Put the destination on its own line and let a preview keep its own indentation, so depth means nesting and nothing else.
 - Use `|` consistently within a list or not at all. A single right-aligned line among plain ones reads as misaligned. Only a line containing `|` becomes a flex row.
-- `"matrix": true`: one row per item, with the options laid out across it, so a whole week is decided on one card. Added 2026-10-18 for the weekly review's meal plan. Use it whenever the same question is asked of several items and a flat option list would blow the 9-key limit (7 days times 6 options is 42 options).
+- `"matrix": true`: one row per item, with the options laid out across it, so a whole week is decided on one card. Added 2026-10-18 for the weekly review's meal plan. Use it whenever the same question is asked of several items and a flat option list would blow the 9-key limit (7 days times 5 options is 35 options).
 	- `"rows"`: a list of row labels, or `{label, options}` objects when a row's choices differ. The label takes the usual `"left|right"` split, so the day sits left and its time or context right.
 	- Number keys pick for the highlighted row and jump to the next undecided one, so a week is answered by typing `1 3 2 1 ...`. `↑`/`↓` move between rows, `Enter` confirms, `` ` `` skips the whole card.
 	- The answer is an object, `{"<row label>": "<option>", ...}`. A row left undecided is absent, so read it with `.get()`.
 	- **Give every row a `"preset"`**, the option you think is right, already selected. Confirmed 2026-10-18 ("keep all options open, just pre-populate what you think it is"). An untouched preset renders dashed and the button reads "Confirm (N still my guess)", so the user corrects a filled-in week rather than filling one in, and an untouched row still records an answer.
-	- Free text on a matrix card is a comment, not a replacement. It used to submit the typed string alone and throw every row away, presets included, which lost a whole week of picks once (fixed 2026-11-01). Now a matrix always sends its row map and hangs the text off a `_text` key. **Skip `_text` when iterating rows.**
+	- Free text on a matrix card is a comment, not a replacement. It used to submit the typed string alone and throw every row away, presets included, which lost a whole week of picks once (fixed 2026-11-01). Now a matrix always sends its row map and hangs the text off a `_text` key. **Skip `_text` when iterating rows.** Since 2026-12-27 a `multi` card does the same: the note comes back as a last entry, `"_text: <note>"`, next to the picks, so skip entries with that prefix. Once something is typed the Confirm button disappears and only `Enter to submit` is left, which always sends both.
 	- Prefer a preset to disabling. A genuinely impossible option can take a `-` prefix (`"-Canteen"`), which renders it struck through and unclickable in place, never dropped, since dropping it would shift every later option's number. Use it rarely: the first meal-plan card struck out everything it judged unavailable and the user asked for them all back, because availability is a guess and the user is the one who knows.
-	- Keep option labels to one or two short words. Six options is the practical ceiling before labels truncate. Put the specifics in the row label instead.
+	- Keep option labels to one or two short words. Matrix cards widen to about 1100px (since 2026-11-30). Six options is still the practical ceiling before labels truncate. Put the specifics in the row label instead.
 - `"skipUnless": {"id": "<earlier id>", "includes": "<value>"}`: the card is answered empty automatically and never shown unless that earlier answer includes the value. Use it to chain a meta multi-select ("which days do you want to add a workout to?") into per-day follow-ups. Confirmed 2026-08-23.
 - **Cards that update from earlier answers.** Added 2026-11-22, so later cards reflect what was just answered (a clash resolved on one card shows as resolved on the week overview) and a last card can hold a ready-to-send message built from the answers. Everything is re-evaluated each time a card is shown, so going back and changing an answer updates the later cards.
 	- `q` may be a list of lines. An item is a plain line or `{"if": <cond>, "then": <line or list>, "else": <line or list>}` (nestable, no `else` means no line).
@@ -71,6 +72,8 @@ The script opens the window, **blocks until the user submits**, then prints the 
 
 ## Content inside `q` (learned on the weekly review)
 
+- **Minimal titles, no instruction lines.** An emoji and one to four words (`⏱️ Extend?`, `📥 Inbox`), then the content. If a line explaining how to answer seems needed, fix the option text instead. Confirmed 2026-12-27.
+- **Every card stands on its own.** The user may answer days later, without the session that produced it. Quote the text being changed and say where it lives. Test: would the card make sense to someone who never saw the file name? Confirmed 2026-11-29 and 2026-12-27.
 - **One item per line, each with a leading `•`.** Never comma-joined.
 - Consecutive `•` lines render as one group joined by a vertical rule, so a blank line between bullets now means something: it breaks the group. Saturday's events and Sunday's events with a blank line between them become two visibly separate days. Added 2026-10-17.
 - **Group by the axis the source uses, and give each group both a colour swatch and a plain name**: "🔴 Important", not bare "Tomato" and not bare "Important". The colour cue matters because it is how the user reads the calendar at a glance. Confirmed 2026-08-23, after a plain-name-only version was tried and reverted the same day.
@@ -80,7 +83,8 @@ The script opens the window, **blocks until the user submits**, then prints the 
 - **Two-stage choices: ask the meta question first**, then one skippable card per candidate. Do not guess which one or two candidates matter: propose every one that qualifies and let skip handle the rest. Confirmed 2026-08-23.
 - **Show the before and after when proposing a filed version of raw text**: the original inbox line, a blank line, then a small preview of exactly how it would be written at the destination, matching the destination's own headings and nesting. Confirmed 2026-08-23.
 - **Match the destination's list convention.** To-dos that stay to-dos render as `- [ ]`, reference content as `•`.
-- **Clash cards are multi-line too**: "Clash Tue:" / "X vs Y" / "Fix: ...", not one run-on sentence.
+- **Clashes are multi-line too**: "Tue:" / "X vs Y", not one run-on sentence.
+- **Merge same-shaped cards.** Clashes, inbox items and events during a trip each began as one card per item and each ended up as a single `multi` or `matrix` card. Confirmed 2026-12-07.
 - **Don't point at the next card.** It speaks for itself.
 - **One structured card beats three small ones** when there is a single open question (a balance card with "🌙 Evening plans:" and "🏖️ Weekend plans:" lists is one `freeform` card).
 - **A special item keeps its siblings' card shape.** An automation idea among inbox items gets the same options as every other item, with the difference folded into the text. Confirmed 2026-08-23, after a bespoke card proved more friction than it saved.
@@ -100,7 +104,7 @@ The script opens the window, **blocks until the user submits**, then prints the 
 
 ## Output
 
-One JSON object, `{id: answer, ...}`. Skipped questions are `""` (`[]` for `multi`, `{}` for `matrix`). Free text comes back as typed, `multi` as an array of option strings, `matrix` as `{row label: option}`.
+One JSON object, `{id: answer, ...}`. Skipped questions are `""` (`[]` for `multi`, `{}` for `matrix`). Free text comes back as typed, `multi` as an array of option strings (plus `"_text: <note>"` last if something was typed), `matrix` as `{row label: option}`.
 
 ```json
 {"clash_tue":"apply fix","recap":"no","dinners":{"Mon 23|training till 20:00":"Toasties","Tue 24|free evening":"Cook"}}

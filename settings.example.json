@@ -5,15 +5,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.sh log/WORKLOG.md log/NARRATIVE.md log/OPEN.md",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.sh\" log/WORKLOG.md log/OPEN.md",
             "timeout": 5,
             "statusMessage": "Loading work log..."
-          },
-          {
-            "type": "command",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/improving-workflows-tick.sh 5",
-            "timeout": 5,
-            "statusMessage": "Workflow review due?"
           }
         ]
       }
@@ -23,9 +17,20 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/log-breadcrumb.sh log/WORKLOG.md log/NARRATIVE.md log/OPEN.md",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/log-breadcrumb.sh\" log/WORKLOG.md log/OPEN.md",
             "timeout": 10,
             "statusMessage": "Updating work log..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/wait-for-lid.sh\"",
+            "timeout": 604800
           }
         ]
       }

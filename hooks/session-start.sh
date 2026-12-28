@@ -8,18 +8,17 @@
 # history into every single session.
 #
 # Arg 1: log file, repo-relative (default WORKLOG.md).
-# Arg 2: narrative file, repo-relative (default NARRATIVE.md). Not loaded here,
-# accepted so the log hooks all take the same arguments.
-# Arg 3: open-loops file, repo-relative (default OPEN.md, resolved next to the
+# Arg 2: open-loops file, repo-relative (default OPEN.md, resolved next to the
 # log file if not given).
+#
+# The tail is the newest part because new lines go at the bottom of the work log.
 
 LOGFILE="${1:-WORKLOG.md}"
-NARRFILE="${2:-NARRATIVE.md}"
 PROJECT="$(cd "$(dirname "$0")/../.." && pwd)"
 LOG="$PROJECT/$LOGFILE"
 
-if [ -n "$3" ]; then
-  OPEN="$PROJECT/$3"
+if [ -n "$2" ]; then
+  OPEN="$PROJECT/$2"
 else
   OPEN="$(dirname "$LOG")/OPEN.md"
 fi
@@ -34,8 +33,8 @@ LOG_PART=""
 
 TEXT=""
 [ -n "$OPEN_PART" ] && TEXT="$(printf 'Still open (from %s). Treat as current state, not history:\n\n%s\n\n' \
-  "${3:-$(basename "$(dirname "$OPEN")")/OPEN.md}" "$OPEN_PART")"
-[ -n "$LOG_PART" ] && TEXT="$(printf '%sRecent effects that left no commit (%s tail):\n\n%s' \
+  "${2:-$(basename "$(dirname "$OPEN")")/OPEN.md}" "$OPEN_PART")"
+[ -n "$LOG_PART" ] && TEXT="$(printf '%s\n\nRecent effects that left no commit (%s tail):\n\n%s' \
   "$TEXT" "$LOGFILE" "$LOG_PART")"
 
 cat <<EOF

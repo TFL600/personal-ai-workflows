@@ -27,6 +27,7 @@ Turn whatever the user drops in (screenshots, pasted text, forwarded emails, voi
 - **Timezone gotcha:** when a `timeZone` parameter is passed, the tool reads the clock digits of `startTime` as local time in that zone and ignores the offset in the string. If offset and zone disagree, the event lands an hour off. Make them agree, then check the returned start against what was intended. Confirmed 2026-07-22.
 - **The offset a write echoes back is in the calendar's display timezone**, which follows the user when they travel. A correct write can echo as an hour off. The test: compare the returned `timeZone` and the instant, never the raw offset digits. A wrong write disagrees on the instant, a travelling calendar only on the rendering. Confirmed 2026-09-24.
 - **All-day events:** pass plain UTC midnights (`2026-10-10T00:00:00Z` to `2026-10-11T00:00:00Z`). A `+01:00` offset on an all-day create lands it a day early. Confirmed 2026-08-24.
+- **`update_event` cannot turn an all-day event into a timed one.** It returns success, saves the other fields and leaves the event all-day. Create the timed version, check it, then delete the old one. Confirmed 2026-12-18.
 - Never add attendees or send invites unless asked.
 
 ## A shared calendar
@@ -36,6 +37,7 @@ If you share a calendar with a partner or housemate:
 - Anything involving them goes on the shared calendar, in its default colour (the colour rules below are for the primary calendar).
 - **Exception: anything they must not see goes on primary, with `visibility: private`.** Surprise or gift planning is about them but not an event with them. Test: would the title give the surprise away? Added 2026-10-21.
 - Before creating, check whether they already added it. If so, update theirs rather than duplicating.
+- **A trip goes on the shared calendar only for the days the other person is part of it.** Read their own entries first, stop at the day they leave, and keep the rest on primary even though it is the same trip. Confirmed 2026-12-18.
 - Two events on different calendars for the same plan: merge into one on the shared calendar.
 
 ## Timezone and dates
@@ -89,7 +91,7 @@ A match day or a trip is a chain of back-to-back blocks (pack, travel, meet, eve
 - Match the source language rather than translating.
 - Venue or address in the location field whenever known, and confirm it saved (`create_event` has silently dropped it before).
 - **A special version of a recurring event says so in its title** (`🧺 Sheets`, not `🧺`). The grid shows titles, not descriptions, so a detail that lives only in the description is invisible exactly when you look for it. Confirmed 2026-11-01.
-- **Evenings on call:** any social event on an on-call evening is titled `☎️ <title>`, so the grid shows that the evening comes with a phone that has to stay on. Was `(ON CALL) ` until 2026-11-22, when it ate the title on a phone screen.
+- **Evenings on call:** any social event that overlaps your on-call hours is titled `☎️ <title>`, so the grid shows that the evening comes with a phone that has to stay on. Was `(ON CALL) ` until 2026-11-22, when it ate the title on a phone screen. **Write down the actual hours of a duty.** The calendar block is all-day, but if the duty only covers the evening and night, an afternoon drink gets no prefix and the last date of the block is a free evening. Confirmed 2026-12-07.
 
 ## Descriptions
 
@@ -100,6 +102,8 @@ A match day or a trip is a chain of back-to-back blocks (pack, travel, meet, eve
 ## Standing blocks
 
 - A generic recurring dinner block is deleted on any day with a specific dinner plan. When the specific plan is itself a series, drop the generic block on every occurrence as part of creating it. Confirmed 2026-09-30.
+- **The specific dinner counts on whichever calendar it lives.** Check the shared one too. Confirmed 2026-12-08: this rule already existed, but it named the block's old title and was only ever applied to the primary calendar. **A rule written against an old title or a single calendar stops firing silently when either changes, so restate it in current terms whenever you rename something.**
+- Blocks that mark the end of a working day (the ride home, a wind-down) are deleted on days away and on holiday. Confirmed 2026-12-18.
 - **A multi-day all-day event means you are away for those dates**, even when its title is just a name. Before creating anything home-bound on those dates, check and ask. Its description usually says when you travel. A single all-day event is a marker (birthday, term week) and carries no such meaning. Confirmed 2026-10-18.
 - **A low-priority standing social block yields to a one-off plan on the same evening**, silently, as part of the create. Only ask when the two might genuinely fit together. Confirmed 2026-10-09.
 - A standing instruction from an email (a check-in on certain nights, say) is scoped by what that email actually says. Re-read it before spreading it across a term. Confirmed 2026-10-26.

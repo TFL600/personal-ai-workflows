@@ -9,7 +9,7 @@ A daily message in a chat: mostly a reading (a link, a one-line summary, three q
 
 My example topic is AI verification (how you could check what an AI developer actually trained and ran, the way arms-control treaties are checked). Replace it with whatever you want to get fluent in.
 
-This is a template of my own tutor, close to the real thing.
+This is a template of my own tutor, close to the real thing. **I no longer run it**: since 2026-12-17 I use small learning pages with cards, a quiz and a streak instead, because a reading with three questions a day started to feel like homework.
 
 ## Files
 
