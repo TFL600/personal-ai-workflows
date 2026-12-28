@@ -28,8 +28,8 @@ Run locally, the page works in full but the feedback box has nowhere to save. As
 
 Ask Claude Code to replace `cards.json` and `geo.json` with your city. `engine.js` and `engine.css` hold the streak, quiz and spaced repetition, and know nothing about London, so they work for any topic.
 
-My own copy sits on satellite imagery that I cannot redistribute, so this one draws on a plain dark map. Save an image as `sat.jpg` next to `index.html`, matching the area and size in `geo.json`, and it appears underneath.
+`make_satellite.py` builds the map background from free Copernicus satellite images. Its header explains how to point it at another city.
 
 ## Credits
 
-Map data © OpenStreetMap contributors (ODbL). Photos from Wikimedia Commons, listed with authors and licences in [CREDITS.md](CREDITS.md). Code is MIT, like the rest of the repo.
+Satellite image: contains modified Copernicus Sentinel data 2026. Map data © OpenStreetMap contributors (ODbL). Photos from Wikimedia Commons, listed with authors and licences in [CREDITS.md](CREDITS.md). Code is MIT, like the rest of the repo.

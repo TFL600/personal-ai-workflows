@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>London, zones 1 and 2</title>
-<meta name="claude:search" content="A daily London orientation trainer on a map: learn two key places a day (interchange stations with their Tube lines drawn in colour and stops coloured by fare zone, main line termini, parks with their outlines, famous areas), each with a photo and nearby landmarks, then a short quiz that asks you to name or find them on the map. A streak counter, spaced repetition and an easy to hard setting.">
+<meta name="claude:search" content="A daily London orientation trainer on a satellite map: learn two key places a day (interchange stations with their Tube lines drawn in colour and stops coloured by fare zone, main line termini, parks with their outlines, famous areas), each with a photo and nearby landmarks, then a short quiz that asks you to name or find them on the map. A streak counter, spaced repetition and an easy to hard setting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="engine.css">
@@ -220,8 +220,8 @@ function mapEl(c, opts = {}) {
         for (const f of pins) { const p = P(f.lat, f.lon); top.push(`<circle cx="${p[0]}" cy="${p[1]}" r="${3.8 * u}" fill="#ffb3d9" stroke="#000" stroke-width="${u}"/>`); block(p[0], p[1], 4 * u); L("top", "pin", p[0], p[1], 4 * u, 11, f.name, 50); }
       }
       const lab = placeLabels(labels, vb, u, blocks);
-      wrap.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="Map of London with every place learned so far"><image class="sat" onerror="this.remove()" href="sat.jpg" x="0" y="0" width="${W}" height="${Hh}"/><g class="ov">${parts.join("")}${lab.ov.join("")}</g><g>${top.join("")}${lab.top.join("")}</g><g class="selbox"></g></svg>
-        <span class="credit">Map data: OpenStreetMap</span>
+      wrap.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="Satellite map of London with every place learned so far"><image class="sat" href="sat.jpg" x="0" y="0" width="${W}" height="${Hh}"/><g class="ov">${parts.join("")}${lab.ov.join("")}</g><g>${top.join("")}${lab.top.join("")}</g><g class="selbox"></g></svg>
+        <span class="credit">Copernicus Sentinel data 2026 · Map data: OpenStreetMap</span>
         <div class="mapbar"><button type="button" class="zoom">Whole map</button></div>`;
       wrap.querySelector(".zoom").onclick = () => { view = null; zoomed = false; wrap._draw(); };
       wrap.querySelector("svg").addEventListener("click", e => {
@@ -274,9 +274,9 @@ function mapEl(c, opts = {}) {
       }
     }
     const lab = placeLabels(labels, vb, u, blocks);
-    wrap.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="${opts.label ? esc(c.name) + " on a map of London" : "Map of London"}"><image class="sat" onerror="this.remove()" href="sat.jpg" x="0" y="0" width="${W}" height="${Hh}"/><g>${top.join("")}${lab.top.join("")}</g><g class="ov"${opts.hide ? ' style="display:none"' : ""}>${parts.join("")}${lab.ov.join("")}</g><g class="missline">${wrap._miss ? `<line x1="${wrap._tap[0]}" y1="${wrap._tap[1]}" x2="${cx}" y2="${cy}" stroke="#ffd300" stroke-width="${2.5 * u}" stroke-dasharray="${8 * u} ${5 * u}"/>` : ""}</g><g class="tapmark">${wrap._tap ? `<circle cx="${wrap._tap[0]}" cy="${wrap._tap[1]}" r="${6 * u}" fill="#ffd300" stroke="#000" stroke-width="${1.6 * u}"/>${wrap._miss ? `<text class="lbl" style="font-size:${12 * u}px;stroke-width:${3.4 * u}px" x="${wrap._tap[0] + 9 * u}" y="${wrap._tap[1] + 4 * u}">You</text>` : ""}` : ""}</g><g class="selbox"></g></svg>
+    wrap.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="${opts.label ? esc(c.name) + " on a satellite map of London" : "Satellite map of London"}"><image class="sat" href="sat.jpg" x="0" y="0" width="${W}" height="${Hh}"/><g>${top.join("")}${lab.top.join("")}</g><g class="ov"${opts.hide ? ' style="display:none"' : ""}>${parts.join("")}${lab.ov.join("")}</g><g class="missline">${wrap._miss ? `<line x1="${wrap._tap[0]}" y1="${wrap._tap[1]}" x2="${cx}" y2="${cy}" stroke="#ffd300" stroke-width="${2.5 * u}" stroke-dasharray="${8 * u} ${5 * u}"/>` : ""}</g><g class="tapmark">${wrap._tap ? `<circle cx="${wrap._tap[0]}" cy="${wrap._tap[1]}" r="${6 * u}" fill="#ffd300" stroke="#000" stroke-width="${1.6 * u}"/>${wrap._miss ? `<text class="lbl" style="font-size:${12 * u}px;stroke-width:${3.4 * u}px" x="${wrap._tap[0] + 9 * u}" y="${wrap._tap[1] + 4 * u}">You</text>` : ""}` : ""}</g><g class="selbox"></g></svg>
       ${c.st && !opts.noLines && !opts.hide ? `<div class="legend">Stops by zone <span><i style="background:#fff"></i>1</span><span><i style="background:#5fc4ff"></i>2</span><span><i style="background:#ffb347"></i>3</span><span><i style="background:#ff7a7a"></i>4+</span></div>` : ""}
-      <span class="credit">Map data: OpenStreetMap</span>
+      <span class="credit">Copernicus Sentinel data 2026 · Map data: OpenStreetMap</span>
       <div class="mapbar"><button type="button" class="zoom">${zoomed || view ? "Whole map" : "Zoom in"}</button></div>`;
     wrap.querySelector(".zoom").onclick = () => { if (zoomed || view) { view = null; zoomed = false; } else zoomed = true; wrap._draw(); };
     if (opts.tap) wrap.querySelector("svg").addEventListener("click", e => {
@@ -350,7 +350,7 @@ window.DECK = {
   dbCards: true,
   levelNotes: { easy: "Name what is marked or pictured, from four options. Places you know well come back often.", normal: "Name it, or pick its lines. Places due for review first.", hard: "Find it on the map yourself. Your misses come back most." },
   allDone: "More places arrive soon. The quiz keeps going in the meantime.",
-  footer: "Map data © OpenStreetMap contributors. Photos: Wikimedia Commons, see each credit and CREDITS.md.",
+  footer: "Satellite image: contains modified Copernicus Sentinel data 2026. Map data © OpenStreetMap contributors. Photos: Wikimedia Commons, see each credit and CREDITS.md.",
   label: c => c.name,
   cards: [],
   renderLearn(c, el, H) {

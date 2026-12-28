@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+scripts/daily-reminder/config.json
+scripts/daily-reminder/state.json
