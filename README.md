@@ -2,6 +2,8 @@
 
 Templates of the AI workflows I use to run my week: [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills), plus the hooks that let them learn.
 
+**Video (5 min):** [How I organise my life with Claude Code in WhatsApp](https://youtu.be/X_ok0OctZJI)
+
 ## Start here
 
 Give this link to your Claude and tell it what you liked:
