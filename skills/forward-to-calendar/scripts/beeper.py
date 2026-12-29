@@ -32,7 +32,7 @@ def token():
         servers = json.loads((Path.home() / ".claude.json").read_text())["mcpServers"]
         return servers["beeper"]["headers"]["Authorization"].removeprefix("Bearer ").strip()
     except (OSError, KeyError, ValueError):
-        sys.exit("no Beeper token: set BEEPER_TOKEN, or add Beeper's MCP server to Claude Code")
+        sys.exit("no Beeper token: set BEEPER_TOKEN, or add Beeper to Claude Code with a token, see Connect WhatsApp in SETUP.md")
 
 
 def request(path, body=None):

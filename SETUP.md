@@ -20,9 +20,9 @@
 | For | They need |
 | --- | --- |
 | Everything | Claude Code, which needs a paid Claude plan or API credit, and one folder in git for notes, skills and logs. Python 3 for the scripts |
-| Calendar workflows | A calendar connector. The skills are written for Google Calendar |
+| Calendar workflows | A calendar connector. The skills are written for Google Calendar: they connect it on claude.ai, in the settings under Connectors |
 | Email invitations | A Gmail connector, and a plus-address such as `name+cal@...` on their own Gmail address, which Gmail delivers without any setup |
-| WhatsApp chats | A bridge with an MCP server. [Beeper Desktop](https://www.beeper.com) works for me: they connect WhatsApp in the app, then turn on its API and add its MCP server to Claude Code, following Beeper's current instructions |
+| WhatsApp chats | A bridge with an MCP server. [Beeper Desktop](https://www.beeper.com) works for me: see [Connect WhatsApp](#connect-whatsapp) below |
 | Unattended runs | The Claude desktop app, open, on a computer that is awake |
 
 No WhatsApp or no wish to connect it: the email route, the weekly review and the inbox all work without it.
@@ -44,7 +44,7 @@ my-assistant/
 Copy only the skills the chosen workflow needs into `.claude/skills/`, plus the ones they link to (all calendar workflows need `calendar`, the weekly review also needs `decisions`). Then go through each copied skill with them and replace what is personal. Skip the hooks at first.
 
 - **Paths.** The skills call their scripts under `~/.claude/skills/`. If you installed into the project folder, replace that with the full path of `<folder>/.claude/skills/` in every copied file.
-- **Sync.** Quick capture from an iPhone needs the folder in iCloud Drive. Then keep git's own data out of iCloud, because a sync conflict in there can damage it: `git init --separate-git-dir ~/repos/my-assistant.git`. Without phone capture, keep the folder outside iCloud.
+- **Sync.** Quick capture from an iPhone needs the folder in iCloud Drive. Then keep git's own data out of iCloud, because a sync conflict in there can damage it: `mkdir -p ~/repos && git init --separate-git-dir ~/repos/my-assistant.git`. Without phone capture, keep the folder outside iCloud.
 
 ## Step 2: calendar rules from their own past
 
@@ -56,21 +56,38 @@ Nobody wants to write out their preferences. Work them out:
 4. They correct you. Write the result into their copy of `skills/calendar/SKILL.md`, replacing my rules. Keep the notes about the Google Calendar tools.
 5. From then on every correction becomes a rule. "Dinners with Tom take 3 hours" is one line.
 
+## Connect WhatsApp
+
+Only for the workflows that use a chat: A, B and the daily message of C. The weekly review does not need it.
+
+1. They install [Beeper Desktop](https://www.beeper.com), connect WhatsApp in it, and turn on its API. The settings are under Settings, Integrations ([Beeper's instructions](https://developers.beeper.com/desktop-api/mcp)).
+2. There they press **+** next to **Approved connections** and create a token. If Beeper asks: allow sensitive actions, because sending a message or a ✅ needs it, and pick how long it lasts. When it expires, the unattended runs stop.
+3. They add Beeper to Claude Code by running this in a terminal themselves, with their own token in it. The token never goes in the chat with you:
+
+   ```bash
+   claude mcp add beeper http://localhost:23373/v0/mcp -t http -H "Authorization: Bearer YOUR_TOKEN" -s user
+   ```
+
+   Without the `-H` part, Beeper asks for approval in a window instead. That works for you, but the scripts here cannot find the token then, and access ends after 30 days unless they choose longer.
+4. They start a new session, and you test it with one read-only call.
+5. They make the chats they need: WhatsApp groups with nobody else in them. If their version insists on a member, they add someone who knows about it and remove them again. `🤖 Calendar` and `🤖 Decide` for A, `🤖 Decide` for B, `🤖 Learn` for C.
+6. You find the chat IDs by exact title and write them in `CLAUDE.md`.
+
 ## Step 3: pick one workflow
 
 ### A. Forward a plan, get a calendar event
 Skill: [forward-to-calendar](skills/forward-to-calendar/SKILL.md).
 
-1. WhatsApp: they make a group with nobody else in it. If their version insists on a member, they add someone who knows about it and remove them again. Name it clearly, say `🤖 Calendar`, and make a second one, `🤖 Decide`, for questions.
-2. Find both chat IDs by exact title and write them in `CLAUDE.md`.
-3. Email: use the plus-address and make a `cal-done` label.
-4. Set the cursor to now, so old messages are never processed.
-5. Test by hand: they forward one real plan, you run the skill, they check the event. Repeat with a screenshot and a voice note. Voice notes need local transcription, see [feedback-reader](https://github.com/TFL600/feedback-reader).
+1. For WhatsApp, do [Connect WhatsApp](#connect-whatsapp) first, with the chats `🤖 Calendar` and `🤖 Decide`.
+2. For email, use the plus-address and make a `cal-done` label.
+3. Set the cursor to now, so old messages are never processed.
+4. Test by hand: they forward one real plan, you run the skill, they check the event. Repeat with a screenshot.
+5. Voice notes come later, because they need transcription on their own computer: `brew install whisper-cpp ffmpeg`, a whisper model, and the whisper script of [feedback-reader](https://github.com/TFL600/feedback-reader). Set that up with them once typed answers work.
 6. Tell them to answer a question in `🤖 Decide` by swiping on it, also with a voice note. That is how you know which question it belongs to.
 7. Then schedule it: [calendar-queue](scheduled-tasks/calendar-queue.md). Forwards are handled the next morning. For within the hour, see "Within the hour" in [scheduled-tasks](scheduled-tasks/README.md).
 
 ### B. The Decide chat
-Skill: [decide-chat](skills/decide-chat/SKILL.md). Quick thoughts go into `Inbox/`, and Claude proposes the ones it can do. Nothing is built before a yes. Schedule: [decide-chat](scheduled-tasks/decide-chat.md).
+Skill: [decide-chat](skills/decide-chat/SKILL.md). Quick thoughts go into `Inbox/`, and Claude proposes the ones it can do. Nothing is built before a yes. It needs [Connect WhatsApp](#connect-whatsapp) first, with the chat `🤖 Decide`. For the first try, they put one small idea in `Inbox/` and type `todos`. Schedule: [decide-chat](scheduled-tasks/decide-chat.md).
 
 Quick capture, on iPhone and Mac: they build a Shortcut called `Add Todo` with **Ask for Input**, **Text** (`- [ ] ` plus the input), **Set Name** (the current date as `yyyy-MM-dd-HHmmss`, plus `.md`) and **Save File** into `Inbox/`, with overwrite off. This needs the folder in iCloud Drive. Put it in Control Centre on the phone, and start it from Spotlight or Raycast on the Mac. One new file per thought, never add to a shared file: a device that syncs late would overwrite the rest.
 
@@ -78,6 +95,10 @@ Quick capture, on iPhone and Mac: they build a Shortcut called `Add Todo` with *
 Skill: [learning-page](skills/learning-page/SKILL.md), example: [London](pages/london/README.md). Schedule: [learning-page](scheduled-tasks/learning-page.md).
 
 Copy `pages/london/` into their folder as `pages/<topic>/` and start from that. For a link that opens on their phone and a feedback box that reaches you, the page has to be a private Claude artifact with a database. On their own computer only, it works without both.
+
+- London is several files, and an artifact may have to be one. If your tool takes only a single file, put the styles, scripts and JSON inside it, and the photos in a smaller size.
+- Before you schedule anything, they send one piece of feedback from their phone and you read it back.
+- For the daily message, do [Connect WhatsApp](#connect-whatsapp) first, with the chat `🤖 Learn`.
 
 ### D. The weekly review
 Skill: [weekly-review](skills/weekly-review/SKILL.md). Start with the four cards in [starter-cards.md](skills/weekly-review/starter-cards.md): last week with follow-ups, slots for one goal such as running, one free evening to protect, and the inbox. Leave the rest of that long skill out until they ask for it.

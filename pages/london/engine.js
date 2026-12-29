@@ -523,7 +523,7 @@ function feedbackBox() {
     const about = box.querySelector("#ln-fbabout");
     const row = { kind: "feedback", text, at: new Date().toISOString(), tab, card: about && about.checked ? fbCard.id : null };
     ta.value = "";
-    if (!db) { f.insertAdjacentHTML("beforeend", `<p class="ln-meta">Could not save: sign in to claude.ai.</p>`); return; }
+    if (!db) { f.insertAdjacentHTML("beforeend", `<p class="ln-meta">Could not save. Feedback only works on the published page, signed in to claude.ai.</p>`); return; }
     try { await appendOwn("feedback", row); const n = feedbackBox(); n.open = true; box.replaceWith(n); }
     catch { f.insertAdjacentHTML("beforeend", `<p class="ln-meta">Could not save just now.</p>`); }
   };

@@ -4,7 +4,7 @@ A small script that texts you once a day in a chat of your own, keeps score when
 
 There is no AI in it. Claude wrote it, and since the job needs no judgement, a plain script does it for free.
 
-1. Install [Beeper](https://www.beeper.com), connect WhatsApp, and turn on the API under Settings, Developers.
+1. Install [Beeper](https://www.beeper.com), connect WhatsApp, and turn on the API under Settings, Integrations.
 2. Make a WhatsApp group with only you in it. Ask Claude Code or Codex for its chat ID, or look it up through the Beeper API.
 3. Copy `config.example.json` to `config.json` and fill it in.
 4. Try it with `python3 daily_reminder.py --dry-run`.

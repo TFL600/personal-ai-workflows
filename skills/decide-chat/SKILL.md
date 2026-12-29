@@ -24,7 +24,7 @@ Quick thoughts land in `Inbox/`, one file each. Many are things Claude can do: a
 	- **Done:** what was built and how to try it.
 	- **Still open:** unanswered questions, one line each.
 	- **New:** each new item word for word, then "I'd: ..." with the plan, or a question. Numbered, so a reply can say "1 yes, 2 no".
-5. **On other days** build and send nothing.
+5. **On other days** build and send nothing. The first run, and a run the user asked for with `todos`, count as a report day.
 6. **Make it noticed.** Your messages come from the user's own account, so they raise no notification. After sending, set a chat reminder one minute ahead, if the messaging app has that.
 7. **Save the state** last, so a failed run repeats rather than loses something.
 

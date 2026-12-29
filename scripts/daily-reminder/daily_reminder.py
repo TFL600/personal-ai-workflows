@@ -36,7 +36,7 @@ def token():
         conf = json.loads((Path.home() / ".claude.json").read_text())
         return conf["mcpServers"]["beeper"]["headers"]["Authorization"].removeprefix("Bearer ").strip()
     except (OSError, KeyError, ValueError):
-        sys.exit("FAIL no Beeper token: set BEEPER_TOKEN (Beeper, Settings, Developers)")
+        sys.exit("FAIL no Beeper token: set BEEPER_TOKEN (Beeper, Settings, Integrations)")
 
 
 def call(tool, args):
