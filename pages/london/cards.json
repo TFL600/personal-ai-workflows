@@ -2029,5 +2029,216 @@
    "url": "https://commons.wikimedia.org/wiki/File:London_Fields_(3690791696).jpg",
    "page": null
   }
+ },
+ {
+  "id": "ladbroke",
+  "borough": "Kensington and Chelsea",
+  "kind": "Area",
+  "name": "Ladbroke Grove",
+  "zone": "2",
+  "area": [
+   51.519,
+   -0.209,
+   520
+  ],
+  "marks": [
+   {
+    "name": "Trellick Tower",
+    "p": [
+     1189.1,
+     1257.6
+    ]
+   },
+   {
+    "name": "Portobello Road",
+    "p": [
+     1193.6,
+     1396.8
+    ]
+   }
+  ],
+  "photo": "photos/ladbroke.jpg",
+  "photoNote": "Notting Hill Carnival filling the street",
+  "text": "The north end of Notting Hill, just east of White City, where the August Carnival parade runs up its long main street.",
+  "trick": "Look for <b>Trellick Tower</b>, the 31-storey concrete block with its lift shaft standing apart.",
+  "areaP": [
+   1149.0,
+   1344.0
+  ],
+  "photoCredit": {
+   "file": "Notting_Hill_Carnival_2006_006.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Notting_Hill_Carnival_2006_006.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "peckham",
+  "borough": "Southwark",
+  "kind": "Area",
+  "name": "Peckham",
+  "zone": "2",
+  "area": [
+   51.471,
+   -0.068,
+   600
+  ],
+  "marks": [
+   {
+    "name": "Peckham Library",
+    "p": [
+     2776.6,
+     2179.9
+    ]
+   }
+  ],
+  "photo": "photos/peckham.jpg",
+  "photoNote": "Rye Lane, Peckham's busy high street",
+  "text": "Lively south-east London around Rye Lane, known for West African food shops, rooftop bars and young artists.",
+  "trick": "No Tube: like Hackney, Peckham is <b>Overground</b> land, at Peckham Rye.",
+  "areaP": [
+   2791.7,
+   2242.2
+  ],
+  "photoCredit": {
+   "file": "Rye_Lane_in_Peckham._-_geograph.org.uk_-_8189377.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Rye_Lane_in_Peckham._-_geograph.org.uk_-_8189377.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "dalston",
+  "borough": "Hackney",
+  "kind": "Area",
+  "name": "Dalston",
+  "zone": "2",
+  "area": [
+   51.5465,
+   -0.075,
+   480
+  ],
+  "marks": [
+   {
+    "name": "Ridley Road Market",
+    "p": [
+     2734.7,
+     798.9
+    ]
+   }
+  ],
+  "photo": "photos/dalston.jpg",
+  "photoNote": "A fruit stall at Ridley Road Market",
+  "text": "Late-night bars, Turkish grills and the Ridley Road street market, straight up the road north of Shoreditch.",
+  "trick": "One dead-straight <b>Roman road</b> runs from the City through Shoreditch to Dalston.",
+  "areaP": [
+   2710.2,
+   828.9
+  ],
+  "photoCredit": {
+   "file": "Ridley_road_market_dalston_1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Ridley_road_market_dalston_1.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "maidavale",
+  "borough": "Westminster",
+  "kind": "Area",
+  "name": "Maida Vale",
+  "zone": "2",
+  "area": [
+   51.5265,
+   -0.184,
+   520
+  ],
+  "marks": [
+   {
+    "name": "Little Venice",
+    "p": [
+     1486.8,
+     1325.2
+    ]
+   }
+  ],
+  "photo": "photos/maidavale.jpg",
+  "photoNote": "Narrowboats moored at Little Venice",
+  "text": "Quiet, grand streets just north of Paddington, with the narrowboats of Little Venice at the southern end.",
+  "trick": "Follow the canal: from <b>Little Venice</b> the towpath leads east to Regent's Park and Camden.",
+  "areaP": [
+   1440.2,
+   1203.5
+  ],
+  "photoCredit": {
+   "file": "London_UK_Little-Venice-01.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:London_UK_Little-Venice-01.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "dulwich",
+  "borough": "Southwark",
+  "kind": "Area",
+  "name": "Dulwich",
+  "zone": "2/3",
+  "area": [
+   51.447,
+   -0.0845,
+   650
+  ],
+  "marks": [
+   {
+    "name": "Dulwich Picture Gallery",
+    "p": [
+     2577.5,
+     2707.6
+    ]
+   }
+  ],
+  "photo": "photos/dulwich.jpg",
+  "photoNote": "Dulwich Picture Gallery, designed by John Soane",
+  "text": "Leafy, village-like south London below Peckham, with a park and England's oldest public art gallery.",
+  "trick": "Say it <b>Dull-itch</b>: the w is silent, as in Chiswick.",
+  "areaP": [
+   2599.5,
+   2691.0
+  ],
+  "photoCredit": {
+   "file": "Dulwich_Picture_Gallery,_main_entrance.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Dulwich_Picture_Gallery,_main_entrance.JPG",
+   "page": null
+  }
+ },
+ {
+  "id": "bethnal",
+  "borough": "Tower Hamlets",
+  "kind": "Area",
+  "name": "Bethnal Green",
+  "zone": "2",
+  "area": [
+   51.528,
+   -0.061,
+   560
+  ],
+  "marks": [
+   {
+    "name": "Columbia Road Flower Market",
+    "p": [
+     2775.4,
+     1149.2
+    ]
+   }
+  ],
+  "photo": "photos/bethnal.jpg",
+  "photoNote": "Columbia Road on flower market day",
+  "text": "East End neighbourhood between Shoreditch and Victoria Park, packed on Sundays for the Columbia Road flower market.",
+  "trick": "On the <b>red</b> Central line, one stop east of Liverpool Street.",
+  "areaP": [
+   2873.3,
+   1175.4
+  ],
+  "photoCredit": {
+   "file": "Columbia_Road_Flower_Market_2022.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Columbia_Road_Flower_Market_2022.jpg",
+   "page": null
+  }
  }
 ]
