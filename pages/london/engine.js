@@ -14,7 +14,7 @@ const today = () => dayKey(new Date());
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const INTERVAL = [0, 1, 2, 4, 7, 14, 30];
-const LEVELS = [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]];
+const LEVELS = D.levels || [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]];
 let byId = Object.fromEntries(D.cards.map(c => [c.id, c]));
 // Cards added later through the page's database (by the daily run) join the embedded ones.
 function addCards(list) {
@@ -124,17 +124,20 @@ function grade(card, right) {
 }
 function choose(recent) {
   const t = today();
-  const pool = Object.keys(S.cards).filter(id => byId[id]).map(id => ({ id, c: S.cards[id] }));
+  let pool = Object.keys(S.cards).filter(id => byId[id]).map(id => ({ id, c: S.cards[id] }));
   if (!pool.length) return null;
+  // restDays: a card asked in the last few days rests, and cards never asked come first (Dutch page, 29 Dec).
+  const rest = D.restDays ? pool.filter(({ c }) => !c.last || diffDays(t, c.last) >= D.restDays) : pool;
+  if (rest.length >= 4) pool = rest;
   const avoid = new Set(recent.slice(-Math.min(3, pool.length - 1)));
   const w = ({ id, c }) => {
     if (avoid.has(id)) return 0;
     const due = diffDays(t, c.due) >= 0, weak = c.hist.length ? !c.hist[c.hist.length - 1] || c.w > c.r : c.box <= 1, strong = c.box >= 3;
     if (S.level === "easy") return (strong ? 4 : 0) + (due ? 2 : 0.5) + (weak ? 0.5 : 0) + 0.2;
-    if (S.level === "hard") return (weak ? 6 : 0) + (due ? 3 : 0) + (strong ? 0.2 : 1) + 0.1;
+    if (S.level === "hard" || S.level === "expert") return (weak ? 6 : 0) + (due ? 3 : 0) + (strong ? 0.2 : 1) + 0.1;
     return (due ? 4 : 0.6) + (weak ? 2 : 0) + 0.2;
   };
-  const ws = pool.map(p => [p, w(p)]), tot = ws.reduce((a, [, x]) => a + x, 0);
+  const ws = pool.map(p => [p, w(p) && w(p) + (D.restDays && !p.c.hist.length ? 12 : 0)]), tot = ws.reduce((a, [, x]) => a + x, 0);
   if (!tot) return byId[pool[0].id];
   let r = Math.random() * tot;
   for (const [p, x] of ws) { if ((r -= x) <= 0) return byId[p.id]; }
@@ -523,7 +526,7 @@ function feedbackBox() {
     const about = box.querySelector("#ln-fbabout");
     const row = { kind: "feedback", text, at: new Date().toISOString(), tab, card: about && about.checked ? fbCard.id : null };
     ta.value = "";
-    if (!db) { f.insertAdjacentHTML("beforeend", `<p class="ln-meta">Could not save. Feedback only works on the published page, signed in to claude.ai.</p>`); return; }
+    if (!db) { f.insertAdjacentHTML("beforeend", `<p class="ln-meta">Could not save: sign in to claude.ai.</p>`); return; }
     try { await appendOwn("feedback", row); const n = feedbackBox(); n.open = true; box.replaceWith(n); }
     catch { f.insertAdjacentHTML("beforeend", `<p class="ln-meta">Could not save just now.</p>`); }
   };

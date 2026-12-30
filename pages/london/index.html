@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>London, zones 1 and 2</title>
-<meta name="claude:search" content="A daily London orientation trainer on a satellite map: learn two key places a day (interchange stations with their Tube lines drawn in colour and stops coloured by fare zone, main line termini, parks with their outlines, famous areas), each with a photo and nearby landmarks, then a short quiz that asks you to name or find them on the map. A streak counter, spaced repetition and an easy to hard setting.">
+<meta name="claude:search" content="A daily London orientation trainer on a satellite map: learn two key places a day (interchange stations with their Tube lines drawn in colour and stops coloured by fare zone, main line termini, parks with their outlines, famous areas), each with a photo and nearby landmarks, then a short quiz that asks you to name or find them, say which way one lies from another, pick what is next door or choose the route. Tube, Elizabeth line, Overground and DLR are drawn, and the map zooms out to all of London. A streak counter, spaced repetition and four levels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="engine.css">
@@ -36,11 +36,12 @@
 .mapbar button{background:rgba(0,0,0,.7);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;cursor:pointer}
 .legend{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;border-radius:8px;padding:4px 8px;display:flex;gap:8px;align-items:center}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;vertical-align:-1px;border:1px solid #000}
-.credit{position:absolute;left:8px;bottom:6px;font-size:11px;color:rgba(255,255,255,.7)}
+.credit{position:absolute;left:8px;bottom:6px;max-width:calc(100% - 235px);line-height:1.25;font-size:11px;color:rgba(255,255,255,.7)}
 .kind{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--line);margin-right:6px}
 .place{font-size:clamp(28px,6vw,38px);margin:6px 0 4px}
 .lines{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .lchip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px}
+.lchip i.dual{height:10px}
 .lchip i{width:22px;height:8px;border-radius:4px;display:inline-block;outline:1px solid var(--muted)}
 .trick{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--card))}
 .trick b{color:var(--accent)}
@@ -62,7 +63,7 @@
 {
 const ZONE_COL = z => !z || !z.length ? "#bbbbbb" : z[0] === 1 ? "#ffffff" : z[0] === 2 ? "#5fc4ff" : z[0] === 3 ? "#ffb347" : "#ff7a7a";
 let geo = null, cards = null, pins = [];
-const W = 4096, Hh = 3072, FULL = [0, 0, W, Hh], CENTRE = [1198, 856, 1632, 1224];
+const W = 4096, Hh = 3072, FULL = [0, 0, W, Hh], WORLD = [-2400, -1464, 8000, 6000], CENTRE = [1198, 856, 1632, 1224];
 const M = 256 / (156543.03 * Math.cos(51.51 * Math.PI / 180) / 2 ** 14) / 256; // image px per metre
 const P = (lat, lon) => { const n = 2 ** 14; return [((lon + 180) / 360 * n - geo.x0) * 256, ((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n - geo.y0) * 256]; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -78,7 +79,11 @@ function centre(c) {
   if (c.park) { const r = geo.parks[c.park[0]][0]; return [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[1], 0) / r.length]; }
   return [W / 2, Hh / 2];
 }
-const clampFrame = ([x, y]) => [Math.max(0, Math.min(W - CENTRE[2], x - CENTRE[2] / 2)), Math.max(0, Math.min(Hh - CENTRE[3], y - CENTRE[3] / 2)), CENTRE[2], CENTRE[3]];
+const clampX = (x, w) => Math.max(WORLD[0], Math.min(WORLD[0] + WORLD[2] - w, x)), clampY = (y, h) => Math.max(WORLD[1], Math.min(WORLD[1] + WORLD[3] - h, y));
+const clampFrame = ([x, y]) => [clampX(x - CENTRE[2] / 2, CENTRE[2]), clampY(y - CENTRE[3] / 2, CENTRE[3]), CENTRE[2], CENTRE[3]];
+// Two satellite pictures: a sharp one of inner London on a coarser one of all of London (geo.far), with the outline of
+// Greater London on top. Without geo.far the ground around the sharp one is plain, with the Thames drawn in.
+const backdrop = () => `<rect x="${WORLD[0] - 4000}" y="${WORLD[1] - 3000}" width="${WORLD[2] + 8000}" height="${WORLD[3] + 6000}" fill="#0d1210"/>${geo.far ? `<image class="sat" href="${geo.far}" x="${WORLD[0]}" y="${WORLD[1]}" width="${WORLD[2]}" height="${WORLD[3]}"/>` : geo.backdrop ? `<path d="${geo.backdrop.london}" fill="#1d2a22" stroke="#6f8376" stroke-width="10"/><path d="${geo.backdrop.thames}" fill="#27465c"/>` : ""}<image class="sat" href="sat.jpg" x="0" y="0" width="${W}" height="${Hh}"/>${geo.far && geo.backdrop ? `<path d="${geo.backdrop.london}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="22"/><path d="${geo.backdrop.london}" fill="none" stroke="#e8efe9" stroke-width="10"/>` : ""}`;
 const areaR = (c, u) => Math.max(c.area[2] * M, c.kind === "Stadium" ? 13 * u : 0); // a football ground is tiny on the whole map
 const bridgeR = (c, u) => Math.max(14 * u, Math.hypot(c.bridgeP[0][0] - c.bridgeP[1][0], c.bridgeP[0][1] - c.bridgeP[1][1]) / 2 + 5 * u);
 const ring = r => "M" + r.map(p => p.join(",")).join("L") + "Z";
@@ -100,7 +105,7 @@ function drawLines(list, wid, gap, u) {
     const [p, q] = s[i - 1] < s[i] ? [a, b] : [b, a];
     const dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy) || 1, nx = -dy / len * off, ny = dx / len * off;
     const dark = l.colour === "#000000", col = dark ? "#111" : l.colour;
-    out.push(`<line x1="${a[0] + nx}" y1="${a[1] + ny}" x2="${b[0] + nx}" y2="${b[1] + ny}" stroke="${dark ? "#fff" : "#000"}" stroke-opacity="${dark ? .9 : .55}" stroke-width="${wid + 1.6 * u}" stroke-linecap="round"/><line x1="${a[0] + nx}" y1="${a[1] + ny}" x2="${b[0] + nx}" y2="${b[1] + ny}" stroke="${col}" stroke-width="${wid}" stroke-linecap="round"/>`);
+    out.push(`<line x1="${a[0] + nx}" y1="${a[1] + ny}" x2="${b[0] + nx}" y2="${b[1] + ny}" stroke="${dark ? "#fff" : "#000"}" stroke-opacity="${dark ? .9 : .55}" stroke-width="${wid + 1.6 * u}" stroke-linecap="round"/><line x1="${a[0] + nx}" y1="${a[1] + ny}" x2="${b[0] + nx}" y2="${b[1] + ny}" stroke="${col}" stroke-width="${wid}" stroke-linecap="round"/>${l.group ? `<line x1="${a[0] + nx}" y1="${a[1] + ny}" x2="${b[0] + nx}" y2="${b[1] + ny}" stroke="#fff" stroke-width="${wid * .33}"/>` : ""}`);
     dots.set(s[i - 1], a); dots.set(s[i], b);
   }
   for (const [n, p] of dots) out.push(`<circle cx="${p[0]}" cy="${p[1]}" r="${wid * .8}" fill="${ZONE_COL(geo.stations[n].z)}" stroke="#000" stroke-width="${.8 * u}"/>`);
@@ -142,12 +147,22 @@ function mapEl(c, opts = {}) {
   wrap.className = "map" + (opts.tap ? " tap" : "");
   let zoomed = false, view = null; // view: a frame set by scrolling, dragging a box or pinching
   const minW = 260;
+  // The standard view fits everything the map has to show. A question never gives a far place away: it opens on all of London.
+  const home = () => {
+    const pts = opts.route ? opts.route.flatMap(l => l.segs[0].map(n => geo.stations[n].p)) : [c, ...(opts.also || [])].map(centre);
+    if (opts.route || opts.also) { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), a = Math.min(...xs), b = Math.min(...ys), pad = 260; return fit([a - pad, b - pad, Math.max(...xs) - a + 2 * pad, Math.max(...ys) - b + 2 * pad]); }
+    if (inside(pts[0], HOME, 60)) return HOME;
+    if (inside(pts[0], FULL, 60)) return FULL;
+    if (opts.tap || opts.explore) return WORLD;
+    const [x, y] = pts[0], x0 = Math.min(x - 350, CENTRE[0]), y0 = Math.min(y - 350, CENTRE[1]);
+    return fit([x0, y0, Math.max(x + 350, CENTRE[0] + CENTRE[2]) - x0, Math.max(y + 1000, CENTRE[1] + CENTRE[3]) - y0]);
+  };
   const fit = f => { // keep 4:3, inside the image, not too small
     let [x, y, w, h] = f; const cx = x + w / 2, cy = y + h / 2;
-    w = Math.max(minW, Math.min(W, Math.max(w, h * 4 / 3))); h = w * 3 / 4; if (h > Hh) { h = Hh; w = h * 4 / 3; }
-    return [Math.max(0, Math.min(W - w, cx - w / 2)), Math.max(0, Math.min(Hh - h, cy - h / 2)), w, h];
+    w = Math.max(minW, Math.min(WORLD[2], Math.max(w, h * 4 / 3))); h = w * 3 / 4;
+    return [clampX(cx - w / 2, w), clampY(cy - h / 2, h), w, h];
   };
-  wrap._frame = () => view || (zoomed ? (opts.zoomTo === "centre" ? CENTRE : clampFrame(centre(c))) : (inside(centre(c), HOME, 60) ? HOME : FULL));
+  wrap._frame = () => view || (zoomed ? (opts.zoomTo === "centre" ? CENTRE : clampFrame(centre(c))) : home());
   wrap.setView = f => { view = f ? fit(f) : null; if (!f) zoomed = false; wrap._draw(); };
   const zoomBy = (k, px, py) => { const f = wrap._frame(); const ax = px ?? f[0] + f[2] / 2, ay = py ?? f[1] + f[3] / 2; wrap.setView([ax - (ax - f[0]) * k, ay - (ay - f[1]) * k, f[2] * k, f[3] * k]); };
   const toMap = (svg, x, y) => { const pt = svg.createSVGPoint(); pt.x = x; pt.y = y; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
@@ -178,7 +193,7 @@ function mapEl(c, opts = {}) {
   wrap.addEventListener("touchmove", e => {
     if (!pinch || e.touches.length !== 2) return; if (e.cancelable) e.preventDefault();
     const [mx, my] = mid(e.touches), r = wrap.getBoundingClientRect(), b = pinch.base;
-    const w = Math.max(minW, Math.min(W, pinch.f[2] * pinch.d / dist(e.touches))), h = w * 3 / 4;
+    const w = Math.max(minW, Math.min(WORLD[2], pinch.f[2] * pinch.d / dist(e.touches))), h = w * 3 / 4;
     live = fit([pinch.ax - (mx - r.left) / r.width * w, pinch.ay - (my - r.top) / r.height * h, w, h]);
     cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
       const svg = wrap.querySelector("svg"); if (!live || !svg) return;
@@ -194,17 +209,18 @@ function mapEl(c, opts = {}) {
     // u = map units per screen pixel, so text and lines stay the same size on screen at any zoom.
     const u = vb[2] / Math.max(320, Math.min(860, wrap.clientWidth || document.getElementById("app").clientWidth || 640));
     const block = (x, y, r) => blocks.push({ x0: x - r, y0: y - r, x1: x + r, y1: y + r });
-    blocks.push({ x0: vb[0] + vb[2] - 130 * u, y0: vb[1] + vb[3] - 52 * u, x1: vb[0] + vb[2], y1: vb[1] + vb[3] }); // keep labels off the zoom button
+    blocks.push({ x0: vb[0] + vb[2] - 225 * u, y0: vb[1] + vb[3] - 52 * u, x1: vb[0] + vb[2], y1: vb[1] + vb[3] }); // keep labels off the zoom button
     const L = (layer, cls, x, y, r, size, text, pri, must, above) => labels.push({ layer, cls, x, y, r, size, text, pri, must, above });
     // Friends and other fixed pins help with parks and areas; on a station the lines are enough (17 Dec).
-    const people = c.kind !== "Station" && c.kind !== "Bridge";
+    const people = c.kind !== "Station" && c.kind !== "Bridge" && !opts.also;
     const [cx, cy] = centre(c);
     if (opts.explore) { // the Map tab: everything learned so far, layers on and off (18 Dec)
       const ly = opts.explore.layers, all = opts.explore.cards(), sel = opts.explore.selected;
       if (ly.parks) for (const o of all) if (o.park) for (const name of o.park) for (const r of geo.parks[name] || []) parts.push(`<path d="${ring(r)}" fill="rgba(120,255,140,${o.id === sel ? .4 : .2})" stroke="#7dff8c" stroke-width="${(o.id === sel ? 3.5 : 2) * u}" stroke-linejoin="round"/>`);
       if (ly.areas) for (const o of all) if (o.areaP && o.kind !== "Stadium") parts.push(`<circle cx="${o.areaP[0]}" cy="${o.areaP[1]}" r="${o.area[2] * M}" fill="rgba(255,211,0,${o.id === sel ? .3 : .13})" stroke="#ffd300" stroke-width="${(o.id === sel ? 3.5 : 2) * u}" stroke-dasharray="${7 * u} ${5 * u}"/>`);
       const stKeys = all.filter(o => o.st).flatMap(o => o.st);
-      if (ly.lines && stKeys.length) parts.push(drawLines(linesAt(stKeys), 3.2 * u, 3.8 * u, u));
+      const draw = [...(ly.lines && stKeys.length ? linesAt(stKeys).filter(l => !l.group) : []), ...geo.lines.filter(l => l.group === "Overground" && ly.overground || l.group === "DLR" && ly.dlr)];
+      if (draw.length) parts.push(drawLines(draw, 3.2 * u, 3.8 * u, u));
       for (const o of all) {
         const show = o.kind === "Station" ? ly.stations : o.kind === "Park" ? ly.parks : o.kind === "Stadium" || o.kind === "Bridge" ? false : ly.areas; // these two have their own layers
         if (!show) continue;
@@ -212,7 +228,7 @@ function mapEl(c, opts = {}) {
         if (o.kind === "Station") { parts.push(`<circle cx="${x}" cy="${y}" r="${(me ? 8 : 5.5) * u}" fill="#fff" stroke="#dc241f" stroke-width="${(me ? 3.5 : 2.5) * u}"/>`); block(x, y, 6 * u); }
         L("ov", me ? "" : "small", x, y, o.areaP && me ? o.area[2] * M : 6 * u, me ? 16 : 12, o.name, me ? 100 : 40, me, o.kind !== "Station");
       }
-      if (ly.bridges) for (const b of geo.bridges) { const [x, y] = midOf(b.ends), me = sel === b.name; parts.push(bridgeSvg(b.ends, u, me)); block(x, y, 5 * u); L("ov", me ? "" : "small", x, y, 6 * u, me ? 16 : 11, b.name, me ? 100 : 45, me); }
+      if (ly.bridges) for (const b of geo.bridges) { const [x, y] = midOf(b.ends), me = sel === b.name; parts.push(bridgeSvg(b.ends, u, me)); block(x, y, 5 * u); L("ov", me ? "" : "small", x, y, 6 * u, me ? 16 : 11, b.name, me ? 100 : 35, me); }
       if (ly.football) for (const f of geo.football) { const [x, y] = f.p, me = sel === f.name; parts.push(`<circle cx="${x}" cy="${y}" r="${(me ? 11 : 9) * u}" fill="#fff" stroke="#000" stroke-width="${(me ? 2.5 : 1.2) * u}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${(me ? 16 : 13) * u}px">\u26bd</text>`); block(x, y, 9 * u); L("ov", me ? "" : "small", x, y, 9 * u, me ? 16 : 12, f.club, me ? 100 : 70, true); }
       if (ly.marks) { const seen = new Set(); for (const o of all) for (const m of o.marks || []) { if (seen.has(m.name)) continue; seen.add(m.name); const [x, y] = m.p, d = 4.5 * u; parts.push(`<path d="M${x} ${y - d}L${x + d} ${y}L${x} ${y + d}L${x - d} ${y}Z" fill="#ffd300" stroke="#000" stroke-width="${u}"/>`); block(x, y, d); L("ov", "mark", x, y, d, 11, m.name, 30); } }
       if (ly.friends) {
@@ -220,9 +236,10 @@ function mapEl(c, opts = {}) {
         for (const f of pins) { const p = P(f.lat, f.lon); top.push(`<circle cx="${p[0]}" cy="${p[1]}" r="${3.8 * u}" fill="#ffb3d9" stroke="#000" stroke-width="${u}"/>`); block(p[0], p[1], 4 * u); L("top", "pin", p[0], p[1], 4 * u, 11, f.name, 50); }
       }
       const lab = placeLabels(labels, vb, u, blocks);
-      wrap.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="Satellite map of London with every place learned so far"><image class="sat" href="sat.jpg" x="0" y="0" width="${W}" height="${Hh}"/><g class="ov">${parts.join("")}${lab.ov.join("")}</g><g>${top.join("")}${lab.top.join("")}</g><g class="selbox"></g></svg>
+      wrap.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="Satellite map of London with every place learned so far">${backdrop()}<g class="ov">${parts.join("")}${lab.ov.join("")}</g><g>${top.join("")}${lab.top.join("")}</g><g class="selbox"></g></svg>
         <span class="credit">Copernicus Sentinel data 2026 · Map data: OpenStreetMap</span>
-        <div class="mapbar"><button type="button" class="zoom">Whole map</button></div>`;
+        <div class="mapbar"><button type="button" class="zoom">Standard view</button><button type="button" class="world">All London</button></div>`;
+      wrap.querySelector(".world").onclick = () => wrap.setView(WORLD);
       wrap.querySelector(".zoom").onclick = () => { view = null; zoomed = false; wrap._draw(); };
       wrap.querySelector("svg").addEventListener("click", e => {
         if (Date.now() - (wrap._noClick || 0) < 400) return;
@@ -247,6 +264,8 @@ function mapEl(c, opts = {}) {
     if (c.bridgeP) { parts.push(bridgeSvg(c.bridgeP, u, true), `<circle cx="${cx}" cy="${cy}" r="${bridgeR(c, u)}" fill="none" stroke="#ff9d2e" stroke-width="${2 * u}" stroke-dasharray="${5 * u} ${4 * u}"/>`); block(cx, cy, bridgeR(c, u) * .85); }
     if (c.st && !opts.noLines) parts.push(drawLines(linesAt(c.st), 4 * u, 4.6 * u, u));
     if (c.st) { parts.push(`<circle cx="${cx}" cy="${cy}" r="${8 * u}" fill="#fff" stroke="#dc241f" stroke-width="${3.5 * u}"/>`); block(cx, cy, 10 * u); }
+    if (opts.route) parts.push(drawLines(opts.route, 5 * u, 5.6 * u, u));
+    for (const o of opts.also || []) { const [x, y] = centre(o); parts.push(`<circle cx="${x}" cy="${y}" r="${7 * u}" fill="#ffd300" stroke="#000" stroke-width="${2 * u}"/>`); block(x, y, 9 * u); L("ov", "", x, y, 9 * u, 16, o.name, 95, true, true); }
     const lift = c.areaP ? areaR(c, u) : c.bridgeP ? bridgeR(c, u) : c.st ? 10 * u : 2 * u;
     if (opts.label) L("ov", "", cx, cy, lift, 17, c.name, 100, true, true);
     for (const m of (opts.marks === false ? [] : c.marks || [])) {
@@ -274,10 +293,11 @@ function mapEl(c, opts = {}) {
       }
     }
     const lab = placeLabels(labels, vb, u, blocks);
-    wrap.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="${opts.label ? esc(c.name) + " on a satellite map of London" : "Satellite map of London"}"><image class="sat" href="sat.jpg" x="0" y="0" width="${W}" height="${Hh}"/><g>${top.join("")}${lab.top.join("")}</g><g class="ov"${opts.hide ? ' style="display:none"' : ""}>${parts.join("")}${lab.ov.join("")}</g><g class="missline">${wrap._miss ? `<line x1="${wrap._tap[0]}" y1="${wrap._tap[1]}" x2="${cx}" y2="${cy}" stroke="#ffd300" stroke-width="${2.5 * u}" stroke-dasharray="${8 * u} ${5 * u}"/>` : ""}</g><g class="tapmark">${wrap._tap ? `<circle cx="${wrap._tap[0]}" cy="${wrap._tap[1]}" r="${6 * u}" fill="#ffd300" stroke="#000" stroke-width="${1.6 * u}"/>${wrap._miss ? `<text class="lbl" style="font-size:${12 * u}px;stroke-width:${3.4 * u}px" x="${wrap._tap[0] + 9 * u}" y="${wrap._tap[1] + 4 * u}">You</text>` : ""}` : ""}</g><g class="selbox"></g></svg>
+    wrap.innerHTML = `<svg viewBox="${vb.join(" ")}" role="img" aria-label="${opts.label ? esc(c.name) + " on a satellite map of London" : "Satellite map of London"}">${backdrop()}<g>${top.join("")}${lab.top.join("")}</g><g class="ov"${opts.hide ? ' style="display:none"' : ""}>${parts.join("")}${lab.ov.join("")}</g><g class="missline">${wrap._miss ? `<line x1="${wrap._tap[0]}" y1="${wrap._tap[1]}" x2="${cx}" y2="${cy}" stroke="#ffd300" stroke-width="${2.5 * u}" stroke-dasharray="${8 * u} ${5 * u}"/>` : ""}</g><g class="tapmark">${wrap._tap ? `<circle cx="${wrap._tap[0]}" cy="${wrap._tap[1]}" r="${6 * u}" fill="#ffd300" stroke="#000" stroke-width="${1.6 * u}"/>${wrap._miss ? `<text class="lbl" style="font-size:${12 * u}px;stroke-width:${3.4 * u}px" x="${wrap._tap[0] + 9 * u}" y="${wrap._tap[1] + 4 * u}">You</text>` : ""}` : ""}</g><g class="selbox"></g></svg>
       ${c.st && !opts.noLines && !opts.hide ? `<div class="legend">Stops by zone <span><i style="background:#fff"></i>1</span><span><i style="background:#5fc4ff"></i>2</span><span><i style="background:#ffb347"></i>3</span><span><i style="background:#ff7a7a"></i>4+</span></div>` : ""}
       <span class="credit">Copernicus Sentinel data 2026 · Map data: OpenStreetMap</span>
-      <div class="mapbar"><button type="button" class="zoom">${zoomed || view ? "Whole map" : "Zoom in"}</button></div>`;
+      <div class="mapbar"><button type="button" class="zoom">${zoomed || view ? "Standard view" : "Zoom in"}</button><button type="button" class="world">All London</button></div>`;
+    wrap.querySelector(".world").onclick = () => wrap.setView(WORLD);
     wrap.querySelector(".zoom").onclick = () => { if (zoomed || view) { view = null; zoomed = false; } else zoomed = true; wrap._draw(); };
     if (opts.tap) wrap.querySelector("svg").addEventListener("click", e => {
       if (Date.now() - (wrap._noClick || 0) < 400) return;
@@ -285,7 +305,7 @@ function mapEl(c, opts = {}) {
       const p = pt.matrixTransform(svg.getScreenCTM().inverse());
       wrap._tap = [p.x, p.y];
       wrap.querySelector(".tapmark").innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="${6 * u}" fill="#ffd300" stroke="#000" stroke-width="${1.6 * u}"/>`;
-      opts.tap(p.x, p.y);
+      opts.tap(p.x, p.y, u);
     });
   };
   wrap._draw();
@@ -304,24 +324,63 @@ function mapEl(c, opts = {}) {
   return wrap;
 }
 function inPoly(x, y, r) { let inside = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; } return inside; }
-function hit(c, x, y) {
+function hit(c, x, y, u = 0) {
+  const slack = inside(centre(c), FULL) ? 110 : Math.max(110, 24 * u); // far places are tapped on the zoomed-out map, where 650 m is a hair
   if (c.park && c.park.some(n => (geo.parks[n] || []).some(r => inPoly(x, y, r)))) return true;
   const [cx, cy] = centre(c), d = Math.hypot(x - cx, y - cy);
-  if (c.areaP) return d < c.area[2] * M + 80;
+  if (c.areaP) return d < Math.max(c.area[2] * M + 80, slack);
   if (c.bridgeP) return d < 110 && !geo.bridges.some(b => { const [bx, by] = midOf(b.ends); return b.name !== c.bridge && Math.hypot(x - bx, y - by) < d; }); // the bridges are close together: the tap must be nearest to this one
-  return d < 110; // about 650 m
+  return d < slack; // about 650 m
 }
-const chip = l => `<span class="lchip"><i style="background:${l.colour}"></i>${esc(l.name)}</span>`;
+const stripe = cols => `<i class="dual" style="background:linear-gradient(transparent 33%,#fff 33% 67%,transparent 67%),linear-gradient(90deg,${cols.map((k, i) => `${k} ${100 * i / cols.length}% ${100 * (i + 1) / cols.length}%`).join(",")})"></i>`;
+const nameOf = l => l.group || l.name;
+// Overground routes count as one line, "Overground": its six route names are not asked.
+function groups(ls) { const m = new Map(); for (const l of ls) { const n = nameOf(l); if (!m.has(n)) m.set(n, { name: n, colours: [], group: l.group }); m.get(n).colours.push(l.colour); } return [...m.values()]; }
+const swatch = g => g.group ? stripe(g.colours) : `<i style="background:${g.colours[0]}"></i>`;
+const chips = ls => groups(ls).map(g => `<span class="lchip">${swatch(g)}${esc(g.name)}</span>`).join("");
+const nextDoor = c => { const ns = (c.near || []).map(id => window.DECK.cards.find(x => x.id === id)).filter(Boolean); return ns.length ? `<p class="ln-explain"><b>Next door:</b> ${ns.map(n => esc(n.name)).join(", ")}</p>` : ""; };
+
+// ---- which way, what is next door, which route ----
+const WAYS = ["North", "North-east", "East", "South-east", "South", "South-west", "West", "North-west"];
+function wayFrom(a, b) { // from a to b; clear is false when it is close to the edge between two directions
+  const [ax, ay] = centre(a), [bx, by] = centre(b), t = (Math.atan2(bx - ax, ay - by) * 180 / Math.PI + 360) % 360, i = Math.round(t / 45) % 8;
+  return { i, clear: Math.abs(((t - i * 45 + 540) % 360) - 180) < 15, km: Math.hypot(bx - ax, by - ay) / M / 1000 };
+}
+const SAME = [["Paddington", "Paddington HC", "London Paddington"], ["Hammersmith", "Hammersmith HC"], ["Bank", "Monument"], ["Heathrow", "Heathrow Terminals 2 & 3"]];
+const sameAs = n => SAME.find(g => g.includes(n)) || [n];
+const plain = n => sameAs(n)[0];
+// The shortest single train from any station of A to any of B, on one service of one line.
+function rideOn(l, A, B) {
+  let best = null;
+  for (const run of l.runs || l.segs) run.forEach((n, i) => { if (A.includes(n)) run.forEach((m, j) => { if (B.includes(m) && i !== j && (!best || Math.abs(i - j) < best.length - 1)) best = i < j ? run.slice(i, j + 1) : run.slice(j, i + 1).reverse(); }); });
+  return best;
+}
+const leg = (l, stops) => ({ name: l.name, colour: l.colour, group: l.group, segs: [stops] });
+const allNames = c => [...new Set(c.st.flatMap(sameAs))];
+const directs = (A, B) => geo.lines.map(l => ({ l, stops: rideOn(l, A, B) })).filter(x => x.stops);
+function oneChange(A, B) { // every station where one change gets you there, best first
+  const at = new Map(), stops = [...new Set(geo.lines.flatMap(l => l.segs.flat()))];
+  for (const s of stops) {
+    if (s === "Edgware Road" || A.includes(s) || B.includes(s)) continue; // two separate stations share that name
+    const one = directs(A, sameAs(s)), two = directs(sameAs(s), B);
+    for (const x of one) for (const y of two) {
+      const n = x.stops.length + y.stops.length - 2, k = plain(s);
+      if (!at.has(k) || n < at.get(k).n) at.set(k, { at: k, n, legs: [x, y] });
+    }
+  }
+  return [...at.values()].sort((a, b) => a.n - b.n);
+}
+const trainName = l => l.group ? "the " + l.group : `the ${l.name} line`;
 function photoEl(c, quiz) { // in a photo question the caption would give the answer away
   const cr = c.photoCredit || {};
   return `<figure class="photo"><img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy"><figcaption>${c.photoNote && !quiz ? `<b>${esc(c.photoNote)}.</b> ` : ""}Photo: <a href="${esc(cr.url)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`;
 }
 
 // The Map tab: the whole map with everything learned so far, layers on and off, tap a place for its photo (18 Dec).
-const LAYERS = [["stations", "Stations"], ["lines", "Tube lines"], ["parks", "Parks"], ["areas", "Areas"], ["bridges", "Bridges"], ["football", "Football"], ["marks", "Landmarks"], ["friends", "Friends"]];
+const LAYERS = [["stations", "Stations"], ["lines", "Tube lines"], ["overground", "Overground"], ["dlr", "DLR"], ["parks", "Parks"], ["areas", "Areas"], ["bridges", "Bridges"], ["football", "Football"], ["marks", "Landmarks"], ["friends", "Friends"]];
 function renderExplore(main, H) {
   let layers; try { layers = JSON.parse(localStorage.getItem("london-layers")) || null; } catch {}
-  layers = { stations: true, lines: true, parks: true, areas: true, bridges: true, football: true, marks: false, friends: true, ...layers };
+  layers = { stations: true, lines: true, overground: true, dlr: true, parks: true, areas: true, bridges: true, football: true, marks: false, friends: true, ...layers };
   let selected = null;
   const learned = () => H.learned().filter(c => c && c.kind);
   const sec = document.createElement("section"); sec.className = "ln-card";
@@ -333,7 +392,7 @@ function renderExplore(main, H) {
     if (c.football) { const f = c.football, pc = window.DECK.cards.find(x => x.id === f.card); info.innerHTML = `<span class="kind">Stadium</span><h2 class="place">${esc(f.name)}</h2><p style="margin:4px 0">${pc && pc.kind === "Stadium" ? esc(pc.text) : "Home of " + esc(f.club) + "."}</p>${pc && pc.photo ? photoEl(pc) : ""}`; return; }
     if (c.bridge && c.bridge.ends) { const b = c.bridge, pc = window.DECK.cards.find(x => x.id === b.card); info.innerHTML = `<span class="kind">Bridge</span><h2 class="place">${esc(b.name)}</h2>${pc ? `<p style="margin:4px 0">${esc(pc.text)}</p>${photoEl(pc)}` : ""}`; return; }
     const ls = c.st ? linesAt(c.st) : [];
-    info.innerHTML = `<span class="kind">${esc(c.kind)}</span><span class="kind">Zone ${esc(c.zone)}</span>${c.borough ? `<span class="kind">${esc(c.borough)}</span>` : ""}<h2 class="place">${esc(c.name)}</h2><p style="margin:4px 0">${esc(c.text)}</p>${ls.length ? `<div class="lines">${ls.map(chip).join("")}</div>` : ""}${c.photo ? photoEl(c) : ""}`;
+    info.innerHTML = `<span class="kind">${esc(c.kind)}</span><span class="kind">Zone ${esc(c.zone)}</span>${c.borough ? `<span class="kind">${esc(c.borough)}</span>` : ""}<h2 class="place">${esc(c.name)}</h2><p style="margin:4px 0">${esc(c.text)}</p>${ls.length ? `<div class="lines">${chips(ls)}</div>` : ""}${nextDoor(c)}${c.photo ? photoEl(c) : ""}`;
   };
   sec.querySelectorAll("[data-k]").forEach(b => b.onchange = () => { layers[b.dataset.k] = b.checked; try { localStorage.setItem("london-layers", JSON.stringify(layers)); } catch {} map._draw(); });
   sec.append(map, info);
@@ -341,16 +400,64 @@ function renderExplore(main, H) {
   map._draw();
 }
 
+const known = (pool, c, f = () => true) => pool.filter(x => x.id !== c.id && f(x));
+function wayQ(c, pool, level, H) { // "Which way is Soho from Paddington?"
+  const cand = H.shuffle(known(pool, c, x => { const w = wayFrom(x, c); return w.clear && w.km > 1.2 && w.km < 14; }));
+  if (!cand.length) return null;
+  const from = cand[0], w = wayFrom(from, c), opts = H.shuffle([0, 2, 4, 6].map(k => WAYS[(w.i + k) % 8]));
+  const km = w.km.toFixed(1), ans = `${esc(c.name)} is ${km} km ${WAYS[w.i].toLowerCase()} of ${esc(from.name)}.`;
+  return { kind: "mc", options: opts, answer: opts.indexOf(WAYS[w.i]), answerHtml: ans, explain: `${km} km as the crow flies.`,
+    mount: b => b.insertAdjacentHTML("beforeend", `<p class="qp">You are at ${esc(from.name)}.</p><p class="qq">Which way is ${esc(c.name)}?</p>`),
+    reveal: b => b.append(mapEl(c, { label: true, also: [from], noLines: true, marks: false })) };
+}
+function nearQ(c, pool, level, H) { // "Which of these is next door to Soho?"
+  const all = window.DECK.cards, near = (c.near || []).map(id => all.find(x => x.id === id)).filter(Boolean);
+  const nk = near.filter(x => pool.includes(x)), yes = H.shuffle(nk); // the answer is always a place the reader has learned (29 Dec)
+  const ok = x => x.kind !== "Bridge" && x.kind !== "Stadium" && !near.includes(x) && wayFrom(c, x).km > 3;
+  const far = H.shuffle(known(pool, c, ok)).sort((a, b) => (wayFrom(c, a).km > 7) - (wayFrom(c, b).km > 7)); // the closer ones are the harder wrong answers
+  if (!yes.length || far.length < 3) return null;
+  const multi = level !== "normal" && yes.length > 1, right = multi ? yes.slice(0, 3) : yes.slice(0, 1), opts = H.shuffle([...right, ...far.slice(0, 3)]);
+  const q = { options: opts, optionHtml: x => esc(x.name), answerHtml: `Next door to ${esc(c.name)}: ${nk.map(x => esc(x.name)).join(", ")}.`, explain: esc(c.text),
+    mount: b => b.insertAdjacentHTML("beforeend", `<p class="qq">Which ${multi ? "of these are" : "one is"} next door to ${esc(c.name)}?</p>${multi ? `<p class="qp">Pick all that apply.</p>` : ""}`),
+    reveal: b => b.append(mapEl(c, { label: true, also: right, noLines: true, marks: false })) };
+  return multi ? { ...q, kind: "multi", answers: opts.map((x, i) => right.includes(x) ? i : -1).filter(i => i >= 0) } : { ...q, kind: "mc", answer: opts.indexOf(right[0]) };
+}
+function routeQ(c, pool, level, H) { // one train, or one change
+  const A = allNames(c);
+  for (const to of H.shuffle(known(pool, c, x => x.st && wayFrom(c, x).km > 1.5)).slice(0, 8)) {
+    const B = allNames(to), d = directs(A, B), ask = q => ({ kind: "mc", mount: b => b.insertAdjacentHTML("beforeend", `<p class="qp">You are at ${esc(c.name)} and going to ${esc(to.name)}.</p><p class="qq">${q}</p>`) });
+    if (d.length) {
+      if (Math.random() < .5) continue; // changes are the point of this level
+      const best = d.slice().sort((a, b) => a.stops.length - b.stops.length)[0], good = new Set(d.map(x => nameOf(x.l)));
+      const all = groups(geo.lines), wrong = H.shuffle(all.filter(g => !good.has(g.name))).sort((a, b) => groups(linesAt(A)).some(g => g.name === b.name) - groups(linesAt(A)).some(g => g.name === a.name)).slice(0, 3);
+      const opts = H.shuffle([all.find(g => g.name === nameOf(best.l)), ...wrong]);
+      return { ...ask("Which line takes you straight there?"), options: opts, optionHtml: g => `<span class="lchip" style="border:0;padding:0">${swatch(g)}${esc(g.name)}</span>`, answer: opts.findIndex(g => g.name === nameOf(best.l)),
+        answerHtml: `Take ${esc(trainName(best.l))}.`, explain: `${best.stops.length - 1} ${best.stops.length === 2 ? "stop" : "stops"}, no change.${good.size > 1 ? ` Also direct: ${[...good].filter(n => n !== nameOf(best.l)).map(esc).join(", ")}.` : ""}`,
+        reveal: b => b.append(mapEl(c, { label: true, also: [to], noLines: true, marks: false, route: [leg(best.l, best.stops)] })) };
+    }
+    const knownSt = new Set(pool.filter(x => x.st).flatMap(x => x.st.map(plain))), ch = oneChange(A, B); if (!ch.length) continue;
+    const best = ch.find(x => knownSt.has(x.at)); if (!best || best.n > Math.min(26, ch[0].n + 4)) continue; // the change is a station the reader has learned
+    const valid = new Set(ch.map(x => x.at)), inter = [...new Set(pool.filter(x => x.st && !valid.has(plain(x.st[0])) && x.id !== c.id && x.id !== to.id && groups(linesAt(x.st)).length > 1).map(x => plain(x.st[0])))];
+    if (inter.length < 3) continue;
+    const opts = H.shuffle([best.at, ...H.shuffle(inter).slice(0, 3)]), [x, y] = best.legs;
+    return { ...ask("Where can you change, with just one change?"), options: opts, answer: opts.indexOf(best.at), answerHtml: `Change at ${esc(best.at)}.`,
+      explain: `Take ${esc(trainName(x.l))} to ${esc(best.at)}, then ${x.l === y.l ? "the other branch" : esc(trainName(y.l))} to ${esc(to.name)}: ${best.n} stops.`,
+      reveal: b => b.append(mapEl(c, { label: true, also: [to, { id: "_change", name: best.at, st: [x.stops[x.stops.length - 1]] }], noLines: true, marks: false, route: [leg(x.l, x.stops), leg(y.l, y.stops)] })) };
+  }
+  return null;
+}
+
 window.DECK = {
   tabs: [{ id: "map", label: "Map", render: renderExplore }],
   id: "london", title: "London", subtitle: "Two places a day on the real map: stations, parks, areas and bridges",
+  levels: [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"], ["expert", "Very hard"]],
   noun: "Place", learnLabel: "New", gotIt: "Got it", another: "Another place",
   newGoal: 2, quizGoal: 3, confetti: ["#dc241f", "#0019a8", "#ffffff", "#ffd300"],
   praise: ["Right", "Spot on", "Yes", "Nailed it"],
   dbCards: true,
-  levelNotes: { easy: "Name what is marked or pictured, from four options. Places you know well come back often.", normal: "Name it, or pick its lines. Places due for review first.", hard: "Find it on the map yourself. Your misses come back most." },
+  levelNotes: { easy: "Name what is marked or pictured, or say which side of the river it is on.", normal: "Name it, pick its lines, say which way it lies or what is next door.", hard: "Find it on the map yourself, or say which way it lies. Your misses come back most.", expert: "Plan the journey: which line to take, or where to change. Tube, Elizabeth line, Overground and DLR only." },
   allDone: "More places arrive soon. The quiz keeps going in the meantime.",
-  footer: "Satellite image: contains modified Copernicus Sentinel data 2026. Map data © OpenStreetMap contributors. Photos: Wikimedia Commons, see each credit and CREDITS.md.",
+  footer: "Satellite image: contains modified Copernicus Sentinel data 2026. Map data © OpenStreetMap contributors, outer stations and river via Oliver O'Brien's Tube map data. Photos: Wikimedia Commons, see each credit and CREDITS.md.",
   label: c => c.name,
   cards: [],
   renderLearn(c, el, H) {
@@ -358,7 +465,7 @@ window.DECK = {
     const box = document.createElement("div");
     const ls = c.st ? linesAt(c.st) : [];
     box.innerHTML = `<span class="kind">${esc(c.kind)}</span><span class="kind">Zone ${esc(c.zone)}</span>${c.borough ? `<span class="kind">${esc(c.borough)}</span>` : ""}<h2 class="place">${esc(c.name)}</h2><p style="margin:4px 0">${esc(c.text)}</p>
-      ${ls.length ? `<div class="lines">${ls.map(chip).join("")}</div>` : ""}${c.rail ? `<p class="ln-explain">${esc(c.rail)}</p>` : ""}
+      ${ls.length ? `<div class="lines">${chips(ls)}</div>` : ""}${c.rail ? `<p class="ln-explain">${esc(c.rail)}</p>` : ""}${nextDoor(c)}
       ${c.trick ? `<div class="trick">${c.fromDb ? H.md(c.trick) : c.trick}</div>` : ""}${c.photo ? photoEl(c) : ""}`;
     el.append(box);
   },
@@ -367,11 +474,14 @@ window.DECK = {
     const names = () => { const same = pool.filter(x => x.id !== c.id && x.kind === c.kind).map(x => x.name); const any = window.DECK.cards.filter(x => x.id !== c.id && x.kind === c.kind).map(x => x.name).concat(c.kind === "Stadium" ? geo.football.map(f => f.name).filter(n => n !== c.name) : c.kind === "Bridge" ? geo.bridges.map(b => b.name).filter(n => n !== c.name) : []); return H.shuffle([c.name, ...H.shuffle([...new Set([...H.shuffle(same), ...H.shuffle(any)])]).slice(0, 3)]); };
     const r = Math.random();
     let type;
-    if (level === "easy") type = r < .35 && c.photo ? "photo" : c.st && r < .55 ? "zone" : "name";
-    else if (level === "normal") type = c.st && r < .4 ? "lines" : r < .6 && c.photo ? "photo" : "name";
-    else type = r < .65 ? "tap" : c.st ? "lines" : "name";
+    if (level === "easy") type = r < .3 && c.photo ? "photo" : c.st && r < .45 ? "zone" : r < .65 && c.side ? "side" : "name";
+    else if (level === "normal") type = r < .2 ? "way" : r < .4 && c.near ? "near" : c.st && r < .7 ? "lines" : r < .75 && c.photo ? "photo" : "name";
+    else if (level === "hard") type = r < .45 ? "tap" : r < .65 ? "way" : r < .82 && c.near ? "near" : c.st ? "lines" : "tap";
+    else type = c.st && r < .85 ? "route" : r < .4 && c.near ? "near" : r < .7 ? "way" : "tap";
+    if (type === "route" || type === "way" || type === "near") { const q = { route: routeQ, way: wayQ, near: nearQ }[type](c, pool, level, H); if (q) return q; type = level === "normal" || level === "easy" ? "name" : "tap"; }
     const what = { Station: "station", Park: "park", Area: "area", Stadium: "stadium", Bridge: "bridge" }[c.kind];
     let map;
+    if (type === "side") return { kind: "mc", options: ["North of the Thames", "South of the Thames"], answer: c.side === "south" ? 1 : 0, answerHtml: `${esc(c.name)} is ${c.side} of the river.`, explain: esc(c.text), mount: b => b.insertAdjacentHTML("beforeend", `<p class="qq">Which side of the river is ${esc(c.name)} on?</p>`), reveal: (b, right) => { if (right) b.append(mapEl(c, { label: true, noLines: true })); } };
     const base = { explain: `${esc(c.text)}${c.trick ? `<br><span style="color:var(--muted)">${c.fromDb ? H.md(c.trick) : c.trick}</span>` : ""}`, answerHtml: esc(c.name), reveal: (b, right) => { if (!right) { if (map) map.remove(); return; } if (map) map.relabel(); if (c.photo && type !== "photo") b.insertAdjacentHTML("beforeend", photoEl(c)); } };
     if (type === "photo") {
       const opts = names();
@@ -382,17 +492,19 @@ window.DECK = {
       return { ...base, kind: "mc", options: opts, answer: opts.indexOf(c.name), mount: b => { map = mapEl(c, { marks: false }); b.prepend(map); b.insertAdjacentHTML("beforeend", `<p class="qq">Which ${what} is marked?</p>`); } };
     }
     if (type === "zone") {
-      const zs = ["1", "1/2", "2", "2/3"];
+      const zs = ["1", "1/2", "2", "2/3"].includes(c.zone) ? ["1", "1/2", "2", "2/3"] : ["1", "2", "4", "6"].includes(c.zone) ? ["1", "2", "4", "6"] : ["1", "2", "3", c.zone === "3" ? "5" : c.zone];
       return { ...base, kind: "mc", options: zs.map(z => "Zone " + z), answer: zs.indexOf(c.zone), answerHtml: `${esc(c.name)} is in zone ${esc(c.zone)}`, mount: b => { map = mapEl(c, { label: true, noLines: true, marks: false }); b.prepend(map); b.insertAdjacentHTML("beforeend", `<p class="qq">Which zone is ${esc(c.name)} in?</p>`); } };
     }
     if (type === "lines") {
-      const right = linesAt(c.st), others = H.shuffle(geo.lines.filter(l => !right.includes(l))).slice(0, Math.max(2, 6 - right.length));
+      const right = groups(linesAt(c.st)), all = groups(geo.lines), has = g => right.some(x => x.name === g.name);
+      // Overground and DLR are always among the options, so leaving them out is a real choice.
+      const rest = all.filter(g => !has(g)), others = [...rest.filter(g => g.group), ...H.shuffle(rest.filter(g => !g.group)).slice(0, Math.max(2, 5 - right.length))];
       const opts = H.shuffle([...right, ...others]);
-      return { ...base, kind: "multi", options: opts, optionHtml: l => `<i style="width:18px;height:8px;border-radius:4px;background:${l.colour};display:inline-block"></i>${esc(l.name)}`, answers: opts.map((l, i) => right.includes(l) ? i : -1).filter(i => i >= 0), answerHtml: `${esc(c.name)}: ${right.map(l => esc(l.name)).join(", ")}`, mount: b => { map = mapEl(c, { label: true, noLines: true, marks: false }); b.prepend(map); b.insertAdjacentHTML("beforeend", `<p class="qq">Which lines run through ${esc(c.name)}?</p><p class="qp">Pick all that apply.</p>`); } };
+      return { ...base, kind: "multi", options: opts, optionHtml: g => `<span class="lchip" style="border:0;padding:0">${swatch(has(g) || !g.group ? { ...g, colours: all.find(a => a.name === g.name).colours } : g)}${esc(g.name)}</span>`, answers: opts.map((l, i) => right.includes(l) ? i : -1).filter(i => i >= 0), answerHtml: `${esc(c.name)}: ${right.map(l => esc(l.name)).join(", ")}`, mount: b => { map = mapEl(c, { label: true, noLines: true, marks: false }); b.prepend(map); b.insertAdjacentHTML("beforeend", `<p class="qq">Which lines run through ${esc(c.name)}?</p><p class="qp">Pick all that apply.</p>`); } };
     }
     const q = { ...base, kind: "tap", tapPrompt: "Tap where it is. Zoom: scroll or drag a box, or on a phone pinch, and move with two fingers.", answerHtml: `Here is ${esc(c.name)}.`,
       reveal: (b, right) => { if (!map) return; if (right) { map.relabel(); if (c.photo) b.insertAdjacentHTML("beforeend", photoEl(c)); return; } const t = map.showMiss(); if (t) map.insertAdjacentHTML("afterend", `<p class="miss">${t}</p>`); } };
-    q.mount = b => { map = mapEl(c, { hide: true, zoomTo: "centre", tap: (x, y) => { if (!q.answered) q.onTap(hit(c, x, y)); } }); b.prepend(map); b.insertAdjacentHTML("beforeend", `<p class="qq">Find ${esc(c.name)}</p>`); };
+    q.mount = b => { map = mapEl(c, { hide: true, zoomTo: "centre", tap: (x, y, u) => { if (!q.answered) q.onTap(hit(c, x, y, u)); } }); b.prepend(map); b.insertAdjacentHTML("beforeend", `<p class="qq">Find ${esc(c.name)}</p>`); };
     return q;
   }
 };

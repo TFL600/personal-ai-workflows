@@ -32,7 +32,15 @@
    "file": "Serpentine_Bridge_along_Long_Water.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Serpentine_Bridge_along_Long_Water.jpg",
    "page": "https://en.wikipedia.org/wiki/The_Serpentine"
-  }
+  },
+  "near": [
+   "belgravia",
+   "kensington",
+   "knightsbridge",
+   "mayfair",
+   "paddington"
+  ],
+  "side": "north"
  },
  {
   "id": "kx",
@@ -51,7 +59,11 @@
    "file": "St_Pancras_Railway_Station_2012-06-23.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:St_Pancras_Railway_Station_2012-06-23.jpg",
    "page": "https://en.wikipedia.org/wiki/St_Pancras_railway_station"
-  }
+  },
+  "near": [
+   "bloomsbury"
+  ],
+  "side": "north"
  },
  {
   "id": "whitecity",
@@ -79,7 +91,12 @@
    "file": "Westfield_London_shopping_area_in_London_Borough_of_Hammersmith_and_Fulham,_spring_2013_(11).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Westfield_London_shopping_area_in_London_Borough_of_Hammersmith_and_Fulham,_spring_2013_(11).jpg",
    "page": "https://en.wikipedia.org/wiki/Westfield_London"
-  }
+  },
+  "near": [
+   "scrubs",
+   "shepherds"
+  ],
+  "side": "north"
  },
  {
   "id": "soho",
@@ -113,7 +130,17 @@
    "file": "Old_Compton_Street_at_night_-_geograph.org.uk_-_1721997.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Old_Compton_Street_at_night_-_geograph.org.uk_-_1721997.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "covent",
+   "fitzrovia",
+   "leicester",
+   "mayfair",
+   "oxc",
+   "piccadilly",
+   "tcr"
+  ],
+  "side": "north"
  },
  {
   "id": "oxc",
@@ -132,7 +159,12 @@
    "file": "Oxford_Circus_-_New_crossing_-_geograph.org.uk_-_1568709.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Oxford_Circus_-_New_crossing_-_geograph.org.uk_-_1568709.jpg",
    "page": "https://en.wikipedia.org/wiki/Oxford_Circus"
-  }
+  },
+  "near": [
+   "mayfair",
+   "soho"
+  ],
+  "side": "north"
  },
  {
   "id": "regents",
@@ -160,7 +192,13 @@
    "file": "Regent's_Park_bandstand.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Regent's_Park_bandstand.jpg",
    "page": "https://en.wikipedia.org/wiki/Regent%27s_Park"
-  }
+  },
+  "near": [
+   "baker",
+   "camden",
+   "marylebone"
+  ],
+  "side": "north"
  },
  {
   "id": "shepherds",
@@ -185,7 +223,13 @@
    "file": "Shepherds_Bush_Common_in_London,_spring_2013_(3).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Shepherds_Bush_Common_in_London,_spring_2013_(3).jpg",
    "page": "https://en.wikipedia.org/wiki/Shepherd%27s_Bush"
-  }
+  },
+  "near": [
+   "hammersmith",
+   "holland",
+   "whitecity"
+  ],
+  "side": "north"
  },
  {
   "id": "waterloo",
@@ -213,7 +257,11 @@
    "file": "Waterloo-Station-2013.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:Waterloo-Station-2013.JPG",
    "page": "https://en.wikipedia.org/wiki/London_Waterloo_station"
-  }
+  },
+  "near": [
+   "southbank"
+  ],
+  "side": "south"
  },
  {
   "id": "bank",
@@ -247,7 +295,11 @@
    "file": "Bank_junction_from_22_Bishopsgate.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Bank_junction_from_22_Bishopsgate.jpg",
    "page": "https://en.wikipedia.org/wiki/Bank_Junction"
-  }
+  },
+  "near": [
+   "barbican"
+  ],
+  "side": "north"
  },
  {
   "id": "lst",
@@ -275,7 +327,12 @@
    "file": "Liverpool_Street_Station_South_Entrance_(Southeast_View_-_01).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Liverpool_Street_Station_South_Entrance_(Southeast_View_-_01).jpg",
    "page": "https://en.wikipedia.org/wiki/Liverpool_Street_station"
-  }
+  },
+  "near": [
+   "barbican",
+   "shoreditch"
+  ],
+  "side": "north"
  },
  {
   "id": "hammersmith",
@@ -310,7 +367,11 @@
    "file": "Hammersmith_Bridge_2008_06_19.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Hammersmith_Bridge_2008_06_19.jpg",
    "page": "https://en.wikipedia.org/wiki/Hammersmith_Bridge"
-  }
+  },
+  "near": [
+   "shepherds"
+  ],
+  "side": "north"
  },
  {
   "id": "victoria",
@@ -338,7 +399,13 @@
    "file": "Victoria_Bus_and_Railway_Station.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Victoria_Bus_and_Railway_Station.jpg",
    "page": "https://en.wikipedia.org/wiki/London_Victoria_station"
-  }
+  },
+  "near": [
+   "belgravia",
+   "pimlico",
+   "stjames"
+  ],
+  "side": "north"
  },
  {
   "id": "stjames",
@@ -373,7 +440,14 @@
    "file": "St_James's_Park_Lake_–_East_from_the_Blue_Bridge_-_2012-10-06.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:St_James's_Park_Lake_–_East_from_the_Blue_Bridge_-_2012-10-06.jpg",
    "page": "https://en.wikipedia.org/wiki/St_James%27s_Park"
-  }
+  },
+  "near": [
+   "charing",
+   "greenpark",
+   "victoria",
+   "westminster"
+  ],
+  "side": "north"
  },
  {
   "id": "westminster",
@@ -407,7 +481,11 @@
    "file": "Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg",
    "page": "https://en.wikipedia.org/wiki/Palace_of_Westminster"
-  }
+  },
+  "near": [
+   "stjames"
+  ],
+  "side": "north"
  },
  {
   "id": "holland",
@@ -434,7 +512,14 @@
    "file": "Kyoto_Garden,_Holland_Park_-_geograph.org.uk_-_7484766.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Kyoto_Garden,_Holland_Park_-_geograph.org.uk_-_7484766.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "kensington",
+   "nhg",
+   "shepherds",
+   "nottinghill"
+  ],
+  "side": "north"
  },
  {
   "id": "lbridge",
@@ -475,7 +560,11 @@
    "file": "The_Shard_at_sunset_2017_(cropped).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:The_Shard_at_sunset_2017_(cropped).jpg",
    "page": "https://en.wikipedia.org/wiki/The_Shard"
-  }
+  },
+  "near": [
+   "bermondsey"
+  ],
+  "side": "south"
  },
  {
   "id": "paddington",
@@ -504,7 +593,12 @@
    "file": "Paddington_Station_GWR.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Paddington_Station_GWR.jpg",
    "page": "https://en.wikipedia.org/wiki/London_Paddington_station"
-  }
+  },
+  "near": [
+   "hyde",
+   "maidavale"
+  ],
+  "side": "north"
  },
  {
   "id": "nhg",
@@ -531,7 +625,13 @@
    "file": "Portobello_road_sign.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Portobello_road_sign.jpg",
    "page": "https://en.wikipedia.org/wiki/Portobello_Road"
-  }
+  },
+  "near": [
+   "holland",
+   "ladbroke",
+   "nottinghill"
+  ],
+  "side": "north"
  },
  {
   "id": "mayfair",
@@ -571,7 +671,16 @@
    "file": "Grosvenor_Square_entrance.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Grosvenor_Square_entrance.jpg",
    "page": "https://en.wikipedia.org/wiki/Mayfair"
-  }
+  },
+  "near": [
+   "greenpark",
+   "hyde",
+   "marylebone",
+   "oxc",
+   "piccadilly",
+   "soho"
+  ],
+  "side": "north"
  },
  {
   "id": "southken",
@@ -612,7 +721,13 @@
    "file": "Royal_Albert_Hall,_London_-_Nov_2012.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Royal_Albert_Hall,_London_-_Nov_2012.jpg",
    "page": "https://en.wikipedia.org/wiki/Royal_Albert_Hall"
-  }
+  },
+  "near": [
+   "chelsea",
+   "kensington",
+   "knightsbridge"
+  ],
+  "side": "north"
  },
  {
   "id": "baker",
@@ -640,7 +755,12 @@
    "file": "WaxMuseumMadameTussaudsLondon.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:WaxMuseumMadameTussaudsLondon.JPG",
    "page": null
-  }
+  },
+  "near": [
+   "marylebone",
+   "regents"
+  ],
+  "side": "north"
  },
  {
   "id": "scrubs",
@@ -667,7 +787,11 @@
    "file": "Wormwood_Scrubs.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:Wormwood_Scrubs.JPG",
    "page": "https://en.wikipedia.org/wiki/Wormwood_Scrubs"
-  }
+  },
+  "near": [
+   "whitecity"
+  ],
+  "side": "north"
  },
  {
   "id": "euston",
@@ -695,7 +819,11 @@
    "file": "London_Euston_Station_Front.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:London_Euston_Station_Front.jpg",
    "page": "https://en.wikipedia.org/wiki/Euston_railway_station"
-  }
+  },
+  "near": [
+   "bloomsbury"
+  ],
+  "side": "north"
  },
  {
   "id": "charing",
@@ -729,7 +857,12 @@
    "file": "Trafalgar_Square,_London_2_-_Jun_2009.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Trafalgar_Square,_London_2_-_Jun_2009.jpg",
    "page": "https://en.wikipedia.org/wiki/Trafalgar_Square"
-  }
+  },
+  "near": [
+   "covent",
+   "stjames"
+  ],
+  "side": "north"
  },
  {
   "id": "southbank",
@@ -776,7 +909,11 @@
    "file": "Southbank_Centre_aerial_photo.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Southbank_Centre_aerial_photo.jpg",
    "page": "https://en.wikipedia.org/wiki/Southbank_Centre"
-  }
+  },
+  "near": [
+   "waterloo"
+  ],
+  "side": "south"
  },
  {
   "id": "covent",
@@ -809,7 +946,15 @@
    "file": "Covent_Garden_Interior_May_2006_crop.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Covent_Garden_Interior_May_2006_crop.jpg",
    "page": "https://en.wikipedia.org/wiki/Covent_Garden"
-  }
+  },
+  "near": [
+   "bloomsbury",
+   "charing",
+   "holborn",
+   "leicester",
+   "soho"
+  ],
+  "side": "north"
  },
  {
   "id": "tcr",
@@ -836,7 +981,12 @@
    "file": "British_Museum_from_NE_2.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2.JPG",
    "page": "https://en.wikipedia.org/wiki/British_Museum"
-  }
+  },
+  "near": [
+   "fitzrovia",
+   "soho"
+  ],
+  "side": "north"
  },
  {
   "id": "tower",
@@ -870,7 +1020,8 @@
    "file": "Tower_of_London_from_the_Shard_(8515883950).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg",
    "page": "https://en.wikipedia.org/wiki/Tower_of_London"
-  }
+  },
+  "side": "north"
  },
  {
   "id": "shoreditch",
@@ -911,7 +1062,13 @@
    "file": "View_from_Curtain_Road,_Shoreditch.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:View_from_Curtain_Road,_Shoreditch.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "bethnal",
+   "dalston",
+   "lst"
+  ],
+  "side": "north"
  },
  {
   "id": "acton",
@@ -944,7 +1101,11 @@
    "file": "Actontownhall2.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Actontownhall2.jpg",
    "page": "https://en.wikipedia.org/wiki/Acton,_London"
-  }
+  },
+  "near": [
+   "chiswick"
+  ],
+  "side": "north"
  },
  {
   "id": "battersea",
@@ -971,7 +1132,11 @@
    "file": "Battersea_Power_Station_from_the_river.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Battersea_Power_Station_from_the_river.jpg",
    "page": "https://en.wikipedia.org/wiki/Battersea_Power_Station"
-  }
+  },
+  "near": [
+   "clapjn"
+  ],
+  "side": "south"
  },
  {
   "id": "clapjn",
@@ -991,7 +1156,12 @@
    "file": "Clapham_Junction_Railway_Station_South_Western_Entrance.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Clapham_Junction_Railway_Station_South_Western_Entrance.jpg",
    "page": "https://en.wikipedia.org/wiki/Clapham_Junction_railway_station"
-  }
+  },
+  "near": [
+   "battersea",
+   "clapcommon"
+  ],
+  "side": "south"
  },
  {
   "id": "camden",
@@ -1018,7 +1188,12 @@
    "file": "Camden_markets_entrance.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:Camden_markets_entrance.JPG",
    "page": "https://en.wikipedia.org/wiki/Camden_Market"
-  }
+  },
+  "near": [
+   "kentish",
+   "regents"
+  ],
+  "side": "north"
  },
  {
   "id": "cwharf",
@@ -1045,7 +1220,8 @@
    "file": "Canary_Wharf_from_entrance_to_Limehouse_Basin_-_2022-04-03.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Canary_Wharf_from_entrance_to_Limehouse_Basin_-_2022-04-03.jpg",
    "page": "https://en.wikipedia.org/wiki/Canary_Wharf"
-  }
+  },
+  "side": "north"
  },
  {
   "id": "stratford",
@@ -1082,7 +1258,8 @@
    "file": "London_Olympic_Stadium_West_Ham.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:London_Olympic_Stadium_West_Ham.jpg",
    "page": "https://en.wikipedia.org/wiki/London_Stadium"
-  }
+  },
+  "side": "north"
  },
  {
   "id": "heath",
@@ -1116,7 +1293,12 @@
    "file": "Parliament_Hill.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Parliament_Hill.jpg",
    "page": "https://en.wikipedia.org/wiki/Parliament_Hill,_London"
-  }
+  },
+  "near": [
+   "hampstead",
+   "kentish"
+  ],
+  "side": "north"
  },
  {
   "id": "vicpark",
@@ -1135,7 +1317,12 @@
    "file": "Victoria_Park_aerial.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Victoria_Park_aerial.jpg",
    "page": "https://en.wikipedia.org/wiki/Victoria_Park,_Tower_Hamlets"
-  }
+  },
+  "near": [
+   "bethnal",
+   "hackney"
+  ],
+  "side": "north"
  },
  {
   "id": "earls",
@@ -1162,7 +1349,11 @@
    "file": "Earl's_Court_Square_-_geograph.org.uk_-_2859756.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Earl's_Court_Square_-_geograph.org.uk_-_2859756.jpg",
    "page": "https://en.wikipedia.org/wiki/Earl%27s_Court"
-  }
+  },
+  "near": [
+   "kensington"
+  ],
+  "side": "north"
  },
  {
   "id": "brixton",
@@ -1189,7 +1380,11 @@
    "file": "BrixtonMarket.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:BrixtonMarket.jpg",
    "page": "https://en.wikipedia.org/wiki/Brixton_Market"
-  }
+  },
+  "near": [
+   "brockwell"
+  ],
+  "side": "south"
  },
  {
   "id": "greenwich",
@@ -1223,7 +1418,8 @@
    "file": "Royal_observatory_greenwich.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Royal_observatory_greenwich.jpg",
    "page": "https://en.wikipedia.org/wiki/Royal_Observatory,_Greenwich"
-  }
+  },
+  "side": "south"
  },
  {
   "id": "angel",
@@ -1250,7 +1446,8 @@
    "file": "Upper_Street,_Islington.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:Upper_Street,_Islington.JPG",
    "page": "https://en.wikipedia.org/wiki/Upper_Street"
-  }
+  },
+  "side": "north"
  },
  {
   "id": "hbi",
@@ -1272,7 +1469,8 @@
    "file": "Islington_South_African_War_memorial.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Islington_South_African_War_memorial.jpg",
    "page": "https://en.wikipedia.org/wiki/Highbury_Fields"
-  }
+  },
+  "side": "north"
  },
  {
   "id": "clapcommon",
@@ -1291,7 +1489,11 @@
    "file": "Victorian_style_lamp_posts_on_the_way_to_Clapham_Common_Bandstand_-_geograph.org.uk_-_1514161.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Victorian_style_lamp_posts_on_the_way_to_Clapham_Common_Bandstand_-_geograph.org.uk_-_1514161.jpg",
    "page": "https://en.wikipedia.org/wiki/Clapham_Common"
-  }
+  },
+  "near": [
+   "clapjn"
+  ],
+  "side": "south"
  },
  {
   "id": "vauxhall",
@@ -1325,7 +1527,8 @@
    "file": "SIS_Building,_Vauxhall_Cross_-_geograph.org.uk_-_4541871.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:SIS_Building,_Vauxhall_Cross_-_geograph.org.uk_-_4541871.jpg",
    "page": "https://en.wikipedia.org/wiki/SIS_Building"
-  }
+  },
+  "side": "south"
  },
  {
   "id": "elephant",
@@ -1344,7 +1547,8 @@
    "file": "Castle_Square_elephant.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Castle_Square_elephant.jpg",
    "page": "https://en.wikipedia.org/wiki/Elephant_and_Castle"
-  }
+  },
+  "side": "south"
  },
  {
   "id": "whitechapel",
@@ -1371,7 +1575,11 @@
    "file": "Whitechapel_LU_roundel_totem_pole.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Whitechapel_LU_roundel_totem_pole.jpg",
    "page": "https://en.wikipedia.org/wiki/Whitechapel"
-  }
+  },
+  "near": [
+   "bethnal"
+  ],
+  "side": "north"
  },
  {
   "id": "finsbury",
@@ -1401,7 +1609,11 @@
    "file": "London_Emirates_Stadium_arsenal.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:London_Emirates_Stadium_arsenal.jpg",
    "page": "https://en.wikipedia.org/wiki/Emirates_Stadium"
-  }
+  },
+  "near": [
+   "stokenew"
+  ],
+  "side": "north"
  },
  {
   "id": "chiswick",
@@ -1434,7 +1646,11 @@
    "file": "Chiswick_House_from_SE_(cropped).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Chiswick_House_from_SE_(cropped).jpg",
    "page": "https://en.wikipedia.org/wiki/Chiswick_House"
-  }
+  },
+  "near": [
+   "acton"
+  ],
+  "side": "north"
  },
  {
   "id": "willesden",
@@ -1445,17 +1661,18 @@
   "st": [
    "Willesden Junction"
   ],
-  "rail": "Overground: the Lioness line (Euston to Watford) and the Mildmay line (Stratford to Richmond and Clapham Junction)",
+  "rail": "Overground: one route from Euston out past Wembley to Watford, another from Stratford round to Richmond and Clapham Junction",
   "photo": "photos/willesden.jpg",
   "photoNote": "The station entrance in Harlesden",
   "text": "The Overground's crossroads in north-west London, where its two western lines meet the Bakerloo, a short hop north of White City.",
-  "trick": "The Overground is <b>orange</b> on the Tube map, and Willesden is where two of its six named lines cross.",
+  "trick": "Two Overground routes <b>cross</b> here. Each of the six routes has had its own colour on the Tube map since 2024: these are yellow and blue.",
   "marks": [],
   "photoCredit": {
    "file": "Willesden_Junction_Station_-_geograph.org.uk_-_8046371.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Willesden_Junction_Station_-_geograph.org.uk_-_8046371.jpg",
    "page": "https://en.wikipedia.org/wiki/Willesden_Junction_station"
-  }
+  },
+  "side": "north"
  },
  {
   "id": "farringdon",
@@ -1484,7 +1701,11 @@
    "file": "Farringdon_station_Elizabeth_Line_26th_May_2022_15.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Farringdon_station_Elizabeth_Line_26th_May_2022_15.jpg",
    "page": "https://en.wikipedia.org/wiki/Farringdon_station"
-  }
+  },
+  "near": [
+   "barbican"
+  ],
+  "side": "north"
  },
  {
   "id": "fulham",
@@ -1512,7 +1733,11 @@
    "file": "London_Stamford_Bridge.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:London_Stamford_Bridge.jpg",
    "page": "https://en.wikipedia.org/wiki/Stamford_Bridge_(stadium)"
-  }
+  },
+  "near": [
+   "chelsea"
+  ],
+  "side": "north"
  },
  {
   "id": "brockwell",
@@ -1540,7 +1765,12 @@
    "file": "Herne_Hill_skyline.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Herne_Hill_skyline.jpg",
    "page": "https://en.wikipedia.org/wiki/Brockwell_Park"
-  }
+  },
+  "near": [
+   "brixton",
+   "dulwich"
+  ],
+  "side": "south"
  },
  {
   "id": "emirates",
@@ -1566,7 +1796,8 @@
    "file": "Emirates_Stadium_-_canons.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Emirates_Stadium_-_canons.jpg",
    "page": null
-  }
+  },
+  "side": "north"
  },
  {
   "id": "chelsea",
@@ -1600,7 +1831,15 @@
    "file": "King's_Road,_Chelsea_-_geograph.org.uk_-_1000434.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:King's_Road,_Chelsea_-_geograph.org.uk_-_1000434.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "belgravia",
+   "fulham",
+   "knightsbridge",
+   "pimlico",
+   "southken"
+  ],
+  "side": "north"
  },
  {
   "id": "craven",
@@ -1629,7 +1868,8 @@
    "file": "New_stand_at_Fulham_football_ground_(geograph_7526281).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:New_stand_at_Fulham_football_ground_(geograph_7526281).jpg",
    "page": null
-  }
+  },
+  "side": "north"
  },
  {
   "id": "greenpark",
@@ -1667,7 +1907,12 @@
    "file": "TfL_-_Green_Park_Tube_Station_(22086563762).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:TfL_-_Green_Park_Tube_Station_(22086563762).jpg",
    "page": "https://en.wikipedia.org/wiki/Green_Park_tube_station"
-  }
+  },
+  "near": [
+   "mayfair",
+   "stjames"
+  ],
+  "side": "north"
  },
  {
   "id": "bermondsey",
@@ -1701,7 +1946,12 @@
    "file": "68_to_78_Bermondsey_Street.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:68_to_78_Bermondsey_Street.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "canadawater",
+   "lbridge"
+  ],
+  "side": "south"
  },
  {
   "id": "londonstadium",
@@ -1730,7 +1980,8 @@
    "file": "London_2012_Olympic_Park_(13_July_2012).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:London_2012_Olympic_Park_(13_July_2012).jpg",
    "page": null
-  }
+  },
+  "side": "north"
  },
  {
   "id": "putney",
@@ -1767,7 +2018,8 @@
    "file": "Putney_Bridge_at_Dusk,_London,_UK_-_Diliff.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Putney_Bridge_at_Dusk,_London,_UK_-_Diliff.jpg",
    "page": "https://en.wikipedia.org/wiki/Putney_Bridge"
-  }
+  },
+  "side": "south"
  },
  {
   "id": "leicester",
@@ -1795,7 +2047,13 @@
    "file": "Leicester_Square_-_May_2026.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Leicester_Square_-_May_2026.jpg",
    "page": "https://en.wikipedia.org/wiki/Leicester_Square"
-  }
+  },
+  "near": [
+   "covent",
+   "piccadilly",
+   "soho"
+  ],
+  "side": "north"
  },
  {
   "id": "towerbridge",
@@ -1823,7 +2081,7 @@
   "photo": "photos/towerbridge.jpg",
   "photoNote": "The two towers at dawn, joined by the high walkways",
   "text": "The one with two towers and a road that lifts for ships, opened in 1894 beside the Tower of London.",
-  "trick": "It is the <b>last</b> bridge going east: after it, every crossing on this map goes under the river.",
+  "trick": "It is the <b>last</b> bridge in London going east: after it come only tunnels, a ferry and a cable car.",
   "bridgeP": [
    [
     2696.2,
@@ -1879,7 +2137,14 @@
    "file": "Kensington_High_Street_2_Londres.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Kensington_High_Street_2_Londres.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "earls",
+   "holland",
+   "hyde",
+   "southken"
+  ],
+  "side": "north"
  },
  {
   "id": "millennium",
@@ -1956,7 +2221,14 @@
    "file": "Marylebone_High_Street_looking_south.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:Marylebone_High_Street_looking_south.JPG",
    "page": null
-  }
+  },
+  "near": [
+   "baker",
+   "fitzrovia",
+   "mayfair",
+   "regents"
+  ],
+  "side": "north"
  },
  {
   "id": "albert",
@@ -2019,7 +2291,7 @@
   "photo": "photos/hackney.jpg",
   "photoNote": "A summer evening in London Fields",
   "text": "Creative, young east London north of Shoreditch, from the Hackney Empire theatre to summer evenings in London Fields.",
-  "trick": "No Tube here: Hackney is <b>Overground</b> land, orange on the Tube map.",
+  "trick": "No Tube here: Hackney is <b>Overground</b> land, the double-striped lines on the Tube map.",
   "areaP": [
    2908.3,
    888.9
@@ -2028,7 +2300,13 @@
    "file": "London_Fields_(3690791696).jpg",
    "url": "https://commons.wikimedia.org/wiki/File:London_Fields_(3690791696).jpg",
    "page": null
-  }
+  },
+  "near": [
+   "bethnal",
+   "dalston",
+   "vicpark"
+  ],
+  "side": "north"
  },
  {
   "id": "ladbroke",
@@ -2069,7 +2347,12 @@
    "file": "Notting_Hill_Carnival_2006_006.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Notting_Hill_Carnival_2006_006.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "nhg",
+   "nottinghill"
+  ],
+  "side": "north"
  },
  {
   "id": "peckham",
@@ -2103,7 +2386,51 @@
    "file": "Rye_Lane_in_Peckham._-_geograph.org.uk_-_8189377.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Rye_Lane_in_Peckham._-_geograph.org.uk_-_8189377.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "dulwich"
+  ],
+  "side": "south"
+ },
+ {
+  "id": "nottinghill",
+  "borough": "Kensington and Chelsea",
+  "kind": "Area",
+  "name": "Notting Hill",
+  "zone": "1/2",
+  "area": [
+   51.5125,
+   -0.2045,
+   400
+  ],
+  "marks": [
+   {
+    "name": "Portobello Road",
+    "p": [
+     1193.6,
+     1396.8
+    ]
+   }
+  ],
+  "photo": "photos/nottinghill.jpg",
+  "photoNote": "A cobbled mews, once stables",
+  "text": "Pastel terraces and quiet cobbled mews around Portobello Road, between Notting Hill Gate station and Ladbroke Grove.",
+  "trick": "Walk north from <b>the Gate</b>: Notting Hill first, then Ladbroke Grove.",
+  "areaP": [
+   1201.4,
+   1465.7
+  ],
+  "photoCredit": {
+   "file": "London_110.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:London_110.jpg",
+   "page": "https://en.wikipedia.org/wiki/Notting_Hill"
+  },
+  "near": [
+   "nhg",
+   "ladbroke",
+   "holland"
+  ],
+  "side": "north"
  },
  {
   "id": "dalston",
@@ -2137,7 +2464,13 @@
    "file": "Ridley_road_market_dalston_1.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Ridley_road_market_dalston_1.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "hackney",
+   "shoreditch",
+   "stokenew"
+  ],
+  "side": "north"
  },
  {
   "id": "maidavale",
@@ -2171,7 +2504,11 @@
    "file": "London_UK_Little-Venice-01.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:London_UK_Little-Venice-01.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "paddington"
+  ],
+  "side": "north"
  },
  {
   "id": "dulwich",
@@ -2205,7 +2542,13 @@
    "file": "Dulwich_Picture_Gallery,_main_entrance.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:Dulwich_Picture_Gallery,_main_entrance.JPG",
    "page": null
-  }
+  },
+  "near": [
+   "brockwell",
+   "crystalpalace",
+   "peckham"
+  ],
+  "side": "south"
  },
  {
   "id": "bethnal",
@@ -2239,6 +2582,547 @@
    "file": "Columbia_Road_Flower_Market_2022.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Columbia_Road_Flower_Market_2022.jpg",
    "page": null
-  }
+  },
+  "near": [
+   "hackney",
+   "shoreditch",
+   "vicpark",
+   "whitechapel"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "piccadilly",
+  "borough": "Westminster",
+  "kind": "Station",
+  "name": "Piccadilly Circus",
+  "zone": "1",
+  "st": [
+   "Piccadilly Circus"
+  ],
+  "marks": [],
+  "text": "The junction with the giant lit-up advertising screens and the Eros statue, at the corner of Soho.",
+  "trick": "Named after <b>piccadills</b>, the stiff lace collars that made a local tailor rich.",
+  "near": [
+   "soho",
+   "mayfair",
+   "leicester"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "fitzrovia",
+  "borough": "Camden",
+  "kind": "Area",
+  "name": "Fitzrovia",
+  "zone": "1",
+  "area": [
+   51.5195,
+   -0.138,
+   380
+  ],
+  "marks": [
+   {
+    "name": "BT Tower",
+    "p": [
+     1965.7,
+     1297.2
+    ]
+   }
+  ],
+  "areaP": [
+   1976.2,
+   1334.6
+  ],
+  "text": "The streets of restaurants and offices between Oxford Street and Euston Road, with Charlotte Street as its spine.",
+  "trick": "Find the <b>BT Tower</b>, the tall thin cylinder: Fitzrovia is at its feet.",
+  "near": [
+   "bloomsbury",
+   "marylebone",
+   "soho",
+   "tcr"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "bloomsbury",
+  "borough": "Camden",
+  "kind": "Area",
+  "name": "Bloomsbury",
+  "zone": "1",
+  "area": [
+   51.5225,
+   -0.1265,
+   460
+  ],
+  "marks": [
+   {
+    "name": "British Museum",
+    "p": [
+     2105.5,
+     1336.5
+    ]
+   },
+   {
+    "name": "Russell Square",
+    "p": [
+     2116.0,
+     1293.4
+    ]
+   }
+  ],
+  "areaP": [
+   2110.2,
+   1278.4
+  ],
+  "text": "Garden squares, the British Museum and London's university quarter, just south of Euston and King's Cross.",
+  "trick": "Books and brains: <b>Virginia Woolf</b> and the Bloomsbury Group lived around its squares.",
+  "near": [
+   "covent",
+   "euston",
+   "fitzrovia",
+   "holborn",
+   "kx"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "holborn",
+  "borough": "Camden",
+  "kind": "Station",
+  "name": "Holborn",
+  "zone": "1",
+  "st": [
+   "Holborn"
+  ],
+  "marks": [
+   {
+    "name": "Lincoln's Inn Fields",
+    "p": [
+     2226.7,
+     1400.1
+    ]
+   }
+  ],
+  "text": "The hinge between the West End and the City, next to the lawyers of Lincoln's Inn.",
+  "trick": "Say it <b>Hoe-bun</b>: the l is silent.",
+  "near": [
+   "bloomsbury",
+   "covent"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "knightsbridge",
+  "borough": "Kensington and Chelsea",
+  "kind": "Area",
+  "name": "Knightsbridge",
+  "zone": "1",
+  "area": [
+   51.5005,
+   -0.1615,
+   320
+  ],
+  "marks": [
+   {
+    "name": "Harrods",
+    "p": [
+     1681.4,
+     1710.9
+    ]
+   }
+  ],
+  "areaP": [
+   1702.4,
+   1690.3
+  ],
+  "text": "Luxury shopping along the south side of Hyde Park, home of Harrods and Harvey Nichols.",
+  "trick": "<b>Harrods</b> sits just below the bottom edge of Hyde Park.",
+  "near": [
+   "belgravia",
+   "chelsea",
+   "hyde",
+   "southken"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "belgravia",
+  "borough": "Westminster",
+  "kind": "Area",
+  "name": "Belgravia",
+  "zone": "1",
+  "area": [
+   51.498,
+   -0.1535,
+   360
+  ],
+  "marks": [
+   {
+    "name": "Eaton Square",
+    "p": [
+     1801.4,
+     1774.5
+    ]
+   }
+  ],
+  "areaP": [
+   1795.6,
+   1737.1
+  ],
+  "text": "White stucco terraces and embassies between Hyde Park Corner and Victoria, among the most expensive streets in Britain.",
+  "trick": "Named after <b>Belgrave</b>, a Cheshire village belonging to the Grosvenors, the family that built it.",
+  "near": [
+   "chelsea",
+   "hyde",
+   "knightsbridge",
+   "pimlico",
+   "victoria"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "pimlico",
+  "borough": "Westminster",
+  "kind": "Area",
+  "name": "Pimlico",
+  "zone": "1",
+  "area": [
+   51.4893,
+   -0.1375,
+   430
+  ],
+  "marks": [
+   {
+    "name": "Tate Britain",
+    "p": [
+     2095.0,
+     1866.2
+    ]
+   }
+  ],
+  "areaP": [
+   1982.0,
+   1899.9
+  ],
+  "text": "Quiet white terraces between Victoria station and the river, with Tate Britain at its eastern edge.",
+  "trick": "The only Victoria line station with <b>no interchange</b>: nothing else stops here.",
+  "near": [
+   "belgravia",
+   "chelsea",
+   "victoria"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "barbican",
+  "borough": "City of London",
+  "kind": "Area",
+  "name": "Barbican",
+  "zone": "1",
+  "area": [
+   51.52,
+   -0.095,
+   260
+  ],
+  "marks": [
+   {
+    "name": "Barbican Centre",
+    "p": [
+     2491.2,
+     1321.5
+    ]
+   }
+  ],
+  "areaP": [
+   2477.2,
+   1325.2
+  ],
+  "text": "A concrete estate of three towers and raised walkways in the City, with a big arts centre in the middle.",
+  "trick": "Look for the <b>three jagged towers</b> and the lake between the blocks.",
+  "near": [
+   "farringdon",
+   "bank",
+   "lst"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "wimbledon",
+  "borough": "Merton",
+  "kind": "Area",
+  "name": "Wimbledon",
+  "zone": "3",
+  "area": [
+   51.424,
+   -0.211,
+   950
+  ],
+  "marks": [
+   {
+    "name": "Wimbledon tennis",
+    "p": [
+     1087.2,
+     2934.0
+    ]
+   },
+   {
+    "name": "Wimbledon Common",
+    "p": [
+     846.1,
+     2952.7
+    ]
+   }
+  ],
+  "areaP": [
+   1125.7,
+   3120.9
+  ],
+  "text": "South-west suburb of the tennis championships, with a huge wild common above the town, at the end of a District line branch.",
+  "trick": "The <b>green</b> District line runs down to the green tennis lawns: last stop, south-west.",
+  "side": "south"
+ },
+ {
+  "id": "allypally",
+  "borough": "Haringey",
+  "kind": "Area",
+  "name": "Alexandra Palace",
+  "zone": "3",
+  "area": [
+   51.5941,
+   -0.13,
+   480
+  ],
+  "marks": [],
+  "areaP": [
+   2069.4,
+   -63.3
+  ],
+  "text": "Ally Pally: a Victorian palace on a hill in the north, with a view over the whole city, concerts and the darts at Christmas.",
+  "trick": "Two palaces on hills, each with a TV mast: <b>Ally Pally</b> north, <b>Crystal Palace</b> south.",
+  "side": "north"
+ },
+ {
+  "id": "crystalpalace",
+  "borough": "Bromley",
+  "kind": "Area",
+  "name": "Crystal Palace",
+  "zone": "3/4",
+  "area": [
+   51.4195,
+   -0.074,
+   750
+  ],
+  "marks": [
+   {
+    "name": "TV mast",
+    "p": [
+     2710.2,
+     3117.1
+    ]
+   }
+  ],
+  "areaP": [
+   2721.8,
+   3204.9
+  ],
+  "text": "Hilltop area in the south with a giant TV mast and a park full of Victorian dinosaur sculptures, at the end of an Overground branch.",
+  "trick": "The glass <b>Crystal Palace</b> was moved here from Hyde Park and burnt down in 1936. The name stayed.",
+  "near": [
+   "dulwich"
+  ],
+  "side": "south"
+ },
+ {
+  "id": "heathrow",
+  "borough": "Hillingdon",
+  "kind": "Station",
+  "name": "Heathrow",
+  "zone": "6",
+  "st": [
+   "Heathrow Terminals 2 & 3"
+  ],
+  "marks": [],
+  "text": "London's main airport, far out west: the Piccadilly line is the slow, cheap way in and the Elizabeth line the quicker one.",
+  "trick": "Straight out <b>west</b>, further from the centre than anything else on your map.",
+  "side": "north"
+ },
+ {
+  "id": "wembley",
+  "borough": "Brent",
+  "kind": "Stadium",
+  "name": "Wembley Stadium",
+  "zone": "4",
+  "area": [
+   51.556,
+   -0.2796,
+   200
+  ],
+  "marks": [],
+  "areaP": [
+   326.4,
+   650.9
+  ],
+  "text": "The national stadium: 90,000 seats, England's home matches, the FA Cup final and the biggest concerts.",
+  "trick": "Look north-west for the <b>white arch</b> over the roof, visible from hills all over London.",
+  "side": "north"
+ },
+ {
+  "id": "walthamstow",
+  "borough": "Waltham Forest",
+  "kind": "Area",
+  "name": "Walthamstow",
+  "zone": "3",
+  "area": [
+   51.584,
+   -0.021,
+   800
+  ],
+  "marks": [
+   {
+    "name": "William Morris Gallery",
+    "p": [
+     3348.7,
+     -9.0
+    ]
+   }
+  ],
+  "areaP": [
+   3339.3,
+   126.1
+  ],
+  "text": "North-east London at the end of the Victoria line, with a very long street market and a pretty old village.",
+  "trick": "The Victoria line's two ends: <b>Walthamstow</b> at the top, Brixton at the bottom.",
+  "side": "north"
+ },
+ {
+  "id": "stokenew",
+  "borough": "Hackney",
+  "kind": "Area",
+  "name": "Stoke Newington",
+  "zone": "2",
+  "area": [
+   51.5615,
+   -0.0765,
+   520
+  ],
+  "marks": [
+   {
+    "name": "Clissold Park",
+    "p": [
+     2558.7,
+     553.5
+    ]
+   }
+  ],
+  "areaP": [
+   2692.7,
+   547.8
+  ],
+  "text": "Village-like north-east London, full of cafes and young families along Church Street. Locals say Stokey.",
+  "trick": "Straight up the same Roman road: Shoreditch, Dalston, then <b>Stokey</b>. No Tube, only the Overground.",
+  "near": [
+   "dalston",
+   "finsbury"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "canadawater",
+  "borough": "Southwark",
+  "kind": "Station",
+  "name": "Canada Water",
+  "zone": "2",
+  "st": [
+   "Canada Water"
+  ],
+  "marks": [],
+  "text": "Where the Jubilee line meets the Overground, by an old dock south of the river that is now a lake.",
+  "trick": "Named after the dock for ships from <b>Canada</b>, as Canary Wharf was for the Canary Islands.",
+  "near": [
+   "bermondsey"
+  ],
+  "side": "south"
+ },
+ {
+  "id": "northgreenwich",
+  "borough": "Greenwich",
+  "kind": "Station",
+  "name": "North Greenwich",
+  "zone": "2/3",
+  "st": [
+   "North Greenwich"
+  ],
+  "marks": [
+   {
+    "name": "The O2",
+    "p": [
+     3621.3,
+     1643.5
+    ]
+   }
+  ],
+  "text": "The station for the O2, the giant white dome that is London's biggest indoor concert arena.",
+  "trick": "Find the <b>white circle</b> inside the river's sharpest bend.",
+  "side": "south"
+ },
+ {
+  "id": "whampstead",
+  "borough": "Camden",
+  "kind": "Station",
+  "name": "West Hampstead",
+  "zone": "2",
+  "st": [
+   "West Hampstead"
+  ],
+  "marks": [],
+  "text": "North-west interchange of the Jubilee line, the Overground and Thameslink, in a busy residential area.",
+  "trick": "Three stations on <b>one street</b>, a minute or two apart.",
+  "near": [
+   "hampstead"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "hampstead",
+  "borough": "Camden",
+  "kind": "Area",
+  "name": "Hampstead",
+  "zone": "2/3",
+  "area": [
+   51.556,
+   -0.177,
+   430
+  ],
+  "marks": [],
+  "areaP": [
+   1521.8,
+   650.9
+  ],
+  "text": "Steep village lanes, old pubs and very expensive houses beside Hampstead Heath.",
+  "trick": "So high up that its Tube station is the <b>deepest</b> in London.",
+  "near": [
+   "heath",
+   "whampstead"
+  ],
+  "side": "north"
+ },
+ {
+  "id": "kentish",
+  "borough": "Camden",
+  "kind": "Station",
+  "name": "Kentish Town",
+  "zone": "2",
+  "st": [
+   "Kentish Town"
+  ],
+  "marks": [],
+  "text": "High street neighbourhood between Camden and Hampstead Heath, with pubs and the Forum music venue.",
+  "trick": "Go up the Northern line's <b>right</b> fork from Camden: first stop.",
+  "near": [
+   "camden",
+   "heath"
+  ],
+  "side": "north"
  }
 ]
