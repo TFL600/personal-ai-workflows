@@ -138,7 +138,9 @@
    "mayfair",
    "oxc",
    "piccadilly",
-   "tcr"
+   "tcr",
+   "oxst",
+   "regentst"
   ],
   "side": "north"
  },
@@ -162,7 +164,9 @@
   },
   "near": [
    "mayfair",
-   "soho"
+   "soho",
+   "oxst",
+   "regentst"
   ],
   "side": "north"
  },
@@ -196,7 +200,8 @@
   "near": [
    "baker",
    "camden",
-   "marylebone"
+   "marylebone",
+   "camdenarea"
   ],
   "side": "north"
  },
@@ -330,7 +335,8 @@
   },
   "near": [
    "barbican",
-   "shoreditch"
+   "shoreditch",
+   "bricklane"
   ],
   "side": "north"
  },
@@ -629,7 +635,8 @@
   "near": [
    "holland",
    "ladbroke",
-   "nottinghill"
+   "nottinghill",
+   "portobello"
   ],
   "side": "north"
  },
@@ -678,7 +685,9 @@
    "marylebone",
    "oxc",
    "piccadilly",
-   "soho"
+   "soho",
+   "oxst",
+   "regentst"
   ],
   "side": "north"
  },
@@ -860,7 +869,8 @@
   },
   "near": [
    "covent",
-   "stjames"
+   "stjames",
+   "strand"
   ],
   "side": "north"
  },
@@ -952,7 +962,8 @@
    "charing",
    "holborn",
    "leicester",
-   "soho"
+   "soho",
+   "strand"
   ],
   "side": "north"
  },
@@ -984,7 +995,8 @@
   },
   "near": [
    "fitzrovia",
-   "soho"
+   "soho",
+   "oxst"
   ],
   "side": "north"
  },
@@ -1066,7 +1078,8 @@
   "near": [
    "bethnal",
    "dalston",
-   "lst"
+   "lst",
+   "bricklane"
   ],
   "side": "north"
  },
@@ -1191,7 +1204,8 @@
   },
   "near": [
    "kentish",
-   "regents"
+   "regents",
+   "camdenarea"
   ],
   "side": "north"
  },
@@ -1577,7 +1591,8 @@
    "page": "https://en.wikipedia.org/wiki/Whitechapel"
   },
   "near": [
-   "bethnal"
+   "bethnal",
+   "bricklane"
   ],
   "side": "north"
  },
@@ -1735,7 +1750,8 @@
    "page": "https://en.wikipedia.org/wiki/Stamford_Bridge_(stadium)"
   },
   "near": [
-   "chelsea"
+   "chelsea",
+   "kingsroad"
   ],
   "side": "north"
  },
@@ -1837,7 +1853,8 @@
    "fulham",
    "knightsbridge",
    "pimlico",
-   "southken"
+   "southken",
+   "kingsroad"
   ],
   "side": "north"
  },
@@ -2226,7 +2243,8 @@
    "baker",
    "fitzrovia",
    "mayfair",
-   "regents"
+   "regents",
+   "oxst"
   ],
   "side": "north"
  },
@@ -2350,7 +2368,8 @@
   },
   "near": [
    "nhg",
-   "nottinghill"
+   "nottinghill",
+   "portobello"
   ],
   "side": "north"
  },
@@ -2428,7 +2447,8 @@
   "near": [
    "nhg",
    "ladbroke",
-   "holland"
+   "holland",
+   "portobello"
   ],
   "side": "north"
  },
@@ -2506,7 +2526,8 @@
    "page": null
   },
   "near": [
-   "paddington"
+   "paddington",
+   "kilburn"
   ],
   "side": "north"
  },
@@ -2587,7 +2608,8 @@
    "hackney",
    "shoreditch",
    "vicpark",
-   "whitechapel"
+   "whitechapel",
+   "bricklane"
   ],
   "side": "north"
  },
@@ -2606,9 +2628,17 @@
   "near": [
    "soho",
    "mayfair",
-   "leicester"
+   "leicester",
+   "regentst"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/piccadilly.jpg",
+  "photoNote": "The screens at dusk",
+  "photoCredit": {
+   "file": "Open_Happiness_Piccadilly_Circus_Blue-Pink_Hour_120917-1126-jikatu.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Open_Happiness_Piccadilly_Circus_Blue-Pink_Hour_120917-1126-jikatu.jpg",
+   "page": null
+  }
  },
  {
   "id": "fitzrovia",
@@ -2640,9 +2670,17 @@
    "bloomsbury",
    "marylebone",
    "soho",
-   "tcr"
+   "tcr",
+   "oxst"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/fitzrovia.jpg",
+  "photoNote": "Charlotte Street, its main street of restaurants",
+  "photoCredit": {
+   "file": "Charlotte_Street_&_Goodge_Street.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Charlotte_Street_&_Goodge_Street.JPG",
+   "page": null
+  }
  },
  {
   "id": "bloomsbury",
@@ -2684,7 +2722,14 @@
    "holborn",
    "kx"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/bloomsbury.jpg",
+  "photoNote": "The British Museum",
+  "photoCredit": {
+   "file": "British_Museum_from_NE_2_(cropped).JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2_(cropped).JPG",
+   "page": null
+  }
  },
  {
   "id": "holborn",
@@ -2708,9 +2753,17 @@
   "trick": "Say it <b>Hoe-bun</b>: the l is silent.",
   "near": [
    "bloomsbury",
-   "covent"
+   "covent",
+   "strand"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/holborn.jpg",
+  "photoNote": "Staple Inn, a Tudor front that survived the Great Fire",
+  "photoCredit": {
+   "file": "Staple_Inn,_London,_UK_-_20050821.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Staple_Inn,_London,_UK_-_20050821.jpg",
+   "page": null
+  }
  },
  {
   "id": "knightsbridge",
@@ -2744,7 +2797,319 @@
    "hyde",
    "southken"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/knightsbridge.jpg",
+  "photoNote": "Harrods",
+  "photoCredit": {
+   "file": "Harrods,_London_-_June_2009.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Harrods,_London_-_June_2009.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "oxst",
+  "borough": "Westminster",
+  "kind": "Street",
+  "name": "Oxford Street",
+  "zone": "1",
+  "streetP": [
+   [
+    1735.0,
+    1449.0
+   ],
+   [
+    1744.9,
+    1447.0
+   ],
+   [
+    1774.4,
+    1441.7
+   ],
+   [
+    1802.4,
+    1437.8
+   ],
+   [
+    1830.0,
+    1433.1
+   ],
+   [
+    1855.2,
+    1428.6
+   ],
+   [
+    1880.3,
+    1424.0
+   ],
+   [
+    1911.8,
+    1417.1
+   ],
+   [
+    1939.2,
+    1411.5
+   ],
+   [
+    1969.1,
+    1406.5
+   ],
+   [
+    1994.7,
+    1402.5
+   ],
+   [
+    2019.5,
+    1398.0
+   ],
+   [
+    2048.3,
+    1393.9
+   ],
+   [
+    2064.0,
+    1392.3
+   ],
+   [
+    2115.8,
+    1379.4
+   ],
+   [
+    2116.7,
+    1379.1
+   ]
+  ],
+  "street": "Oxford Street",
+  "marks": [],
+  "text": "Nearly two kilometres of big shops and crowds, dead straight from Marble Arch in the west to Tottenham Court Road in the east.",
+  "trick": "The <b>red Central line</b> runs right under it: Marble Arch, Bond Street, Oxford Circus, Tottenham Court Road.",
+  "near": [
+   "oxc",
+   "tcr",
+   "soho",
+   "mayfair",
+   "marylebone",
+   "fitzrovia",
+   "regentst"
+  ],
+  "side": "north",
+  "photo": "photos/oxst.jpg",
+  "photoNote": "Shoppers on Oxford Street",
+  "photoCredit": {
+   "file": "Oxford_Street_2026.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Oxford_Street_2026.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "portobello",
+  "borough": "Kensington and Chelsea",
+  "kind": "Street",
+  "name": "Portobello Road",
+  "zone": "1/2",
+  "streetP": [
+   [
+    1116.5,
+    1258.4
+   ],
+   [
+    1114.4,
+    1272.9
+   ],
+   [
+    1134.9,
+    1299.7
+   ],
+   [
+    1155.2,
+    1319.1
+   ],
+   [
+    1168.1,
+    1344.8
+   ],
+   [
+    1180.1,
+    1370.9
+   ],
+   [
+    1190.5,
+    1391.2
+   ],
+   [
+    1203.5,
+    1424.6
+   ],
+   [
+    1219.0,
+    1447.0
+   ],
+   [
+    1239.0,
+    1468.0
+   ],
+   [
+    1271.5,
+    1490.1
+   ],
+   [
+    1281.8,
+    1492.0
+   ]
+  ],
+  "street": "Portobello Road",
+  "marks": [],
+  "text": "The long market street through Notting Hill: antiques on Saturdays, then fruit, food and vintage as you walk north.",
+  "trick": "Starts near <b>Notting Hill Gate</b> and runs north, side by side with Ladbroke Grove.",
+  "near": [
+   "nottinghill",
+   "nhg",
+   "ladbroke"
+  ],
+  "side": "north",
+  "photo": "photos/portobello.jpg",
+  "photoNote": "The coloured houses",
+  "photoCredit": {
+   "file": "Portobello-road-market-2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Portobello-road-market-2.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "camdenarea",
+  "borough": "Camden",
+  "kind": "Area",
+  "name": "Camden",
+  "zone": "2",
+  "area": [
+   51.5408,
+   -0.1452,
+   560
+  ],
+  "areaP": [
+   1892.3,
+   935.7
+  ],
+  "marks": [
+   {
+    "name": "Camden Market",
+    "p": [
+     1878.4,
+     924.7
+    ]
+   }
+  ],
+  "text": "The neighbourhood around Camden Town station: canal locks, a sprawling market, pubs and live music.",
+  "trick": "Follow the <b>Regent's Canal</b> east from Regent's Park and you walk into Camden Lock.",
+  "near": [
+   "camden",
+   "kentish",
+   "regents"
+  ],
+  "side": "north",
+  "photo": "photos/camdenarea.jpg",
+  "photoNote": "Camden Lock on the Regent's Canal",
+  "photoCredit": {
+   "file": "Camden_Lock_London.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Camden_Lock_London.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "strand",
+  "borough": "Westminster",
+  "kind": "Street",
+  "name": "Strand",
+  "zone": "1",
+  "streetP": [
+   [
+    2101.2,
+    1559.8
+   ],
+   [
+    2110.5,
+    1549.7
+   ],
+   [
+    2129.3,
+    1533.2
+   ],
+   [
+    2154.6,
+    1517.8
+   ],
+   [
+    2173.4,
+    1500.7
+   ],
+   [
+    2194.6,
+    1488.1
+   ],
+   [
+    2220.3,
+    1472.7
+   ],
+   [
+    2244.4,
+    1461.5
+   ],
+   [
+    2265.9,
+    1450.7
+   ],
+   [
+    2279.0,
+    1443.7
+   ]
+  ],
+  "street": "Strand",
+  "marks": [],
+  "text": "The old main road from Trafalgar Square to the City, lined with theatres, the Savoy and Somerset House.",
+  "trick": "It means <b>beach</b>: this was the bank of the Thames before the river was pushed back.",
+  "near": [
+   "charing",
+   "covent",
+   "holborn"
+  ],
+  "side": "north",
+  "photo": "photos/strand.jpg",
+  "photoNote": "The street itself",
+  "photoCredit": {
+   "file": "Strand,_London_WC2_-_geograph.org.uk_-_752450.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Strand,_London_WC2_-_geograph.org.uk_-_752450.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "kilburn",
+  "borough": "Brent and Camden",
+  "kind": "Area",
+  "name": "Kilburn",
+  "zone": "2",
+  "area": [
+   51.5415,
+   -0.1975,
+   620
+  ],
+  "areaP": [
+   1283.0,
+   922.6
+  ],
+  "marks": [],
+  "text": "Lively, long-time Irish neighbourhood in the north-west, strung along Kilburn High Road.",
+  "trick": "Its high street is <b>Roman</b>: a straight line north-west from Marble Arch up the Edgware Road.",
+  "near": [
+   "maidavale",
+   "whampstead"
+  ],
+  "side": "north",
+  "photo": "photos/kilburn.jpg",
+  "photoNote": "Kilburn High Road",
+  "photoCredit": {
+   "file": "Kilburn_High_Road_-_geograph.org.uk_-_2308395.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Kilburn_High_Road_-_geograph.org.uk_-_2308395.jpg",
+   "page": null
+  }
  },
  {
   "id": "belgravia",
@@ -2779,7 +3144,14 @@
    "pimlico",
    "victoria"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/belgravia.jpg",
+  "photoNote": "Eaton Place",
+  "photoCredit": {
+   "file": "Eaton_Place_-_Belgravia_-_geograph.org.uk_-_8158817.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Eaton_Place_-_Belgravia_-_geograph.org.uk_-_8158817.jpg",
+   "page": null
+  }
  },
  {
   "id": "pimlico",
@@ -2812,7 +3184,14 @@
    "chelsea",
    "victoria"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/pimlico.jpg",
+  "photoNote": "Belgrave Road",
+  "photoCredit": {
+   "file": "Belgrave.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Belgrave.jpg",
+   "page": null
+  }
  },
  {
   "id": "barbican",
@@ -2845,7 +3224,234 @@
    "bank",
    "lst"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/barbican.jpg",
+  "photoNote": "The estate's concrete terraces and garden",
+  "photoCredit": {
+   "file": "1352667_II_BARBICAN,_John_Trundle_Court,_Bunyan_Court_City_of_London_London_20250613_0001.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:1352667_II_BARBICAN,_John_Trundle_Court,_Bunyan_Court_City_of_London_London_20250613_0001.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "regentst",
+  "borough": "Westminster",
+  "kind": "Street",
+  "name": "Regent Street",
+  "zone": "1",
+  "streetP": [
+   [
+    1914.3,
+    1366.4
+   ],
+   [
+    1922.7,
+    1384.0
+   ],
+   [
+    1928.2,
+    1405.9
+   ],
+   [
+    1936.2,
+    1437.0
+   ],
+   [
+    1951.9,
+    1466.0
+   ],
+   [
+    1962.9,
+    1486.3
+   ],
+   [
+    1990.3,
+    1511.4
+   ],
+   [
+    2015.0,
+    1510.6
+   ]
+  ],
+  "street": "Regent Street",
+  "marks": [],
+  "text": "The grand curved shopping street from Piccadilly Circus up across Oxford Circus, with the famous Christmas lights.",
+  "trick": "The <b>border</b>: Soho on its east side, Mayfair on its west.",
+  "near": [
+   "piccadilly",
+   "oxc",
+   "soho",
+   "mayfair",
+   "oxst"
+  ],
+  "side": "north",
+  "photo": "photos/regentst.jpg",
+  "photoNote": "Flags over the street",
+  "photoCredit": {
+   "file": "Regent_Street_2011-04-25.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Regent_Street_2011-04-25.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "bricklane",
+  "borough": "Tower Hamlets",
+  "kind": "Street",
+  "name": "Brick Lane",
+  "zone": "1",
+  "streetP": [
+   [
+    2739.5,
+    1204.8
+   ],
+   [
+    2742.3,
+    1213.3
+   ],
+   [
+    2750.1,
+    1246.3
+   ],
+   [
+    2749.9,
+    1277.0
+   ],
+   [
+    2747.5,
+    1303.1
+   ],
+   [
+    2747.8,
+    1335.7
+   ],
+   [
+    2755.0,
+    1361.3
+   ],
+   [
+    2762.2,
+    1375.7
+   ]
+  ],
+  "street": "Brick Lane",
+  "marks": [],
+  "text": "East End street of curry houses, bagel shops, vintage clothes and street art, busiest on Sundays.",
+  "trick": "One street <b>east of Shoreditch</b>, running from Whitechapel up to Bethnal Green Road.",
+  "near": [
+   "shoreditch",
+   "bethnal",
+   "whitechapel",
+   "lst"
+  ],
+  "side": "north",
+  "photo": "photos/bricklane.jpg",
+  "photoNote": "Curry houses near the old brewery",
+  "photoCredit": {
+   "file": "122_to_112_Brick_Lane_(01).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:122_to_112_Brick_Lane_(01).jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "kingsroad",
+  "borough": "Kensington and Chelsea",
+  "kind": "Street",
+  "name": "King's Road",
+  "zone": "1/2",
+  "streetP": [
+   [
+    1362.9,
+    2119.8
+   ],
+   [
+    1370.5,
+    2115.0
+   ],
+   [
+    1393.6,
+    2093.2
+   ],
+   [
+    1418.3,
+    2070.8
+   ],
+   [
+    1438.3,
+    2058.1
+   ],
+   [
+    1464.8,
+    2044.3
+   ],
+   [
+    1485.6,
+    2035.5
+   ],
+   [
+    1512.9,
+    2018.4
+   ],
+   [
+    1527.3,
+    1999.0
+   ],
+   [
+    1546.5,
+    1981.7
+   ],
+   [
+    1572.0,
+    1962.2
+   ],
+   [
+    1598.3,
+    1945.9
+   ],
+   [
+    1619.3,
+    1933.1
+   ],
+   [
+    1642.0,
+    1918.8
+   ],
+   [
+    1657.8,
+    1892.3
+   ],
+   [
+    1686.6,
+    1887.8
+   ],
+   [
+    1707.9,
+    1869.1
+   ],
+   [
+    1730.5,
+    1851.5
+   ],
+   [
+    1739.5,
+    1844.5
+   ]
+  ],
+  "street": "King's Road",
+  "marks": [],
+  "text": "Chelsea's long shopping street from Sloane Square to Fulham, home of sixties fashion and then punk.",
+  "trick": "Once Charles II's <b>private</b> road from the palace towards Kew.",
+  "near": [
+   "chelsea",
+   "fulham"
+  ],
+  "side": "north",
+  "photo": "photos/kingsroad.jpg",
+  "photoNote": "The street in Chelsea",
+  "photoCredit": {
+   "file": "Kings_Road_SW3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Kings_Road_SW3.jpg",
+   "page": null
+  }
  },
  {
   "id": "wimbledon",
@@ -2880,7 +3486,14 @@
   ],
   "text": "South-west suburb of the tennis championships, with a huge wild common above the town, at the end of a District line branch.",
   "trick": "The <b>green</b> District line runs down to the green tennis lawns: last stop, south-west.",
-  "side": "south"
+  "side": "south",
+  "photo": "photos/wimbledon.jpg",
+  "photoNote": "The town centre by the station",
+  "photoCredit": {
+   "file": "Wimbledon.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Wimbledon.jpg",
+   "page": null
+  }
  },
  {
   "id": "allypally",
@@ -2900,7 +3513,14 @@
   ],
   "text": "Ally Pally: a Victorian palace on a hill in the north, with a view over the whole city, concerts and the darts at Christmas.",
   "trick": "Two palaces on hills, each with a TV mast: <b>Ally Pally</b> north, <b>Crystal Palace</b> south.",
-  "side": "north"
+  "side": "north",
+  "photo": "photos/allypally.jpg",
+  "photoNote": "The palace and its TV mast, from the air",
+  "photoCredit": {
+   "file": "APalace_1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:APalace_1.jpg",
+   "page": null
+  }
  },
  {
   "id": "crystalpalace",
@@ -2931,7 +3551,14 @@
   "near": [
    "dulwich"
   ],
-  "side": "south"
+  "side": "south",
+  "photo": "photos/crystalpalace.jpg",
+  "photoNote": "The Victorian dinosaurs in the park",
+  "photoCredit": {
+   "file": "Mantellodon_in_Crystal_Palace_Park.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Mantellodon_in_Crystal_Palace_Park.jpg",
+   "page": null
+  }
  },
  {
   "id": "heathrow",
@@ -2945,7 +3572,14 @@
   "marks": [],
   "text": "London's main airport, far out west: the Piccadilly line is the slow, cheap way in and the Elizabeth line the quicker one.",
   "trick": "Straight out <b>west</b>, further from the centre than anything else on your map.",
-  "side": "north"
+  "side": "north",
+  "photo": "photos/heathrow.jpg",
+  "photoNote": "The airport from the air",
+  "photoCredit": {
+   "file": "London_-_Heathrow_(LHR_-_EGLL)_AN1572653.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:London_-_Heathrow_(LHR_-_EGLL)_AN1572653.jpg",
+   "page": null
+  }
  },
  {
   "id": "wembley",
@@ -2965,7 +3599,14 @@
   ],
   "text": "The national stadium: 90,000 seats, England's home matches, the FA Cup final and the biggest concerts.",
   "trick": "Look north-west for the <b>white arch</b> over the roof, visible from hills all over London.",
-  "side": "north"
+  "side": "north",
+  "photo": "photos/wembley.jpg",
+  "photoNote": "The stadium and its arch",
+  "photoCredit": {
+   "file": "London_Wembley.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:London_Wembley.jpg",
+   "page": null
+  }
  },
  {
   "id": "walthamstow",
@@ -2993,7 +3634,14 @@
   ],
   "text": "North-east London at the end of the Victoria line, with a very long street market and a pretty old village.",
   "trick": "The Victoria line's two ends: <b>Walthamstow</b> at the top, Brixton at the bottom.",
-  "side": "north"
+  "side": "north",
+  "photo": "photos/walthamstow.jpg",
+  "photoNote": "The Ancient House in Walthamstow Village",
+  "photoCredit": {
+   "file": "1190795_II_THE_ANCIENT_HOUSE,_2,4,6_AND_8,_CHURCH_LANE_Waltham_Forest_London_20250610_0003.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:1190795_II_THE_ANCIENT_HOUSE,_2,4,6_AND_8,_CHURCH_LANE_Waltham_Forest_London_20250610_0003.jpg",
+   "page": null
+  }
  },
  {
   "id": "stokenew",
@@ -3025,7 +3673,14 @@
    "dalston",
    "finsbury"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/stokenew.jpg",
+  "photoNote": "Church Street",
+  "photoCredit": {
+   "file": "Stoke_Newington_Church_Street,_view_eastwards_-_geograph.org.uk_-_4781906.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Stoke_Newington_Church_Street,_view_eastwards_-_geograph.org.uk_-_4781906.jpg",
+   "page": null
+  }
  },
  {
   "id": "canadawater",
@@ -3042,7 +3697,14 @@
   "near": [
    "bermondsey"
   ],
-  "side": "south"
+  "side": "south",
+  "photo": "photos/canadawater.jpg",
+  "photoNote": "The old dock and the library",
+  "photoCredit": {
+   "file": "Canada_Water_Pedestrian_Bridge_and_Canada_Water_Library_2024-11-07.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Canada_Water_Pedestrian_Bridge_and_Canada_Water_Library_2024-11-07.jpg",
+   "page": null
+  }
  },
  {
   "id": "northgreenwich",
@@ -3064,7 +3726,14 @@
   ],
   "text": "The station for the O2, the giant white dome that is London's biggest indoor concert arena.",
   "trick": "Find the <b>white circle</b> inside the river's sharpest bend.",
-  "side": "south"
+  "side": "south",
+  "photo": "photos/northgreenwich.jpg",
+  "photoNote": "The O2, with the cable car on the left",
+  "photoCredit": {
+   "file": "The_O2,_Greenwich,_London.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:The_O2,_Greenwich,_London.jpg",
+   "page": null
+  }
  },
  {
   "id": "whampstead",
@@ -3079,9 +3748,17 @@
   "text": "North-west interchange of the Jubilee line, the Overground and Thameslink, in a busy residential area.",
   "trick": "Three stations on <b>one street</b>, a minute or two apart.",
   "near": [
-   "hampstead"
+   "hampstead",
+   "kilburn"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/whampstead.jpg",
+  "photoNote": "The Tube station",
+  "photoCredit": {
+   "file": "West_Hampstead_Underground_station_-_geograph.org.uk_-_2025756.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:West_Hampstead_Underground_station_-_geograph.org.uk_-_2025756.jpg",
+   "page": null
+  }
  },
  {
   "id": "hampstead",
@@ -3105,7 +3782,14 @@
    "heath",
    "whampstead"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/hampstead.jpg",
+  "photoNote": "The high street",
+  "photoCredit": {
+   "file": "Hampstead_047.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Hampstead_047.jpg",
+   "page": null
+  }
  },
  {
   "id": "kentish",
@@ -3121,8 +3805,16 @@
   "trick": "Go up the Northern line's <b>right</b> fork from Camden: first stop.",
   "near": [
    "camden",
-   "heath"
+   "heath",
+   "camdenarea"
   ],
-  "side": "north"
+  "side": "north",
+  "photo": "photos/kentish.jpg",
+  "photoNote": "The Assembly House pub",
+  "photoCredit": {
+   "file": "The_Assembly_House_Pub,_Kentish_Town,_London.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Assembly_House_Pub,_Kentish_Town,_London.jpg",
+   "page": null
+  }
  }
 ]

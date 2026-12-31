@@ -120,7 +120,17 @@ function grade(card, right) {
   if (right) { c.r++; c.box = Math.min(c.box + 1, INTERVAL.length - 1); c.due = addDays(today(), INTERVAL[c.box]); }
   else { c.w++; c.box = 1; c.due = today(); }
   c.last = today();
+  S.run = [...(S.run || []), right ? 1 : 0].slice(-10);
   bump("q"); if (right) bump("qr");
+}
+// How the last ten answers went, as a push one way or the other: mostly right means new cards, mostly wrong
+// means more quiz before adding any (30 Dec). In between, or with too few answers, nothing.
+function nudge() {
+  const run = S.run || [], n = run.reduce((a, x) => a + x, 0); if (run.length < 6) return null;
+  const of = `${n} of your last ${run.length} right`;
+  if (n / run.length >= .8 && D.cards.some(c => !S.cards[c.id])) return { go: "learn", text: `${of}. You are ready for something new.` };
+  if (n / run.length <= .5) return { go: "quiz", text: `${of}. A bit more quiz first will help these stick.` };
+  return null;
 }
 function choose(recent) {
   const t = today();
@@ -255,10 +265,10 @@ function renderLearn(main) {
   const next = D.cards.find(c => !S.cards[c.id]);
   if (!card) {
     if (!next) { main.innerHTML = `<section class="ln-card ln-empty"><h2>All ${D.cards.length} learned</h2><p>${esc(D.allDone || "New ones arrive soon. The quiz keeps going in the meantime.")}</p><button class="ln-btn" data-go="quiz">Go to the quiz</button></section>`; main.querySelector("[data-go]").onclick = () => { tab = "quiz"; render(); }; return; }
-    const n = d.n || 0, left = Math.max(0, D.newGoal - n);
-    main.innerHTML = `<section class="ln-card ln-start"><p class="ln-meta">${left ? `${left} new ${left === 1 ? nounL() : nounL() + "s"} to go today` : "Today's new ones are done. More banks a day."}</p>
-      <button class="ln-btn primary ln-big" id="ln-open">${esc(n ? (D.showNext || `Show me the next ${nounL()}`) : (D.showFirst || `Show me today's first ${nounL()}`))}</button>
-      ${Object.keys(S.cards).length ? `<button class="ln-btn" id="ln-toquiz">Go to quiz</button>` : ""}</section>`;
+    const n = d.n || 0, left = Math.max(0, D.newGoal - n), nu = nudge(), more = nu && nu.go === "quiz";
+    main.innerHTML = `<section class="ln-card ln-start"><p class="ln-meta">${left ? `${left} new ${left === 1 ? nounL() : nounL() + "s"} to go today` : "Today's new ones are done. More banks a day."}</p>${nu ? `<p class="ln-explain ln-nudge">${esc(nu.text)}</p>` : ""}
+      <button class="ln-btn ${more ? "" : "primary "}ln-big" id="ln-open">${esc(n ? (D.showNext || `Show me the next ${nounL()}`) : (D.showFirst || `Show me today's first ${nounL()}`))}</button>
+      ${Object.keys(S.cards).length ? `<button class="ln-btn${more ? " primary" : ""}" id="ln-toquiz">Go to quiz</button>` : ""}</section>`;
     main.querySelector("#ln-open").onclick = () => openNext();
     const tq = main.querySelector("#ln-toquiz"); if (tq) tq.onclick = () => { tab = "quiz"; render(); };
     return;
@@ -338,6 +348,12 @@ function drawQuestion(main) {
       ${q.explain ? `<p class="ln-explain">${q.explain}</p>` : ""}
       ${!right && opts.typed ? `<button class="ln-link" id="ln-override">I had it right</button>` : ""}
       <div class="ln-actions"><button class="ln-btn primary" id="ln-next">${d.q === D.quizGoal ? "Finish" : "Next"}</button></div>`;
+    const nu = d.q > D.quizGoal && d.q % 5 === 0 ? nudge() : null;
+    if (nu) {
+      const p = document.createElement("p"); p.className = "ln-explain ln-nudge"; p.textContent = nu.text + (nu.go === "learn" ? " " : "");
+      if (nu.go === "learn") { const b = document.createElement("button"); b.className = "ln-link"; b.textContent = D.another || "Learn another"; b.onclick = () => { q.moved = true; tab = "learn"; openNext(); }; p.append(b); }
+      fb.insertBefore(p, fb.querySelector(".ln-actions"));
+    }
     if (q.reveal) q.reveal(body, right, H);
     if (!right) { // the same view as when it was learned, to revise
       const rv = document.createElement("div"); rv.className = "ln-revise";
@@ -347,7 +363,7 @@ function drawQuestion(main) {
     }
     askBox(q.card, main.querySelector(".ln-askwrap"));
     const ov = fb.querySelector("#ln-override");
-    if (ov) ov.onclick = () => { const c = S.cards[q.card.id]; c.hist[c.hist.length - 1] = 1; c.w--; c.r++; c.box = Math.min(2, INTERVAL.length - 1); c.due = addDays(today(), INTERVAL[c.box]); bump("qr"); save(); ov.replaceWith(Object.assign(document.createElement("p"), { className: "ln-explain", textContent: "Counted as right." })); };
+    if (ov) ov.onclick = () => { const c = S.cards[q.card.id]; c.hist[c.hist.length - 1] = 1; if (S.run) S.run[S.run.length - 1] = 1; c.w--; c.r++; c.box = Math.min(2, INTERVAL.length - 1); c.due = addDays(today(), INTERVAL[c.box]); bump("qr"); save(); ov.replaceWith(Object.assign(document.createElement("p"), { className: "ln-explain", textContent: "Counted as right." })); };
     const nx = fb.querySelector("#ln-next");
     nx.onclick = () => {
       q.moved = true;

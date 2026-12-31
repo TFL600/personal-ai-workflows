@@ -69,12 +69,17 @@ const P = (lat, lon) => { const n = 2 ** 14; return [((lon + 180) / 360 * n - ge
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const midOf = ([a, b]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+// A street: a line along it. Its middle is the point halfway along, its distance is to the nearest bit of it.
+const alongMid = l => l[Math.floor(l.length / 2)];
+const toLine = (l, x, y) => Math.min(...l.slice(1).map((b, i) => { const a = l[i], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); }));
+const streetSvg = (l, u, me) => { const d = "M" + l.map(p => p.join(",")).join("L"), a = `d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round"`; return `<path ${a} stroke="#000" stroke-opacity=".7" stroke-width="${(me ? 9 : 5.5) * u}"/><path ${a} stroke="#3df0e6" stroke-width="${(me ? 5.5 : 3) * u}"/>`; };
 // A bridge: its own span as a thick orange line, with a ring so it can be found on the whole map.
 const bridgeSvg = ([a, b], u, me) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#000" stroke-opacity=".7" stroke-width="${(me ? 8 : 6) * u}" stroke-linecap="round"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#ff9d2e" stroke-width="${(me ? 5 : 3.5) * u}" stroke-linecap="round"/>`;
 function linesAt(keys) { return geo.lines.filter(l => l.segs.some(s => s.some(n => keys.includes(n)))); }
 function centre(c) {
   if (c.st) { const pts = c.st.map(k => geo.stations[k].p); return [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length]; }
   if (c.areaP) return c.areaP;
+  if (c.streetP) return alongMid(c.streetP);
   if (c.bridgeP) return midOf(c.bridgeP);
   if (c.park) { const r = geo.parks[c.park[0]][0]; return [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[1], 0) / r.length]; }
   return [W / 2, Hh / 2];
@@ -85,6 +90,7 @@ const clampFrame = ([x, y]) => [clampX(x - CENTRE[2] / 2, CENTRE[2]), clampY(y -
 // Greater London on top. Without geo.far the ground around the sharp one is plain, with the Thames drawn in.
 const backdrop = () => `<rect x="${WORLD[0] - 4000}" y="${WORLD[1] - 3000}" width="${WORLD[2] + 8000}" height="${WORLD[3] + 6000}" fill="#0d1210"/>${geo.far ? `<image class="sat" href="${geo.far}" x="${WORLD[0]}" y="${WORLD[1]}" width="${WORLD[2]}" height="${WORLD[3]}"/>` : geo.backdrop ? `<path d="${geo.backdrop.london}" fill="#1d2a22" stroke="#6f8376" stroke-width="10"/><path d="${geo.backdrop.thames}" fill="#27465c"/>` : ""}<image class="sat" href="sat.jpg" x="0" y="0" width="${W}" height="${Hh}"/>${geo.far && geo.backdrop ? `<path d="${geo.backdrop.london}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="22"/><path d="${geo.backdrop.london}" fill="none" stroke="#e8efe9" stroke-width="10"/>` : ""}`;
 const areaR = (c, u) => Math.max(c.area[2] * M, c.kind === "Stadium" ? 13 * u : 0); // a football ground is tiny on the whole map
+const streetR = (c, u) => Math.max(16 * u, Math.max(...c.streetP.map(p => Math.hypot(p[0] - centre(c)[0], p[1] - centre(c)[1]))) + 6 * u); // the whole street sits inside its ring
 const bridgeR = (c, u) => Math.max(14 * u, Math.hypot(c.bridgeP[0][0] - c.bridgeP[1][0], c.bridgeP[0][1] - c.bridgeP[1][1]) / 2 + 5 * u);
 const ring = r => "M" + r.map(p => p.join(",")).join("L") + "Z";
 
@@ -212,7 +218,7 @@ function mapEl(c, opts = {}) {
     blocks.push({ x0: vb[0] + vb[2] - 225 * u, y0: vb[1] + vb[3] - 52 * u, x1: vb[0] + vb[2], y1: vb[1] + vb[3] }); // keep labels off the zoom button
     const L = (layer, cls, x, y, r, size, text, pri, must, above) => labels.push({ layer, cls, x, y, r, size, text, pri, must, above });
     // Friends and other fixed pins help with parks and areas; on a station the lines are enough (17 Dec).
-    const people = c.kind !== "Station" && c.kind !== "Bridge" && !opts.also;
+    const people = !["Station", "Bridge", "Street"].includes(c.kind) && !opts.also;
     const [cx, cy] = centre(c);
     if (opts.explore) { // the Map tab: everything learned so far, layers on and off (18 Dec)
       const ly = opts.explore.layers, all = opts.explore.cards(), sel = opts.explore.selected;
@@ -222,13 +228,14 @@ function mapEl(c, opts = {}) {
       const draw = [...(ly.lines && stKeys.length ? linesAt(stKeys).filter(l => !l.group) : []), ...geo.lines.filter(l => l.group === "Overground" && ly.overground || l.group === "DLR" && ly.dlr)];
       if (draw.length) parts.push(drawLines(draw, 3.2 * u, 3.8 * u, u));
       for (const o of all) {
-        const show = o.kind === "Station" ? ly.stations : o.kind === "Park" ? ly.parks : o.kind === "Stadium" || o.kind === "Bridge" ? false : ly.areas; // these two have their own layers
+        const show = o.kind === "Station" ? ly.stations : o.kind === "Park" ? ly.parks : ["Stadium", "Bridge", "Street"].includes(o.kind) ? false : ly.areas; // these have their own layers
         if (!show) continue;
         const [x, y] = centre(o), me = o.id === sel;
         if (o.kind === "Station") { parts.push(`<circle cx="${x}" cy="${y}" r="${(me ? 8 : 5.5) * u}" fill="#fff" stroke="#dc241f" stroke-width="${(me ? 3.5 : 2.5) * u}"/>`); block(x, y, 6 * u); }
         L("ov", me ? "" : "small", x, y, o.areaP && me ? o.area[2] * M : 6 * u, me ? 16 : 12, o.name, me ? 100 : 40, me, o.kind !== "Station");
       }
       if (ly.bridges) for (const b of geo.bridges) { const [x, y] = midOf(b.ends), me = sel === b.name; parts.push(bridgeSvg(b.ends, u, me)); block(x, y, 5 * u); L("ov", me ? "" : "small", x, y, 6 * u, me ? 16 : 11, b.name, me ? 100 : 35, me); }
+      if (ly.streets) for (const s of geo.streets || []) { const [x, y] = alongMid(s.line), me = sel === "street:" + s.name; parts.push(streetSvg(s.line, u, me)); block(x, y, 4 * u); L("ov", me ? "" : "small", x, y, 5 * u, me ? 16 : 11, s.name, me ? 100 : 33, me); }
       if (ly.football) for (const f of geo.football) { const [x, y] = f.p, me = sel === f.name; parts.push(`<circle cx="${x}" cy="${y}" r="${(me ? 11 : 9) * u}" fill="#fff" stroke="#000" stroke-width="${(me ? 2.5 : 1.2) * u}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${(me ? 16 : 13) * u}px">\u26bd</text>`); block(x, y, 9 * u); L("ov", me ? "" : "small", x, y, 9 * u, me ? 16 : 12, f.club, me ? 100 : 70, true); }
       if (ly.marks) { const seen = new Set(); for (const o of all) for (const m of o.marks || []) { if (seen.has(m.name)) continue; seen.add(m.name); const [x, y] = m.p, d = 4.5 * u; parts.push(`<path d="M${x} ${y - d}L${x + d} ${y}L${x} ${y + d}L${x - d} ${y}Z" fill="#ffd300" stroke="#000" stroke-width="${u}"/>`); block(x, y, d); L("ov", "mark", x, y, d, 11, m.name, 30); } }
       if (ly.friends) {
@@ -246,7 +253,7 @@ function mapEl(c, opts = {}) {
         const p = toMap(e.currentTarget, e.clientX, e.clientY);
         let best = null, bd = 40 * u;
         for (const o of all) {
-          const show = o.kind === "Station" ? ly.stations : o.kind === "Park" ? ly.parks : o.kind === "Stadium" || o.kind === "Bridge" ? false : ly.areas; if (!show) continue;
+          const show = o.kind === "Station" ? ly.stations : o.kind === "Park" ? ly.parks : ["Stadium", "Bridge", "Street"].includes(o.kind) ? false : ly.areas; if (!show) continue;
           const [x, y] = centre(o), d = Math.hypot(p.x - x, p.y - y);
           const inside = (o.park && o.park.some(n => (geo.parks[n] || []).some(r => inPoly(p.x, p.y, r)))) || (o.areaP && d < o.area[2] * M);
           const score = o.kind === "Station" ? d : inside ? d + 30 * u : Infinity; // stations win over the park or area they sit in
@@ -254,6 +261,7 @@ function mapEl(c, opts = {}) {
         }
         if (ly.football) for (const f of geo.football) { const d = Math.hypot(p.x - f.p[0], p.y - f.p[1]); if (d < 25 * u && d < bd) { bd = d; best = { football: f }; } }
         if (ly.bridges) for (const b of geo.bridges) { const [x, y] = midOf(b.ends), d = Math.hypot(p.x - x, p.y - y); if (d < 25 * u && d < bd) { bd = d; best = { bridge: b }; } }
+        if (ly.streets) for (const s of geo.streets || []) { const d = toLine(s.line, p.x, p.y); if (d < 12 * u && d < bd) { bd = d; best = { street: s }; } }
         opts.explore.onPick(best);
       });
       return;
@@ -262,11 +270,12 @@ function mapEl(c, opts = {}) {
     if (c.areaP) block(c.areaP[0], c.areaP[1], areaR(c, u) * .85);
     if (c.areaP) parts.push(`<circle cx="${c.areaP[0]}" cy="${c.areaP[1]}" r="${areaR(c, u)}" fill="rgba(255,211,0,.16)" stroke="#ffd300" stroke-width="${2.5 * u}" stroke-dasharray="${7 * u} ${5 * u}"/>`);
     if (c.bridgeP) { parts.push(bridgeSvg(c.bridgeP, u, true), `<circle cx="${cx}" cy="${cy}" r="${bridgeR(c, u)}" fill="none" stroke="#ff9d2e" stroke-width="${2 * u}" stroke-dasharray="${5 * u} ${4 * u}"/>`); block(cx, cy, bridgeR(c, u) * .85); }
+    if (c.streetP) { parts.push(streetSvg(c.streetP, u, true), `<circle cx="${cx}" cy="${cy}" r="${streetR(c, u)}" fill="none" stroke="#3df0e6" stroke-width="${2 * u}" stroke-dasharray="${5 * u} ${4 * u}"/>`); block(cx, cy, streetR(c, u) * .7); }
     if (c.st && !opts.noLines) parts.push(drawLines(linesAt(c.st), 4 * u, 4.6 * u, u));
     if (c.st) { parts.push(`<circle cx="${cx}" cy="${cy}" r="${8 * u}" fill="#fff" stroke="#dc241f" stroke-width="${3.5 * u}"/>`); block(cx, cy, 10 * u); }
     if (opts.route) parts.push(drawLines(opts.route, 5 * u, 5.6 * u, u));
     for (const o of opts.also || []) { const [x, y] = centre(o); parts.push(`<circle cx="${x}" cy="${y}" r="${7 * u}" fill="#ffd300" stroke="#000" stroke-width="${2 * u}"/>`); block(x, y, 9 * u); L("ov", "", x, y, 9 * u, 16, o.name, 95, true, true); }
-    const lift = c.areaP ? areaR(c, u) : c.bridgeP ? bridgeR(c, u) : c.st ? 10 * u : 2 * u;
+    const lift = c.areaP ? areaR(c, u) : c.bridgeP ? bridgeR(c, u) : c.streetP ? streetR(c, u) : c.st ? 10 * u : 2 * u;
     if (opts.label) L("ov", "", cx, cy, lift, 17, c.name, 100, true, true);
     for (const m of (opts.marks === false ? [] : c.marks || [])) {
       const [x, y] = m.p, d = 5.5 * u;
@@ -330,6 +339,7 @@ function hit(c, x, y, u = 0) {
   const [cx, cy] = centre(c), d = Math.hypot(x - cx, y - cy);
   if (c.areaP) return d < Math.max(c.area[2] * M + 80, slack);
   if (c.bridgeP) return d < 110 && !geo.bridges.some(b => { const [bx, by] = midOf(b.ends); return b.name !== c.bridge && Math.hypot(x - bx, y - by) < d; }); // the bridges are close together: the tap must be nearest to this one
+  if (c.streetP) { const s = toLine(c.streetP, x, y); return s < 90 && !(geo.streets || []).some(o => o.name !== c.street && toLine(o.line, x, y) < s - 12); } // about 500 m, and no other street clearly nearer
   return d < slack; // about 650 m
 }
 const stripe = cols => `<i class="dual" style="background:linear-gradient(transparent 33%,#fff 33% 67%,transparent 67%),linear-gradient(90deg,${cols.map((k, i) => `${k} ${100 * i / cols.length}% ${100 * (i + 1) / cols.length}%`).join(",")})"></i>`;
@@ -370,6 +380,43 @@ function oneChange(A, B) { // every station where one change gets you there, bes
   }
   return [...at.values()].sort((a, b) => a.n - b.n);
 }
+// ---- how long it takes ----
+// geo.mins: scheduled minutes between neighbouring stops, per line, from TfL's timetables and journey planner (31 Dec 2026).
+function rideMins(l, stops) {
+  const m = (geo.mins || {})[l.name]; if (!m) return null;
+  let t = 0; for (let i = 1; i < stops.length; i++) { const k = m[[stops[i - 1], stops[i]].sort().join("|")]; if (k == null) return null; t += k; }
+  return Math.round(t);
+}
+const bikeMins = km => Math.max(5, Math.round(km * 1.3 / 15 * 60)); // streets about 30% longer than a straight line, at an easy 15 km/h
+function minuteOptions(t, H) { // four answers at least 3 minutes and a fifth apart
+  const out = [t], far = v => out.every(o => Math.abs(o - v) >= Math.max(3, .2 * Math.max(o, v)));
+  for (const f of H.shuffle([.35, .5, .7, 1.4, 1.8, 2.3, 2.9])) { const v = Math.round(t * f); if (v >= 2 && far(v)) out.push(v); if (out.length === 4) break; }
+  for (let v = t + 5; out.length < 4; v += 1) if (far(v)) out.push(v);
+  return out.sort((a, b) => a - b);
+}
+function timeQ(c, pool, level, H) { // "How long is it from Baker Street to Bond Street?" by train or by bike, two stops on one line
+  const A = allNames(c);
+  for (const to of H.shuffle(known(pool, c, x => x.st)).slice(0, 25)) {
+    const rides = directs(A, allNames(to)).map(x => ({ ...x, t: rideMins(x.l, x.stops) })).filter(x => x.t >= 4).sort((a, b) => a.t - b.t);
+    if (!rides.length) continue;
+    const r = rides[0], km = wayFrom(c, to).km, bike = bikeMins(km), byBike = km < 9 && Math.random() < .35, t = byBike ? bike : r.t, opts = minuteOptions(t, H), n = r.stops.length - 1;
+    const train = `${r.t} minutes on ${esc(trainName(r.l))}, ${n} ${n === 1 ? "stop" : "stops"}`, cycle = `about ${bike} minutes`;
+    return { kind: "mc", options: opts.map(o => o + " minutes"), answer: opts.indexOf(t), answerHtml: `${esc(c.name)} to ${esc(to.name)}: ${byBike ? cycle + " by bike" : train}.`,
+      explain: `${byBike ? `By train: ${train}.` : `By bike: ${cycle}.`} It is ${km.toFixed(1)} km in a straight line. Train time is the ride only, no walking or waiting. The bike time is an estimate at an easy 15 km/h.`,
+      mount: b => b.insertAdjacentHTML("beforeend", `<p class="qp">${byBike ? "By bike, at an easy pace." : `On ${esc(trainName(r.l))}, no change. Only the time on the train.`}</p><p class="qq">How long is it from ${esc(c.name)} to ${esc(to.name)}?</p>`),
+      reveal: b => b.append(mapEl(c, { label: true, also: [to], noLines: true, marks: false, route: [leg(r.l, r.stops)] })) };
+  }
+  return null;
+}
+const isOver = c => !!c.st && linesAt(c.st).some(l => l.group === "Overground");
+function overQ(c, pool, level, H) { // "Which of these is on the Overground?", or which one is not
+  const yes = isOver(c), rest = H.shuffle(known(pool, c, x => x.st && isOver(x) !== yes)).slice(0, 3); if (rest.length < 3) return null;
+  const opts = H.shuffle([c, ...rest]);
+  return { kind: "mc", options: opts.map(x => x.name), answer: opts.indexOf(c), answerHtml: `${esc(c.name)} is ${yes ? "" : "not "}on the Overground.`,
+    explain: yes ? `Lines there: ${groups(linesAt(c.st)).map(g => esc(g.name)).join(", ")}.` : `These are: ${rest.map(x => esc(x.name)).join(", ")}.`,
+    mount: b => b.insertAdjacentHTML("beforeend", `<p class="qq">Which of these is ${yes ? "" : "<b>not</b> "}on the Overground?</p>`),
+    reveal: (b, right) => { if (right) b.append(mapEl(c, { label: true, marks: false })); } };
+}
 const trainName = l => l.group ? "the " + l.group : `the ${l.name} line`;
 function photoEl(c, quiz) { // in a photo question the caption would give the answer away
   const cr = c.photoCredit || {};
@@ -377,20 +424,21 @@ function photoEl(c, quiz) { // in a photo question the caption would give the an
 }
 
 // The Map tab: the whole map with everything learned so far, layers on and off, tap a place for its photo (18 Dec).
-const LAYERS = [["stations", "Stations"], ["lines", "Tube lines"], ["overground", "Overground"], ["dlr", "DLR"], ["parks", "Parks"], ["areas", "Areas"], ["bridges", "Bridges"], ["football", "Football"], ["marks", "Landmarks"], ["friends", "Friends"]];
+const LAYERS = [["stations", "Stations"], ["lines", "Tube lines"], ["overground", "Overground"], ["dlr", "DLR"], ["parks", "Parks"], ["areas", "Areas"], ["bridges", "Bridges"], ["streets", "Streets"], ["football", "Football"], ["marks", "Landmarks"], ["friends", "Friends"]];
 function renderExplore(main, H) {
   let layers; try { layers = JSON.parse(localStorage.getItem("london-layers")) || null; } catch {}
-  layers = { stations: true, lines: true, overground: true, dlr: true, parks: true, areas: true, bridges: true, football: true, marks: false, friends: true, ...layers };
+  layers = { stations: true, lines: true, overground: true, dlr: true, parks: true, areas: true, bridges: true, streets: true, football: true, marks: false, friends: true, ...layers };
   let selected = null;
   const learned = () => H.learned().filter(c => c && c.kind);
   const sec = document.createElement("section"); sec.className = "ln-card";
   sec.innerHTML = `<p class="ln-meta">${learned().length} places learned. Tap one for its photo.</p><div class="layers">${LAYERS.map(([k, l]) => `<label><input type="checkbox" data-k="${k}" ${layers[k] ? "checked" : ""}> ${l}</label>`).join("")}</div>`;
   const info = document.createElement("div"); info.className = "pick";
-  const map = mapEl({ id: "_explore", kind: "Explore", name: "London" }, { explore: { layers, cards: learned, get selected() { return selected; }, onPick: c => { selected = c ? (c.football ? c.football.name : c.bridge && c.bridge.ends ? c.bridge.name : c.id) : null; map._draw(); show(c); } } });
+  const map = mapEl({ id: "_explore", kind: "Explore", name: "London" }, { explore: { layers, cards: learned, get selected() { return selected; }, onPick: c => { selected = c ? (c.football ? c.football.name : c.bridge && c.bridge.ends ? c.bridge.name : c.street && c.street.line ? "street:" + c.street.name : c.id) : null; map._draw(); show(c); } } });
   const show = c => {
-    if (!c) { info.innerHTML = `<p class="maphint">Nothing there. Tap a station dot, a park, an area circle, a bridge or a football.</p>`; return; }
+    if (!c) { info.innerHTML = `<p class="maphint">Nothing there. Tap a station dot, a park, an area circle, a bridge, a street or a football.</p>`; return; }
     if (c.football) { const f = c.football, pc = window.DECK.cards.find(x => x.id === f.card); info.innerHTML = `<span class="kind">Stadium</span><h2 class="place">${esc(f.name)}</h2><p style="margin:4px 0">${pc && pc.kind === "Stadium" ? esc(pc.text) : "Home of " + esc(f.club) + "."}</p>${pc && pc.photo ? photoEl(pc) : ""}`; return; }
     if (c.bridge && c.bridge.ends) { const b = c.bridge, pc = window.DECK.cards.find(x => x.id === b.card); info.innerHTML = `<span class="kind">Bridge</span><h2 class="place">${esc(b.name)}</h2>${pc ? `<p style="margin:4px 0">${esc(pc.text)}</p>${photoEl(pc)}` : ""}`; return; }
+    if (c.street && c.street.line) { const s = c.street, pc = window.DECK.cards.find(x => x.id === s.card); info.innerHTML = `<span class="kind">Street</span><h2 class="place">${esc(s.name.replace(" (street)", ""))}</h2>${pc ? `<p style="margin:4px 0">${esc(pc.text)}</p>${pc.photo ? photoEl(pc) : ""}` : ""}`; return; }
     const ls = c.st ? linesAt(c.st) : [];
     info.innerHTML = `<span class="kind">${esc(c.kind)}</span><span class="kind">Zone ${esc(c.zone)}</span>${c.borough ? `<span class="kind">${esc(c.borough)}</span>` : ""}<h2 class="place">${esc(c.name)}</h2><p style="margin:4px 0">${esc(c.text)}</p>${ls.length ? `<div class="lines">${chips(ls)}</div>` : ""}${nextDoor(c)}${c.photo ? photoEl(c) : ""}`;
   };
@@ -413,7 +461,7 @@ function wayQ(c, pool, level, H) { // "Which way is Soho from Paddington?"
 function nearQ(c, pool, level, H) { // "Which of these is next door to Soho?"
   const all = window.DECK.cards, near = (c.near || []).map(id => all.find(x => x.id === id)).filter(Boolean);
   const nk = near.filter(x => pool.includes(x)), yes = H.shuffle(nk); // the answer is always a place the reader has learned (29 Dec)
-  const ok = x => x.kind !== "Bridge" && x.kind !== "Stadium" && !near.includes(x) && wayFrom(c, x).km > 3;
+  const ok = x => !["Bridge", "Stadium", "Street"].includes(x.kind) && !near.includes(x) && wayFrom(c, x).km > 3;
   const far = H.shuffle(known(pool, c, ok)).sort((a, b) => (wayFrom(c, a).km > 7) - (wayFrom(c, b).km > 7)); // the closer ones are the harder wrong answers
   if (!yes.length || far.length < 3) return null;
   const multi = level !== "normal" && yes.length > 1, right = multi ? yes.slice(0, 3) : yes.slice(0, 1), opts = H.shuffle([...right, ...far.slice(0, 3)]);
@@ -424,7 +472,9 @@ function nearQ(c, pool, level, H) { // "Which of these is next door to Soho?"
 }
 function routeQ(c, pool, level, H) { // one train, or one change
   const A = allNames(c);
-  for (const to of H.shuffle(known(pool, c, x => x.st && wayFrom(c, x).km > 1.5)).slice(0, 8)) {
+  const all = H.shuffle(known(pool, c, x => x.st && wayFrom(c, x).km > 1.5)); // from an Overground station, half the time to another one (30 Dec: more Overground while it is new)
+  if (isOver(c) && Math.random() < .5) all.sort((a, b) => isOver(b) - isOver(a));
+  for (const to of all.slice(0, 8)) {
     const B = allNames(to), d = directs(A, B), ask = q => ({ kind: "mc", mount: b => b.insertAdjacentHTML("beforeend", `<p class="qp">You are at ${esc(c.name)} and going to ${esc(to.name)}.</p><p class="qq">${q}</p>`) });
     if (d.length) {
       if (Math.random() < .5) continue; // changes are the point of this level
@@ -449,15 +499,15 @@ function routeQ(c, pool, level, H) { // one train, or one change
 
 window.DECK = {
   tabs: [{ id: "map", label: "Map", render: renderExplore }],
-  id: "london", title: "London", subtitle: "Two places a day on the real map: stations, parks, areas and bridges",
+  id: "london", title: "London", subtitle: "Two places a day on the real map: stations, parks, areas, bridges and streets",
   levels: [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"], ["expert", "Very hard"]],
   noun: "Place", learnLabel: "New", gotIt: "Got it", another: "Another place",
   newGoal: 2, quizGoal: 3, confetti: ["#dc241f", "#0019a8", "#ffffff", "#ffd300"],
   praise: ["Right", "Spot on", "Yes", "Nailed it"],
   dbCards: true,
-  levelNotes: { easy: "Name what is marked or pictured, or say which side of the river it is on.", normal: "Name it, pick its lines, say which way it lies or what is next door.", hard: "Find it on the map yourself, or say which way it lies. Your misses come back most.", expert: "Plan the journey: which line to take, or where to change. Tube, Elizabeth line, Overground and DLR only." },
+  levelNotes: { easy: "Name what is marked or pictured, or say which side of the river it is on.", normal: "Name it, pick its lines, say which way it lies, what is next door or how long the ride takes.", hard: "Find it on the map yourself, or say which way it lies or how long the ride takes. Your misses come back most.", expert: "Plan the journey: which line to take, or where to change. Tube, Elizabeth line, Overground and DLR only." },
   allDone: "More places arrive soon. The quiz keeps going in the meantime.",
-  footer: "Satellite image: contains modified Copernicus Sentinel data 2026. Map data © OpenStreetMap contributors, outer stations and river via Oliver O'Brien's Tube map data. Photos: Wikimedia Commons, see each credit and CREDITS.md.",
+  footer: "Satellite image: contains modified Copernicus Sentinel data 2026. Map data © OpenStreetMap contributors, outer stations and river via Oliver O'Brien's Tube map data. Travel times: TfL timetables. Photos: Wikimedia Commons, see each credit and CREDITS.md.",
   label: c => c.name,
   cards: [],
   renderLearn(c, el, H) {
@@ -471,7 +521,11 @@ window.DECK = {
   },
   makeQuestion(c, level, H) {
     const pool = H.learned().length >= 4 ? H.learned() : window.DECK.cards;
-    const names = () => { const same = pool.filter(x => x.id !== c.id && x.kind === c.kind).map(x => x.name); const any = window.DECK.cards.filter(x => x.id !== c.id && x.kind === c.kind).map(x => x.name).concat(c.kind === "Stadium" ? geo.football.map(f => f.name).filter(n => n !== c.name) : c.kind === "Bridge" ? geo.bridges.map(b => b.name).filter(n => n !== c.name) : []); return H.shuffle([c.name, ...H.shuffle([...new Set([...H.shuffle(same), ...H.shuffle(any)])]).slice(0, 3)]); };
+    const names = () => { const same = pool.filter(x => x.id !== c.id && x.kind === c.kind).map(x => x.name); const any = window.DECK.cards.filter(x => x.id !== c.id && x.kind === c.kind).map(x => x.name).concat(c.kind === "Stadium" ? geo.football.map(f => f.name).filter(n => n !== c.name) : c.kind === "Bridge" ? geo.bridges.map(b => b.name).filter(n => n !== c.name) : c.kind === "Street" ? (geo.streets || []).map(s => s.name.replace(" (street)", "")).filter(n => n !== c.name) : []); return H.shuffle([c.name, ...H.shuffle([...new Set([...H.shuffle(same), ...H.shuffle(any)])]).slice(0, 3)]); };
+    if (c.st && level !== "easy") { // Overground and travel times (30 Dec), more of the first at Overground stations
+      const x = Math.random(), ov = isOver(c), a = ov ? .25 : .1, q = x < a ? overQ(c, pool, level, H) : x < a + .2 ? timeQ(c, pool, level, H) : null;
+      if (q) return q;
+    }
     const r = Math.random();
     let type;
     if (level === "easy") type = r < .3 && c.photo ? "photo" : c.st && r < .45 ? "zone" : r < .65 && c.side ? "side" : "name";
@@ -479,7 +533,7 @@ window.DECK = {
     else if (level === "hard") type = r < .45 ? "tap" : r < .65 ? "way" : r < .82 && c.near ? "near" : c.st ? "lines" : "tap";
     else type = c.st && r < .85 ? "route" : r < .4 && c.near ? "near" : r < .7 ? "way" : "tap";
     if (type === "route" || type === "way" || type === "near") { const q = { route: routeQ, way: wayQ, near: nearQ }[type](c, pool, level, H); if (q) return q; type = level === "normal" || level === "easy" ? "name" : "tap"; }
-    const what = { Station: "station", Park: "park", Area: "area", Stadium: "stadium", Bridge: "bridge" }[c.kind];
+    const what = { Station: "station", Park: "park", Area: "area", Stadium: "stadium", Bridge: "bridge", Street: "street" }[c.kind];
     let map;
     if (type === "side") return { kind: "mc", options: ["North of the Thames", "South of the Thames"], answer: c.side === "south" ? 1 : 0, answerHtml: `${esc(c.name)} is ${c.side} of the river.`, explain: esc(c.text), mount: b => b.insertAdjacentHTML("beforeend", `<p class="qq">Which side of the river is ${esc(c.name)} on?</p>`), reveal: (b, right) => { if (right) b.append(mapEl(c, { label: true, noLines: true })); } };
     const base = { explain: `${esc(c.text)}${c.trick ? `<br><span style="color:var(--muted)">${c.fromDb ? H.md(c.trick) : c.trick}</span>` : ""}`, answerHtml: esc(c.name), reveal: (b, right) => { if (!right) { if (map) map.remove(); return; } if (map) map.relabel(); if (c.photo && type !== "photo") b.insertAdjacentHTML("beforeend", photoEl(c)); } };

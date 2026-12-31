@@ -1,6 +1,6 @@
 # London, zones 1 and 2
 
-A small page that teaches you London a few places at a time: stations with their Tube lines, parks, areas, bridges and football grounds, drawn on a real map. Learn two a day, then a short quiz brings back the ones you forget. There is a streak, and the Map tab shows everything you have learned so far.
+A small page that teaches you London a few places at a time: stations with their Tube lines, parks, areas, bridges, famous streets and football grounds, drawn on a real map. Learn two a day, then a short quiz brings back the ones you forget. There is a streak, and the Map tab shows everything you have learned so far.
 
 I am moving to London and wanted to stop being lost. Claude built this with me, and I keep changing it by leaving feedback on the page itself.
 
@@ -32,4 +32,4 @@ Ask Claude Code to replace `cards.json` and `geo.json` with your city. `engine.j
 
 ## Credits
 
-Satellite image: contains modified Copernicus Sentinel data 2026. Map data © OpenStreetMap contributors (ODbL). Photos from Wikimedia Commons, listed with authors and licences in [CREDITS.md](CREDITS.md). Code is MIT, like the rest of the repo.
+Satellite image: contains modified Copernicus Sentinel data 2026. Map data © OpenStreetMap contributors (ODbL). Travel times: powered by TfL Open Data. Photos from Wikimedia Commons, listed with authors and licences in [CREDITS.md](CREDITS.md). Code is MIT, like the rest of the repo.
