@@ -18,6 +18,8 @@ This is a template of my own queue, close to the real thing. Every dated line is
 - **A scheduled task** inside the Claude app (daily, mine at 07:45). It fires while the app is open and otherwise on next launch.
 - **Optional, an hourly gate.** [scripts/queue-gate.py](scripts/queue-gate.py) looks at the chat without using any tokens, and starts a headless `claude -p` run only when a message is newer than the cursor. Added 2026-12-17, so a plan forwarded at noon is in the calendar by one, and an empty hour costs nothing. At most one run per message: a failed one waits for the daily run rather than being retried every hour. The daily run still covers email and anything the gate missed.
 
+**Optional, a local model that reads the chats.** Step 2c opens the chat a forward came from, and all of that goes to the AI provider. [local-reader.md](local-reader.md) keeps it on the user's own computer. Propose it before setting this up. In testing since 2026-12-31.
+
 **Give the timer access to your files.** On macOS, privacy protection (TCC) blocks background agents from reading files in iCloud or other cloud-synced folders. Re-tested 2026-08-31 with a real launchd agent: a control file outside the vault read fine, `ls -d` on the vault succeeded, and every read inside failed with "Operation not permitted". A launchd job on a cloud-synced vault would die silently every morning. Start the gate from an app that has file access (I use a [Hammerspoon](https://www.hammerspoon.org) timer, whose child processes inherit it), or keep the vault on local disk. Read the error text, not just the exit code: exit codes alone do not separate a permission block from a wrong path.
 
 ## The run

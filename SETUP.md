@@ -12,7 +12,7 @@
 2. **Build one workflow, the simplest version that helps.** Get it working by hand before you schedule it. A simple workflow that gets used beats a complex one that breaks. Do not install everything.
 3. **Look, don't assume.** Check which tools and connectors you have, and test each with one read-only call. Names and parameters here may differ from theirs: load the real schema.
 4. **Steps only they can do** (accounts, logins, permissions, making a chat) go to them as a short numbered list. Never ask for a password in chat.
-5. **Tell them what gets read.** A messaging bridge gives access to all their chats, including what friends wrote in confidence, and what you read goes to the AI provider. Let them decide, and stick to the chats they name.
+5. **Tell them what gets read.** A messaging bridge gives access to all their chats, including what friends wrote in confidence, and what you read goes to the AI provider. Let them decide, and stick to the chats they name. If they want a workflow that reads chats with other people, propose the [local reader](skills/forward-to-calendar/local-reader.md) before you build it: a model on their own computer reads the chat, and you only get a summary of the plan.
 6. **Ask for a clear yes** before anything that is hard to undo, runs unattended, or reaches another person. Unattended runs only message chats with nobody but them in it.
 
 ## What they need
@@ -84,7 +84,8 @@ Skill: [forward-to-calendar](skills/forward-to-calendar/SKILL.md).
 4. Test by hand: they forward one real plan, you run the skill, they check the event. Repeat with a screenshot.
 5. Voice notes come later, because they need transcription on their own computer: `brew install whisper-cpp ffmpeg`, a whisper model, and the whisper script of [feedback-reader](https://github.com/TFL600/feedback-reader). Set that up with them once typed answers work.
 6. Tell them to answer a question in `🤖 Decide` by swiping on it, also with a voice note. That is how you know which question it belongs to.
-7. Then schedule it: [calendar-queue](scheduled-tasks/calendar-queue.md). Forwards are handled the next morning. For within the hour, see "Within the hour" in [scheduled-tasks](scheduled-tasks/README.md).
+7. Tell them that a forward makes you open the chat it came from, and propose the [local reader](skills/forward-to-calendar/local-reader.md) as the private version. If they don't want it, or their computer has too little memory, agree whether you may open the source chat at all.
+8. Then schedule it: [calendar-queue](scheduled-tasks/calendar-queue.md). Forwards are handled the next morning. For within the hour, see "Within the hour" in [scheduled-tasks](scheduled-tasks/README.md).
 
 ### B. The Decide chat
 Skill: [decide-chat](skills/decide-chat/SKILL.md). Quick thoughts go into `Inbox/`, and Claude proposes the ones it can do. Nothing is built before a yes. It needs [Connect WhatsApp](#connect-whatsapp) first, with the chat `🤖 Decide`. For the first try, they put one small idea in `Inbox/` and type `todos`. Schedule: [decide-chat](scheduled-tasks/decide-chat.md).
