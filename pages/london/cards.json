@@ -302,7 +302,8 @@
    "page": "https://en.wikipedia.org/wiki/Bank_Junction"
   },
   "near": [
-   "barbican"
+   "barbican",
+   "cityarea"
   ],
   "side": "north"
  },
@@ -336,7 +337,8 @@
   "near": [
    "barbican",
    "shoreditch",
-   "bricklane"
+   "bricklane",
+   "cityarea"
   ],
   "side": "north"
  },
@@ -1033,7 +1035,10 @@
    "url": "https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg",
    "page": "https://en.wikipedia.org/wiki/Tower_of_London"
   },
-  "side": "north"
+  "side": "north",
+  "near": [
+   "cityarea"
+  ]
  },
  {
   "id": "shoreditch",
@@ -1116,7 +1121,8 @@
    "page": "https://en.wikipedia.org/wiki/Acton,_London"
   },
   "near": [
-   "chiswick"
+   "chiswick",
+   "ealing"
   ],
   "side": "north"
  },
@@ -1147,7 +1153,8 @@
    "page": "https://en.wikipedia.org/wiki/Battersea_Power_Station"
   },
   "near": [
-   "clapjn"
+   "clapjn",
+   "batterseaps"
   ],
   "side": "south"
  },
@@ -3222,7 +3229,8 @@
   "near": [
    "farringdon",
    "bank",
-   "lst"
+   "lst",
+   "cityarea"
   ],
   "side": "north",
   "photo": "photos/barbican.jpg",
@@ -3814,6 +3822,177 @@
   "photoCredit": {
    "file": "The_Assembly_House_Pub,_Kentish_Town,_London.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:The_Assembly_House_Pub,_Kentish_Town,_London.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "selhurst",
+  "borough": "Croydon",
+  "kind": "Stadium",
+  "name": "Selhurst Park (Crystal Palace)",
+  "zone": "4",
+  "area": [
+   51.3983,
+   -0.0855,
+   180
+  ],
+  "marks": [],
+  "areaP": [
+   2587.9,
+   3600.9
+  ],
+  "text": "Crystal Palace FC's home since 1924, among terraced houses in the far south of London.",
+  "trick": "Crystal Palace don't play in <b>Crystal Palace</b>: the ground is about 2.5 km further south.",
+  "side": "south",
+  "photo": "photos/selhurst.jpg",
+  "photoNote": "The ground from the air, with houses all around",
+  "photoCredit": {
+   "file": "London_Selhurst_Park_crystal_palace_stadium_aerialview.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:London_Selhurst_Park_crystal_palace_stadium_aerialview.JPG",
+   "page": null
+  }
+ },
+ {
+  "id": "cityarea",
+  "borough": "City of London",
+  "kind": "Area",
+  "name": "City of London",
+  "zone": "1",
+  "area": [
+   51.5138,
+   -0.0885,
+   750
+  ],
+  "marks": [
+   {
+    "name": "St Paul's Cathedral",
+    "p": [
+     2438.7,
+     1441.3
+    ]
+   },
+   {
+    "name": "Bank of England",
+    "p": [
+     2554.8,
+     1439.7
+    ]
+   }
+  ],
+  "areaP": [
+   2553.0,
+   1445.0
+  ],
+  "text": "The oldest part of London and its banking district, from St Paul's to the edge of the Tower, where the Gherkin and the other towers stand.",
+  "trick": "Nicknamed the <b>Square Mile</b>: that is about its size, and the Romans walled most of it.",
+  "near": [
+   "bank",
+   "barbican",
+   "lst",
+   "tower"
+  ],
+  "side": "north",
+  "photo": "photos/cityarea.jpg",
+  "photoNote": "The Gherkin on the left, next to the taller office towers",
+  "photoCredit": {
+   "file": "City_of_London_skyline,_20_June_2025.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:City_of_London_skyline,_20_June_2025.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "ealing",
+  "borough": "Ealing",
+  "kind": "Station",
+  "name": "Ealing Broadway",
+  "zone": "3",
+  "st": [
+   "Ealing Broadway"
+  ],
+  "marks": [],
+  "text": "Leafy west London's main station, where the Central and District lines both end and the Elizabeth line runs on towards Heathrow.",
+  "trick": "Stay on the <b>red</b> Central line past White City and this is the last stop, four stations on.",
+  "near": [
+   "acton"
+  ],
+  "side": "north",
+  "photo": "photos/ealing.jpg",
+  "photoNote": "Haven Green, the park in front of the station",
+  "photoCredit": {
+   "file": "Haven_Green,_Ealing_-_geograph.org.uk_-_7716161.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Haven_Green,_Ealing_-_geograph.org.uk_-_7716161.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "batterseaps",
+  "borough": "Wandsworth",
+  "kind": "Station",
+  "name": "Battersea Power Station",
+  "zone": "1",
+  "st": [
+   "Battersea Power Station"
+  ],
+  "marks": [],
+  "text": "A giant 1930s power station on the river, now shops, flats and offices, with its own Northern line stop since 2021.",
+  "trick": "<b>Four white chimneys</b>, right beside Battersea Park, at the end of a short Northern line branch.",
+  "near": [
+   "battersea"
+  ],
+  "side": "south",
+  "photo": "photos/batterseaps.jpg",
+  "photoNote": "The four chimneys from across the river, before the shops moved in",
+  "photoCredit": {
+   "file": "Battersea_Power_Station,_Nine_Elms,_London.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Battersea_Power_Station,_Nine_Elms,_London.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "spurs",
+  "borough": "Haringey",
+  "kind": "Stadium",
+  "name": "Tottenham Hotspur Stadium",
+  "zone": "3",
+  "area": [
+   51.6043,
+   -0.0664,
+   200
+  ],
+  "marks": [],
+  "areaP": [
+   2810.4,
+   -254.7
+  ],
+  "text": "Spurs' home since 2019 and the biggest club ground in London, with nearly 63,000 seats, up in the north.",
+  "trick": "Spurs and Arsenal are the <b>north London</b> rivals: this ground is about 6 km north-east of the Emirates.",
+  "side": "north",
+  "photo": "photos/spurs.jpg",
+  "photoNote": "The stadium above the rooftops of Tottenham",
+  "photoCredit": {
+   "file": "Tottenham_Hotspur_Stadium_Dec_2023_01_lighter.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_Dec_2023_01_lighter.jpg",
+   "page": null
+  }
+ },
+ {
+  "id": "richmond",
+  "borough": "Richmond upon Thames",
+  "kind": "Station",
+  "name": "Richmond",
+  "zone": "4",
+  "st": [
+   "Richmond"
+  ],
+  "marks": [],
+  "text": "Riverside town in the south-west, close to a huge royal park full of deer, at the end of the District line and the Overground.",
+  "trick": "Two lines end here: the <b>green</b> District and the Overground's Mildmay line, which comes from Stratford.",
+  "side": "south",
+  "photo": "photos/richmond.jpg",
+  "photoNote": "The riverside, with Richmond Bridge on the right",
+  "photoCredit": {
+   "file": "The_Thames_Riverside_At_Richmond_-_London._(14344421406).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Thames_Riverside_At_Richmond_-_London._(14344421406).jpg",
    "page": null
   }
  }

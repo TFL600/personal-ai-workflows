@@ -408,6 +408,14 @@ function timeQ(c, pool, level, H) { // "How long is it from Baker Street to Bond
   }
   return null;
 }
+function bikeQ(c, pool, level, H) { // "How long by bike from Soho to Hackney?", for places that are not a station
+  const to = H.shuffle(known(pool, c, x => { const k = wayFrom(c, x).km; return k > 1.2 && k < 9; }))[0]; if (!to) return null;
+  const km = wayFrom(c, to).km, t = bikeMins(km), opts = minuteOptions(t, H);
+  return { kind: "mc", options: opts.map(o => o + " minutes"), answer: opts.indexOf(t), answerHtml: `${esc(c.name)} to ${esc(to.name)}: about ${t} minutes by bike.`,
+    explain: `It is ${km.toFixed(1)} km in a straight line. The bike time is an estimate at an easy 15 km/h.`,
+    mount: b => b.insertAdjacentHTML("beforeend", `<p class="qp">By bike, at an easy pace.</p><p class="qq">How long is it from ${esc(c.name)} to ${esc(to.name)}?</p>`),
+    reveal: b => b.append(mapEl(c, { label: true, also: [to], noLines: true, marks: false })) };
+}
 const isOver = c => !!c.st && linesAt(c.st).some(l => l.group === "Overground");
 function overQ(c, pool, level, H) { // "Which of these is on the Overground?", or which one is not
   const yes = isOver(c), rest = H.shuffle(known(pool, c, x => x.st && isOver(x) !== yes)).slice(0, 3); if (rest.length < 3) return null;
@@ -523,9 +531,10 @@ window.DECK = {
     const pool = H.learned().length >= 4 ? H.learned() : window.DECK.cards;
     const names = () => { const same = pool.filter(x => x.id !== c.id && x.kind === c.kind).map(x => x.name); const any = window.DECK.cards.filter(x => x.id !== c.id && x.kind === c.kind).map(x => x.name).concat(c.kind === "Stadium" ? geo.football.map(f => f.name).filter(n => n !== c.name) : c.kind === "Bridge" ? geo.bridges.map(b => b.name).filter(n => n !== c.name) : c.kind === "Street" ? (geo.streets || []).map(s => s.name.replace(" (street)", "")).filter(n => n !== c.name) : []); return H.shuffle([c.name, ...H.shuffle([...new Set([...H.shuffle(same), ...H.shuffle(any)])]).slice(0, 3)]); };
     if (c.st && level !== "easy") { // Overground and travel times (30 Dec), more of the first at Overground stations
-      const x = Math.random(), ov = isOver(c), a = ov ? .25 : .1, q = x < a ? overQ(c, pool, level, H) : x < a + .2 ? timeQ(c, pool, level, H) : null;
+      const x = Math.random(), ov = isOver(c), a = ov ? .25 : .1, q = x < a ? overQ(c, pool, level, H) : x < a + .35 ? timeQ(c, pool, level, H) : null;
       if (q) return q;
     }
+    if (!c.st && level !== "easy" && Math.random() < .15) { const q = bikeQ(c, pool, level, H); if (q) return q; } // the reader wants more travel times (2 Jan)
     const r = Math.random();
     let type;
     if (level === "easy") type = r < .3 && c.photo ? "photo" : c.st && r < .45 ? "zone" : r < .65 && c.side ? "side" : "name";

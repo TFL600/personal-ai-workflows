@@ -136,6 +136,9 @@ function choose(recent) {
   const t = today();
   let pool = Object.keys(S.cards).filter(id => byId[id]).map(id => ({ id, c: S.cards[id] }));
   if (!pool.length) return null;
+  // quizWeight(card, progress): a deck can favour its current themes, 0 retires a card from the quiz (Dutch page, 2 Jan).
+  const theme = p => D.quizWeight ? D.quizWeight(byId[p.id], p.c) : 1, live = pool.filter(p => theme(p) > 0);
+  if (live.length >= 4) pool = live;
   // restDays: a card asked in the last few days rests, and cards never asked come first (Dutch page, 29 Dec).
   const rest = D.restDays ? pool.filter(({ c }) => !c.last || diffDays(t, c.last) >= D.restDays) : pool;
   if (rest.length >= 4) pool = rest;
@@ -147,7 +150,7 @@ function choose(recent) {
     if (S.level === "hard" || S.level === "expert") return (weak ? 6 : 0) + (due ? 3 : 0) + (strong ? 0.2 : 1) + 0.1;
     return (due ? 4 : 0.6) + (weak ? 2 : 0) + 0.2;
   };
-  const ws = pool.map(p => [p, w(p) && w(p) + (D.restDays && !p.c.hist.length ? 12 : 0)]), tot = ws.reduce((a, [, x]) => a + x, 0);
+  const ws = pool.map(p => [p, w(p) && (w(p) + (D.restDays && !p.c.hist.length ? 12 : 0)) * (theme(p) || 1)]), tot = ws.reduce((a, [, x]) => a + x, 0);
   if (!tot) return byId[pool[0].id];
   let r = Math.random() * tot;
   for (const [p, x] of ws) { if ((r -= x) <= 0) return byId[p.id]; }
